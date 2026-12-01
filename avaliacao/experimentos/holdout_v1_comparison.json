@@ -1,0 +1,162 @@
+{
+  "generated_at": "2026-11-28T10:12:14.565358",
+  "dataset": "C:\\Users\\rafa-rez\\.gemini\\antigravity\\worktrees\\tiokk-n8n\\revisar_artigo_tcc_latex\\avaliacao\\dados\\golden_holdout\\golden_holdout_v1.0.csv",
+  "experiments": {
+    "h1_holdout_prompt_a": {
+      "experiment": "h1_holdout_prompt_a",
+      "model": "gpt-4.1-mini",
+      "prompt_variant": "poscagada_16k",
+      "n": 30,
+      "vsr_count": 29,
+      "vsr_pct": 96.67,
+      "vsr_wilson_95": [
+        83.33,
+        99.41
+      ],
+      "ef_tau0_count": 25,
+      "ef_tau0_pct": 83.33,
+      "ef_tau0_wilson_95": [
+        66.44,
+        92.66
+      ],
+      "ef_tau005_count": 25,
+      "ef_tau005_pct": 83.33,
+      "ex_strict_count": 6,
+      "ex_strict_pct": 20.0,
+      "avg_gen_ms": 6090.09,
+      "median_gen_ms": 5266.72,
+      "avg_sql_ms": 728.66,
+      "avg_tokens_in": 15895.2,
+      "avg_tokens_out": 403.7,
+      "total_cost_usd": 0.210117,
+      "by_dificuldade": {
+        "facil": {
+          "n": 10,
+          "vsr_count": 10,
+          "vsr_pct": 100.0,
+          "ef_tau0_count": 8,
+          "ef_tau0_pct": 80.0,
+          "ef_tau0_wilson_95": [
+            49.02,
+            94.33
+          ],
+          "ef_tau005_count": 8,
+          "ef_tau005_pct": 80.0
+        },
+        "medio": {
+          "n": 10,
+          "vsr_count": 9,
+          "vsr_pct": 90.0,
+          "ef_tau0_count": 8,
+          "ef_tau0_pct": 80.0,
+          "ef_tau0_wilson_95": [
+            49.02,
+            94.33
+          ],
+          "ef_tau005_count": 8,
+          "ef_tau005_pct": 80.0
+        },
+        "dificil": {
+          "n": 10,
+          "vsr_count": 10,
+          "vsr_pct": 100.0,
+          "ef_tau0_count": 9,
+          "ef_tau0_pct": 90.0,
+          "ef_tau0_wilson_95": [
+            59.58,
+            98.21
+          ],
+          "ef_tau005_count": 9,
+          "ef_tau005_pct": 90.0
+        }
+      }
+    },
+    "h2_holdout_prompt_b": {
+      "experiment": "h2_holdout_prompt_b",
+      "model": "gpt-4.1-mini",
+      "prompt_variant": "v2_insights",
+      "n": 30,
+      "vsr_count": 28,
+      "vsr_pct": 93.33,
+      "vsr_wilson_95": [
+        78.68,
+        98.15
+      ],
+      "ef_tau0_count": 25,
+      "ef_tau0_pct": 83.33,
+      "ef_tau0_wilson_95": [
+        66.44,
+        92.66
+      ],
+      "ef_tau005_count": 25,
+      "ef_tau005_pct": 83.33,
+      "ex_strict_count": 6,
+      "ex_strict_pct": 20.0,
+      "avg_gen_ms": 5517.17,
+      "median_gen_ms": 4558.29,
+      "avg_sql_ms": 116.79,
+      "avg_tokens_in": 18243.2,
+      "avg_tokens_out": 390.4,
+      "total_cost_usd": 0.237659,
+      "by_dificuldade": {
+        "facil": {
+          "n": 10,
+          "vsr_count": 9,
+          "vsr_pct": 90.0,
+          "ef_tau0_count": 7,
+          "ef_tau0_pct": 70.0,
+          "ef_tau0_wilson_95": [
+            39.68,
+            89.22
+          ],
+          "ef_tau005_count": 7,
+          "ef_tau005_pct": 70.0
+        },
+        "medio": {
+          "n": 10,
+          "vsr_count": 9,
+          "vsr_pct": 90.0,
+          "ef_tau0_count": 8,
+          "ef_tau0_pct": 80.0,
+          "ef_tau0_wilson_95": [
+            49.02,
+            94.33
+          ],
+          "ef_tau005_count": 8,
+          "ef_tau005_pct": 80.0
+        },
+        "dificil": {
+          "n": 10,
+          "vsr_count": 10,
+          "vsr_pct": 100.0,
+          "ef_tau0_count": 10,
+          "ef_tau0_pct": 100.0,
+          "ef_tau0_wilson_95": [
+            72.25,
+            100.0
+          ],
+          "ef_tau005_count": 10,
+          "ef_tau005_pct": 100.0
+        }
+      }
+    }
+  },
+  "paired_mcnemar_tau0": {
+    "prompt_a_vs_prompt_b": {
+      "fixes_count": 3,
+      "fixes_ids": [
+        "104",
+        "119",
+        "128"
+      ],
+      "regressions_count": 3,
+      "regressions_ids": [
+        "101",
+        "109",
+        "118"
+      ],
+      "net_gain": 0,
+      "mcnemar_exact_p": 1.0
+    }
+  }
+}

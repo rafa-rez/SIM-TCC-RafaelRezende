@@ -1,0 +1,17 @@
+{
+  "id_teste": "102",
+  "source": "golden_holdout_v1.0",
+  "sql": "SELECT SUM(CAST(vlr_liquidado AS DECIMAL)) AS total_urbanismo FROM despesa_despesa WHERE ano_referencia = 2024 AND dsc_funcao ILIKE '%URBANISMO%';",
+  "columns": [
+    "total_urbanismo"
+  ],
+  "rows": [
+    {
+      "total_urbanismo": 33787647.19
+    }
+  ],
+  "row_count": 1,
+  "col_count": 1,
+  "elapsed_ms": 249.58,
+  "error": null
+}

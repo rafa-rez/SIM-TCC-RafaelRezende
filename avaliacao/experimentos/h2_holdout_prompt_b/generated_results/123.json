@@ -1,0 +1,54 @@
+{
+  "id_teste": "123",
+  "sql": "WITH programas_ano AS (\n  SELECT\n    ano_referencia,\n    \"NOME PROGRAMA\",\n    SUM(\"VALOR TRANSFERIDO\") AS total_valor\n  FROM cgu_transferencias\n  WHERE ano_referencia BETWEEN 2023 AND 2025\n  GROUP BY ano_referencia, \"NOME PROGRAMA\"\n), ranked_programas AS (\n  SELECT\n    ano_referencia,\n    \"NOME PROGRAMA\",\n    total_valor,\n    ROW_NUMBER() OVER (PARTITION BY ano_referencia ORDER BY total_valor DESC) AS rn\n  FROM programas_ano\n)\nSELECT\n  ano_referencia,\n  \"NOME PROGRAMA\",\n  total_valor\nFROM ranked_programas\nWHERE rn <= 3\nORDER BY ano_referencia, total_valor DESC;",
+  "ok": true,
+  "error": null,
+  "row_count": 9,
+  "rows": [
+    {
+      "ano_referencia": 2023,
+      "NOME PROGRAMA": "OPERACOES ESPECIAIS: TRANSFERENCIAS CONSTITUCIONAIS E AS DECORRENTES DE LEGISLACAO ESPECIFICA",
+      "total_valor": 53750738.75
+    },
+    {
+      "ano_referencia": 2023,
+      "NOME PROGRAMA": "ATENCAO ESPECIALIZADA A SAUDE",
+      "total_valor": 6981597.380000001
+    },
+    {
+      "ano_referencia": 2023,
+      "NOME PROGRAMA": "ATENCAO PRIMARIA A SAUDE",
+      "total_valor": 5177946.390000001
+    },
+    {
+      "ano_referencia": 2024,
+      "NOME PROGRAMA": "OPERACOES ESPECIAIS: TRANSFERENCIAS CONSTITUCIONAIS E AS DECORRENTES DE LEGISLACAO ESPECIFICA",
+      "total_valor": 64792708.25999998
+    },
+    {
+      "ano_referencia": 2024,
+      "NOME PROGRAMA": "ATENCAO ESPECIALIZADA A SAUDE",
+      "total_valor": 7599430.099999999
+    },
+    {
+      "ano_referencia": 2024,
+      "NOME PROGRAMA": "ATENCAO PRIMARIA A SAUDE",
+      "total_valor": 7463154.760000001
+    },
+    {
+      "ano_referencia": 2025,
+      "NOME PROGRAMA": "OPERACOES ESPECIAIS: TRANSFERENCIAS CONSTITUCIONAIS E AS DECORRENTES DE LEGISLACAO ESPECIFICA",
+      "total_valor": 59093298.800000004
+    },
+    {
+      "ano_referencia": 2025,
+      "NOME PROGRAMA": "ATENCAO ESPECIALIZADA A SAUDE",
+      "total_valor": 10368908.48
+    },
+    {
+      "ano_referencia": 2025,
+      "NOME PROGRAMA": "ATENCAO PRIMARIA A SAUDE",
+      "total_valor": 10079499.459999999
+    }
+  ]
+}

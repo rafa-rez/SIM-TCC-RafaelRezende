@@ -1,0 +1,89 @@
+% Diagrama do protocolo e desenho experimental offline do SIM — incluído via \input
+\begin{figure}[!htbp]
+    \centering
+    \resizebox{0.97\linewidth}{!}{%
+    \begin{tikzpicture}[
+        font=\small,
+        >={Stealth[length=2mm]},
+        ds/.style={draw=simPrimary!65, rounded corners=2.5pt, align=center, fill=simPrimary!7,
+                   text width=3.85cm, minimum height=1.18cm, line width=0.55pt, inner sep=4pt},
+        lote/.style={draw=black!65, rounded corners=2.5pt, align=flush left, fill=white,
+                     text width=7.35cm, minimum height=1.18cm, line width=0.6pt, inner sep=5pt},
+        met/.style={draw=black!50, rounded corners=2.5pt, align=center, fill=black!4,
+                    text width=3.45cm, minimum height=1.18cm, line width=0.55pt, inner sep=4pt},
+        flow/.style={->, thick, line width=0.6pt, color=black!80},
+        hdr/.style={font=\footnotesize\bfseries, color=simPrimary},
+        banner/.style={draw=black!35, dashed, rounded corners=4pt, inner sep=0.25cm}
+    ]
+        % Cabeçalhos das colunas
+        \node[hdr] (h1) at (0,    0.98) {1. Conjuntos de Referência};
+        \node[hdr] (h2) at (6.45, 0.98) {2. Lotes Experimentais (Execução Offline via API)};
+        \node[hdr] (h3) at (12.65, 0.98) {3. Métricas e Análise};
+
+        % ===== Linha 1: Lote I =====
+        \node[ds] (ds_sql) at (0, 0.0)
+              {\textbf{Golden SQL v1.0}\\{\scriptsize $N_{\text{SQL}} = 80$ casos}\\{\scriptsize 10 famílias + 70 variações}};
+        \node[lote] (lote1) at (6.45, 0.0)
+              {\textbf{Lote I --- Modelo e Contexto (E1--E4, SQL)}\\
+               {\scriptsize E2: Estendido inicial (34,7k) $\cdot$ E1: Prompt A (15,9k)}\\
+               {\scriptsize E3: \texttt{GPT-4o-mini} (15,9k) $\cdot$ E4: \texttt{GPT-4o} (15,9k)}};
+        \node[met] (m1) at (12.65, 0.0)
+              {\textbf{VSR e EF exata}\\{\scriptsize IC 95\% (Wilson)}\\{\scriptsize Latência e custo (US\$)}};
+
+        % ===== Linha 2: Lote II =====
+        \node[ds] (ds_hold) at (0, -2.38)
+              {\textbf{Holdout SQL v1.0}\\{\scriptsize $N_{\text{hold}} = 30$ consultas}\\{\scriptsize 10/nível (congelado)}};
+        \node[lote] (lote2) at (6.45, -2.38)
+              {\textbf{Lote II --- Adaptação de Domínio (SQL)}\\
+               {\scriptsize Fixo: \texttt{GPT-4.1-mini} ($T=0{,}0$, rodada única)}\\
+               {\scriptsize Prompt A \textit{vs.} B: retrospectivo ($N=80$) + \textit{holdout} ($N=30$)}};
+        \node[met] (m2) at (12.65, -2.38)
+              {\textbf{VSR e EF exata}\\{\scriptsize McNemar pareado exato}\\{\scriptsize Correções \textit{vs.} regressões}};
+
+        % ===== Linha 3: Lote III =====
+        \node[ds] (ds_rag) at (0, -4.30)
+              {\textbf{Golden RAG v1.3}\\{\scriptsize $N_{\text{RAG}} = 40$ decretos}\\{\scriptsize 32 \texttt{com\_numero} $\cdot$ 8 \texttt{tematico}}};
+        \node[lote] (lote3) at (6.45, -4.30)
+              {\textbf{Lote III --- Recuperação Documental (RAG)}\\
+               {\scriptsize Fixo: \texttt{Qdrant} + \texttt{text-embedding-3-small} ($k=5$)}\\
+               {\scriptsize Densa $\rightarrow$ +Dedup $\rightarrow$ +Filtro tipo $\rightarrow$ +Híbrida nº ato}};
+        \node[met] (m3) at (12.65, -4.30)
+              {\textbf{Recall@5, MRR@5}\\{\scriptsize Global e por estrato}\\{\scriptsize IC 95\% (Wilson)}};
+
+        % ===== Linha 4: Auditoria Qualitativa =====
+        \node[ds] (ds_qual) at (0, -6.18)
+              {\textbf{Amostras de Síntese}\\{\scriptsize SQL (E1): $n=30$ (10/nível)}\\{\scriptsize RAG (híbrido): $n=20$}};
+        \node[lote] (lote4) at (6.45, -6.18)
+              {\textbf{Etapa Qualitativa --- Auditoria da Síntese}\\
+               {\scriptsize Orquestrador: \texttt{GPT-4o} ($T=0{,}3$) sobre saída SQL/RAG}\\
+               {\scriptsize Avaliador: \texttt{GPT-4.1-mini} ($T=0{,}0$) sob rubrica Likert 1--5}};
+        \node[met] (m4) at (12.65, -6.18)
+              {\textbf{JAR e notas Likert}\\{\scriptsize Taxa estrita \texttt{correto}}\\{\scriptsize Omissão / alucinação}};
+
+        % Conexões limpas entre colunas (grade 4x3)
+        \draw[flow] (ds_sql.east) -- (lote1.west);
+        \draw[flow] ($(ds_sql.east)+(0,-0.25)$) -- ++(0.32,0) |- ($(lote2.west)+(0,0.30)$);
+        \draw[flow] (ds_hold.east) -- (lote2.west);
+        \draw[flow] (ds_rag.east) -- (lote3.west);
+        \draw[flow] (ds_qual.east) -- (lote4.west);
+
+        \draw[flow] (lote1.east) -- (m1.west);
+        \draw[flow] (lote2.east) -- (m2.west);
+        \draw[flow] (lote3.east) -- (m3.west);
+        \draw[flow] (lote4.east) -- (m4.west);
+
+        % Feedback de análise de falhas do Lote I para o Lote II
+        \draw[->, dashed, thick, color=simAccent]
+             (lote1.south) -- node[right=4pt, font=\scriptsize\itshape, color=black!75] {análise de falhas (E1)} (lote2.north);
+
+        % Contorno explícito da fronteira offline
+        \begin{scope}[on background layer]
+            \node[banner, fit=(h1)(h2)(h3)(ds_sql)(ds_qual)(m1)(m4)] (env) {};
+        \end{scope}
+        \node[font=\scriptsize\bfseries, color=black!60, fill=white, inner sep=2pt, anchor=south west]
+              at (env.north west) {Fronteira de Avaliação Offline (\textit{Scripts} Python --- fora do canal WhatsApp)};
+    \end{tikzpicture}%
+    }
+    \caption{Desenho experimental offline do SIM: três lotes quantitativos sobre os subsistemas SQL e RAG e uma etapa qualitativa sobre o orquestrador (\texttt{GPT-4o}), executados fora do canal WhatsApp.}
+    \label{fig:desenho_experimental}
+\end{figure}

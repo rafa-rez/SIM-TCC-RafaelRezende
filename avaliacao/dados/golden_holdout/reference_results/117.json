@@ -1,0 +1,39 @@
+{
+  "id_teste": "117",
+  "source": "golden_holdout_v1.0",
+  "sql": "SELECT ano_referencia, SUM(CAST(\"VALOR PARCELA\" AS DECIMAL)) AS total_bpc FROM cgu_bpc WHERE ano_referencia BETWEEN 2020 AND 2025 GROUP BY ano_referencia ORDER BY ano_referencia;",
+  "columns": [
+    "ano_referencia",
+    "total_bpc"
+  ],
+  "rows": [
+    {
+      "ano_referencia": 2020,
+      "total_bpc": 10159082.04
+    },
+    {
+      "ano_referencia": 2021,
+      "total_bpc": 10702062.77
+    },
+    {
+      "ano_referencia": 2022,
+      "total_bpc": 12280194.22
+    },
+    {
+      "ano_referencia": 2023,
+      "total_bpc": 14772092.89
+    },
+    {
+      "ano_referencia": 2024,
+      "total_bpc": 17507820.29
+    },
+    {
+      "ano_referencia": 2025,
+      "total_bpc": 20188286.32
+    }
+  ],
+  "row_count": 6,
+  "col_count": 2,
+  "elapsed_ms": 182.48,
+  "error": null
+}

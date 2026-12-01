@@ -1,0 +1,17 @@
+{
+  "id_teste": "101",
+  "source": "golden_holdout_v1.0",
+  "sql": "SELECT SUM(CAST(vlr_realizadoateperiodo AS DECIMAL)) AS total_transferencias_correntes FROM receita_receita WHERE ano_referencia = 2024 AND dsc_origem ILIKE '%TRANSFER%CORRENT%';",
+  "columns": [
+    "total_transferencias_correntes"
+  ],
+  "rows": [
+    {
+      "total_transferencias_correntes": 146610168.52
+    }
+  ],
+  "row_count": 1,
+  "col_count": 1,
+  "elapsed_ms": 18523.84,
+  "error": null
+}

@@ -1,0 +1,61 @@
+{
+  "id_teste": "123",
+  "source": "golden_holdout_v1.0",
+  "sql": "WITH agg AS (  SELECT ano_referencia, \"NOME PROGRAMA\" AS programa,     SUM(CAST(\"VALOR TRANSFERIDO\" AS DECIMAL)) AS total_transferido   FROM cgu_transferencias   WHERE ano_referencia BETWEEN 2023 AND 2025   GROUP BY ano_referencia, \"NOME PROGRAMA\"), ranked AS (  SELECT ano_referencia, programa, total_transferido,     ROW_NUMBER() OVER (PARTITION BY ano_referencia ORDER BY total_transferido DESC) AS rn   FROM agg) SELECT ano_referencia, programa, total_transferido FROM ranked WHERE rn <= 3 ORDER BY ano_referencia, total_transferido DESC;",
+  "columns": [
+    "ano_referencia",
+    "programa",
+    "total_transferido"
+  ],
+  "rows": [
+    {
+      "ano_referencia": 2023,
+      "programa": "OPERACOES ESPECIAIS: TRANSFERENCIAS CONSTITUCIONAIS E AS DECORRENTES DE LEGISLACAO ESPECIFICA",
+      "total_transferido": 53750738.75
+    },
+    {
+      "ano_referencia": 2023,
+      "programa": "ATENCAO ESPECIALIZADA A SAUDE",
+      "total_transferido": 6981597.38
+    },
+    {
+      "ano_referencia": 2023,
+      "programa": "ATENCAO PRIMARIA A SAUDE",
+      "total_transferido": 5177946.39
+    },
+    {
+      "ano_referencia": 2024,
+      "programa": "OPERACOES ESPECIAIS: TRANSFERENCIAS CONSTITUCIONAIS E AS DECORRENTES DE LEGISLACAO ESPECIFICA",
+      "total_transferido": 64792708.26
+    },
+    {
+      "ano_referencia": 2024,
+      "programa": "ATENCAO ESPECIALIZADA A SAUDE",
+      "total_transferido": 7599430.1
+    },
+    {
+      "ano_referencia": 2024,
+      "programa": "ATENCAO PRIMARIA A SAUDE",
+      "total_transferido": 7463154.76
+    },
+    {
+      "ano_referencia": 2025,
+      "programa": "OPERACOES ESPECIAIS: TRANSFERENCIAS CONSTITUCIONAIS E AS DECORRENTES DE LEGISLACAO ESPECIFICA",
+      "total_transferido": 59093298.8
+    },
+    {
+      "ano_referencia": 2025,
+      "programa": "ATENCAO ESPECIALIZADA A SAUDE",
+      "total_transferido": 10368908.48
+    },
+    {
+      "ano_referencia": 2025,
+      "programa": "ATENCAO PRIMARIA A SAUDE",
+      "total_transferido": 10079499.46
+    }
+  ],
+  "row_count": 9,
+  "col_count": 3,
+  "elapsed_ms": 64.68,
+  "error": null
+}

@@ -1,0 +1,448 @@
+{
+  "total_usd": 0.31362,
+  "total_tokens_in": 159629,
+  "total_tokens_out": 8090,
+  "calls": 40,
+  "history": [
+    {
+      "ts": "2026-11-28 09:14:14",
+      "model": "gpt-4o",
+      "tokens_in": 4871,
+      "tokens_out": 195,
+      "cost_usd": 0.014128,
+      "meta": {
+        "id": "001",
+        "step": "rag_orchestrator"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:14:17",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 3489,
+      "tokens_out": 152,
+      "cost_usd": 0.001639,
+      "meta": {
+        "id": "001",
+        "step": "rag_judge"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:14:19",
+      "model": "gpt-4o",
+      "tokens_in": 5359,
+      "tokens_out": 178,
+      "cost_usd": 0.015178,
+      "meta": {
+        "id": "003",
+        "step": "rag_orchestrator"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:14:23",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 3942,
+      "tokens_out": 162,
+      "cost_usd": 0.001836,
+      "meta": {
+        "id": "003",
+        "step": "rag_judge"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:14:24",
+      "model": "gpt-4o",
+      "tokens_in": 4597,
+      "tokens_out": 182,
+      "cost_usd": 0.013313,
+      "meta": {
+        "id": "004",
+        "step": "rag_orchestrator"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:14:28",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 3167,
+      "tokens_out": 135,
+      "cost_usd": 0.001483,
+      "meta": {
+        "id": "004",
+        "step": "rag_judge"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:14:29",
+      "model": "gpt-4o",
+      "tokens_in": 4127,
+      "tokens_out": 208,
+      "cost_usd": 0.012397,
+      "meta": {
+        "id": "005",
+        "step": "rag_orchestrator"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:14:34",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 2741,
+      "tokens_out": 130,
+      "cost_usd": 0.001304,
+      "meta": {
+        "id": "005",
+        "step": "rag_judge"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:14:36",
+      "model": "gpt-4o",
+      "tokens_in": 4275,
+      "tokens_out": 183,
+      "cost_usd": 0.012518,
+      "meta": {
+        "id": "008",
+        "step": "rag_orchestrator"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:14:38",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 2881,
+      "tokens_out": 143,
+      "cost_usd": 0.001381,
+      "meta": {
+        "id": "008",
+        "step": "rag_judge"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:14:40",
+      "model": "gpt-4o",
+      "tokens_in": 4152,
+      "tokens_out": 219,
+      "cost_usd": 0.01257,
+      "meta": {
+        "id": "009",
+        "step": "rag_orchestrator"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:14:43",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 2782,
+      "tokens_out": 143,
+      "cost_usd": 0.001342,
+      "meta": {
+        "id": "009",
+        "step": "rag_judge"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:14:44",
+      "model": "gpt-4o",
+      "tokens_in": 4588,
+      "tokens_out": 177,
+      "cost_usd": 0.01324,
+      "meta": {
+        "id": "018",
+        "step": "rag_orchestrator"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:14:49",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 3141,
+      "tokens_out": 163,
+      "cost_usd": 0.001517,
+      "meta": {
+        "id": "018",
+        "step": "rag_judge"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:14:50",
+      "model": "gpt-4o",
+      "tokens_in": 4617,
+      "tokens_out": 211,
+      "cost_usd": 0.013652,
+      "meta": {
+        "id": "022",
+        "step": "rag_orchestrator"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:14:52",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 3216,
+      "tokens_out": 133,
+      "cost_usd": 0.001499,
+      "meta": {
+        "id": "022",
+        "step": "rag_judge"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:14:54",
+      "model": "gpt-4o",
+      "tokens_in": 4174,
+      "tokens_out": 235,
+      "cost_usd": 0.012785,
+      "meta": {
+        "id": "024",
+        "step": "rag_orchestrator"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:14:56",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 2824,
+      "tokens_out": 125,
+      "cost_usd": 0.00133,
+      "meta": {
+        "id": "024",
+        "step": "rag_judge"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:14:57",
+      "model": "gpt-4o",
+      "tokens_in": 4744,
+      "tokens_out": 181,
+      "cost_usd": 0.01367,
+      "meta": {
+        "id": "028",
+        "step": "rag_orchestrator"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:15:00",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 3313,
+      "tokens_out": 136,
+      "cost_usd": 0.001543,
+      "meta": {
+        "id": "028",
+        "step": "rag_judge"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:15:02",
+      "model": "gpt-4o",
+      "tokens_in": 4621,
+      "tokens_out": 240,
+      "cost_usd": 0.013952,
+      "meta": {
+        "id": "030",
+        "step": "rag_orchestrator"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:15:05",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 3271,
+      "tokens_out": 138,
+      "cost_usd": 0.001529,
+      "meta": {
+        "id": "030",
+        "step": "rag_judge"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:15:09",
+      "model": "gpt-4o",
+      "tokens_in": 4516,
+      "tokens_out": 323,
+      "cost_usd": 0.01452,
+      "meta": {
+        "id": "032",
+        "step": "rag_orchestrator"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:15:14",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 3253,
+      "tokens_out": 211,
+      "cost_usd": 0.001639,
+      "meta": {
+        "id": "032",
+        "step": "rag_judge"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:15:17",
+      "model": "gpt-4o",
+      "tokens_in": 5769,
+      "tokens_out": 432,
+      "cost_usd": 0.018742,
+      "meta": {
+        "id": "033",
+        "step": "rag_orchestrator"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:15:19",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 4643,
+      "tokens_out": 148,
+      "cost_usd": 0.002094,
+      "meta": {
+        "id": "033",
+        "step": "rag_judge"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:15:21",
+      "model": "gpt-4o",
+      "tokens_in": 5676,
+      "tokens_out": 195,
+      "cost_usd": 0.01614,
+      "meta": {
+        "id": "034",
+        "step": "rag_orchestrator"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:15:27",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 4276,
+      "tokens_out": 247,
+      "cost_usd": 0.002106,
+      "meta": {
+        "id": "034",
+        "step": "rag_judge"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:15:29",
+      "model": "gpt-4o",
+      "tokens_in": 3396,
+      "tokens_out": 378,
+      "cost_usd": 0.01227,
+      "meta": {
+        "id": "035",
+        "step": "rag_orchestrator"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:15:33",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 2205,
+      "tokens_out": 226,
+      "cost_usd": 0.001244,
+      "meta": {
+        "id": "035",
+        "step": "rag_judge"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:15:35",
+      "model": "gpt-4o",
+      "tokens_in": 5418,
+      "tokens_out": 317,
+      "cost_usd": 0.016715,
+      "meta": {
+        "id": "036",
+        "step": "rag_orchestrator"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:15:39",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 4153,
+      "tokens_out": 167,
+      "cost_usd": 0.001928,
+      "meta": {
+        "id": "036",
+        "step": "rag_judge"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:15:41",
+      "model": "gpt-4o",
+      "tokens_in": 4812,
+      "tokens_out": 280,
+      "cost_usd": 0.01483,
+      "meta": {
+        "id": "037",
+        "step": "rag_orchestrator"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:15:43",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 3505,
+      "tokens_out": 161,
+      "cost_usd": 0.00166,
+      "meta": {
+        "id": "037",
+        "step": "rag_judge"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:15:45",
+      "model": "gpt-4o",
+      "tokens_in": 4832,
+      "tokens_out": 246,
+      "cost_usd": 0.01454,
+      "meta": {
+        "id": "038",
+        "step": "rag_orchestrator"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:15:47",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 3502,
+      "tokens_out": 162,
+      "cost_usd": 0.00166,
+      "meta": {
+        "id": "038",
+        "step": "rag_judge"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:15:49",
+      "model": "gpt-4o",
+      "tokens_in": 4369,
+      "tokens_out": 270,
+      "cost_usd": 0.013622,
+      "meta": {
+        "id": "039",
+        "step": "rag_orchestrator"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:15:53",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 3045,
+      "tokens_out": 185,
+      "cost_usd": 0.001514,
+      "meta": {
+        "id": "039",
+        "step": "rag_judge"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:15:55",
+      "model": "gpt-4o",
+      "tokens_in": 4368,
+      "tokens_out": 223,
+      "cost_usd": 0.01315,
+      "meta": {
+        "id": "040",
+        "step": "rag_orchestrator"
+      }
+    },
+    {
+      "ts": "2026-11-28 09:15:57",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 2999,
+      "tokens_out": 150,
+      "cost_usd": 0.00144,
+      "meta": {
+        "id": "040",
+        "step": "rag_judge"
+      }
+    }
+  ]
+}

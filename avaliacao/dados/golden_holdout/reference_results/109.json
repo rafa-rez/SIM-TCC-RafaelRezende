@@ -1,0 +1,17 @@
+{
+  "id_teste": "109",
+  "source": "golden_holdout_v1.0",
+  "sql": "SELECT SUM(CAST(vlr_movimentacao AS DECIMAL)) AS total_banco_brasil FROM despesa_movPagamento WHERE ano_referencia = 2024 AND dsc_inst_financeira ILIKE '%BANCO DO BRASIL%';",
+  "columns": [
+    "total_banco_brasil"
+  ],
+  "rows": [
+    {
+      "total_banco_brasil": 172240034.26
+    }
+  ],
+  "row_count": 1,
+  "col_count": 1,
+  "elapsed_ms": 91.38,
+  "error": null
+}

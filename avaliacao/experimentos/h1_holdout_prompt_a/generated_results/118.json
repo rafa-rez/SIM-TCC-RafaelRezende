@@ -1,0 +1,33 @@
+{
+  "id_teste": "118",
+  "sql": "SELECT COALESCE(dsc_inst_financeira, '') AS instituicao_financeira, SUM(CAST(vlr_movimentacao AS DECIMAL)) AS total_movimentado FROM despesa_movPagamento WHERE ano_referencia = 2024 GROUP BY COALESCE(dsc_inst_financeira, '') ORDER BY total_movimentado DESC;",
+  "ok": true,
+  "error": null,
+  "row_count": 6,
+  "rows": [
+    {
+      "instituicao_financeira": "1 - BANCO DO BRASIL S.A.",
+      "total_movimentado": 172240034.26
+    },
+    {
+      "instituicao_financeira": "104 - CAIXA ECONÔMICA FEDERAL",
+      "total_movimentado": 25838652.83
+    },
+    {
+      "instituicao_financeira": "33 - BANCO SANTANDER (BRASIL) S. A.",
+      "total_movimentado": 3652179.5
+    },
+    {
+      "instituicao_financeira": "237 - BANCO BRADESCO S.A.",
+      "total_movimentado": 37908.08
+    },
+    {
+      "instituicao_financeira": "341 - ITAÚ UNIBANCO S.A.",
+      "total_movimentado": 35995.1
+    },
+    {
+      "instituicao_financeira": "-",
+      "total_movimentado": 3306.96
+    }
+  ]
+}

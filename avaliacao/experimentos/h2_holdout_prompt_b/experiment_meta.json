@@ -1,0 +1,10 @@
+{
+  "experiment": "h2_holdout_prompt_b",
+  "started_at": "2026-11-28T10:09:25.324904",
+  "model": "gpt-4.1-mini",
+  "prompt_variant": "v2_insights",
+  "prompt_file": "C:\\Users\\rafa-rez\\.gemini\\antigravity\\worktrees\\tiokk-n8n\\revisar_artigo_tcc_latex\\avaliacao\\eval\\prompts\\prompt_sql_v2_insights.txt",
+  "dataset": "C:\\Users\\rafa-rez\\.gemini\\antigravity\\worktrees\\tiokk-n8n\\revisar_artigo_tcc_latex\\avaliacao\\dados\\golden_holdout\\golden_holdout_v1.0.csv",
+  "temperature": 0.0,
+  "n": 30
+}

@@ -1,0 +1,39 @@
+{
+  "id_teste": "118",
+  "source": "golden_holdout_v1.0",
+  "sql": "SELECT dsc_inst_financeira, SUM(CAST(vlr_movimentacao AS DECIMAL)) AS total_movimentado FROM despesa_movPagamento WHERE ano_referencia = 2024 GROUP BY dsc_inst_financeira ORDER BY total_movimentado DESC;",
+  "columns": [
+    "dsc_inst_financeira",
+    "total_movimentado"
+  ],
+  "rows": [
+    {
+      "dsc_inst_financeira": "1 - BANCO DO BRASIL S.A.",
+      "total_movimentado": 172240034.26
+    },
+    {
+      "dsc_inst_financeira": "104 - CAIXA ECONÔMICA FEDERAL",
+      "total_movimentado": 25838652.83
+    },
+    {
+      "dsc_inst_financeira": "33 - BANCO SANTANDER (BRASIL) S. A.",
+      "total_movimentado": 3652179.5
+    },
+    {
+      "dsc_inst_financeira": "237 - BANCO BRADESCO S.A.",
+      "total_movimentado": 37908.08
+    },
+    {
+      "dsc_inst_financeira": "341 - ITAÚ UNIBANCO S.A.",
+      "total_movimentado": 35995.1
+    },
+    {
+      "dsc_inst_financeira": "-",
+      "total_movimentado": 3306.96
+    }
+  ],
+  "row_count": 6,
+  "col_count": 2,
+  "elapsed_ms": 91.91,
+  "error": null
+}

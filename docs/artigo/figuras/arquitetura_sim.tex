@@ -1,85 +1,85 @@
 % Diagrama da arquitetura do SIM — incluído via \input
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
     \centering
-    \resizebox{0.95\linewidth}{!}{%
+    \resizebox{0.94\linewidth}{!}{%
     \begin{tikzpicture}[
         font=\small,
         >={Stealth[length=2mm]},
-        box/.style={draw, rounded corners=2pt, align=center, minimum width=2.5cm,
-                    minimum height=1.0cm, fill=white, line width=0.5pt},
-        store/.style={box, fill=black!7},
-        flow/.style={->, thick, line width=0.6pt},
-        biflow/.style={<->, thick, line width=0.6pt},
-        elabel/.style={font=\footnotesize, fill=white, inner sep=1.5pt},
+        box/.style={draw=black!75, rounded corners=2.5pt, align=center, minimum width=2.55cm,
+                    minimum height=0.95cm, fill=white, line width=0.55pt},
+        store/.style={box, fill=simPrimary!7, draw=simPrimary!65},
+        flow/.style={->, thick, line width=0.6pt, color=black!80},
+        biflow/.style={<->, thick, line width=0.6pt, color=black!80},
+        elabel/.style={font=\scriptsize, fill=white, inner sep=1.8pt},
         zone/.style={rounded corners=5pt, draw=black!30, dash pattern=on 2pt off 2pt,
-                     inner sep=0.3cm},
-        zonelbl/.style={font=\scriptsize\bfseries, color=black!55, inner sep=2pt},
-        node distance=1.05cm and 0.95cm
+                     inner sep=0.26cm},
+        zonelbl/.style={font=\scriptsize\bfseries, color=black!60, fill=white, inner sep=1.5pt},
+        node distance=0.95cm and 0.95cm
     ]
-        % ===== Camada 1: canal conversacional (produção) =====
-        \node[box, minimum width=2.6cm] (user) {Usuário\\\textit{WhatsApp}};
+        % ===== Camada 1: canal conversacional =====
+        \node[box, minimum width=2.45cm] (user) {Cidadão\\\textit{WhatsApp}};
         \node[box, right=of user] (waha) {Gateway\\\texttt{WAHA}};
-        \node[box, right=of waha]  (n8n)  {Automação\\\texttt{n8n}};
-        \node[box, right=of n8n, minimum width=2.8cm] (orch)
-              {Agente orquestrador\\[1pt]{\scriptsize\itshape\color{black!60}\texttt{GPT-4o}}};
+        \node[box, right=of waha] (n8n)  {Automação\\\texttt{n8n}};
+        \node[box, right=of n8n, minimum width=3.15cm] (orch)
+              {Agente orquestrador\\{\scriptsize\color{black!65}\texttt{GPT-4o} (mistas: 2º turno)}};
 
         \draw[flow] (user) -- (waha);
         \draw[flow] (waha) -- (n8n);
         \draw[flow] (n8n)  -- (orch);
 
-        % retorno: resposta em linguagem natural (roteada acima da linha)
-        \coordinate (top) at ($(orch.north)+(0,0.9)$);
-        \coordinate (topL) at ($(user.north)+(0,0.9)$);
-        \draw[flow] (orch.north) -- (top) -| (user.north);
-        \node[elabel] at ($(user.north)!0.5!(orch.north)+(0,0.9)$)
-              {resposta em linguagem natural};
+        % Retorno da resposta final ao cidadão
+        \coordinate (topR) at ($(orch.north)+(0,0.66)$);
+        \coordinate (topL) at ($(user.north)+(0,0.66)$);
+        \draw[flow] (orch.north) -- (topR) -| (user.north);
+        \node[elabel] at ($(user.north)!0.5!(orch.north)+(0,0.66)$)
+              {resposta em linguagem natural + arquivos consultados + aviso de IA};
 
         % ===== Camada 2: recuperação e consulta =====
-        \node[box, below=2.6cm of n8n,  minimum width=3.0cm] (rag)
-              {RAG documental\\{\scriptsize Diário Oficial}};
-        \node[box, below=2.6cm of orch, minimum width=3.0cm] (sql)
-              {Text-to-SQL\\[1pt]{\scriptsize\itshape\color{black!60}\texttt{GPT-4.1-mini}}};
+        \node[box, below=1.80cm of n8n, minimum width=3.15cm] (rag)
+              {Subsistema RAG\\{\scriptsize\color{black!65}Híbrido (léxico + semântico)}};
+        \node[box, below=1.80cm of orch, minimum width=3.15cm] (sql)
+              {Subsistema Text-to-SQL\\{\scriptsize\color{black!65}\texttt{GPT-4.1-mini}}};
 
-        % Setas de mão dupla entre Orquestrador e Subsistemas (Nota #39)
-        \coordinate (sp) at ($(orch.south)+(0,-0.75)$);
-        \draw[biflow] (orch.south) -- (sp);
-        \draw[biflow] (sp) -| (rag.north);
-        \draw[biflow] (sp) -- (sql.north);
-        \node[elabel] at ([yshift=0.34cm]rag.north) {normativo};
-        \node[elabel] at ([yshift=0.34cm]sql.north) {tabular / analítico};
-        \coordinate (topRag) at ($(rag.north)+(0,0.50)$);
-        \coordinate (topSql) at ($(sql.north)+(0,0.50)$);
+        % Fluxo bidirecional entre Orquestrador e Subsistemas (saídas separadas, sem colisão de setas)
+        \coordinate (orchRag) at ($(orch.south)+(-0.85,0)$);
+        \coordinate (midRag)  at ($(orchRag)+(0,-0.55)$);
+        \draw[biflow] (orchRag) -- (midRag) -| (rag.north);
+        \draw[biflow] (orch.south) -- (sql.north);
+        \node[elabel] at ([yshift=0.31cm]rag.north) {normativo (PDFs)};
+        \node[elabel] at ([yshift=0.31cm]sql.north) {analítico (CSVs)};
+        \coordinate (topRag) at ($(rag.north)+(0,0.47)$);
+        \coordinate (topSql) at ($(sql.north)+(0,0.47)$);
 
-        % ===== Camada 3: dados =====
-        \node[store, below=0.9cm of rag] (qdrant)
-              {Índice vetorial\\\texttt{Qdrant}};
-        \node[store, below=0.9cm of sql] (duck)
-              {API analítica\\\texttt{DuckDB} \textit{in-memory}};
-        
-        % Nó de ETL e Indexação conectando a AMBOS os bancos (Nota #38)
-        \node[store, minimum width=8.2cm]
-              at ($(qdrant.south)!0.5!(duck.south)+(0,-1.2)$) (etl)
-              {ETL e Ingestão --- bases SICOM, CGU e Indexação de Diários (OCR/Chunking)};
+        % ===== Camada 3: dados e ingestão =====
+        \node[store, below=0.92cm of rag, minimum width=3.15cm] (qdrant)
+              {Índice vetorial\\\texttt{Qdrant} {\scriptsize(9.346 \textit{chunks})}};
+        \node[store, below=0.92cm of sql, minimum width=3.15cm] (duck)
+              {API / Motor analítico\\\texttt{DuckDB} em memória};
 
-        % Comunicação bidirecional com os repositórios
-        \draw[biflow] (rag) -- (qdrant);
-        \draw[biflow] (sql) -- (duck);
+        \node[store, minimum width=7.55cm]
+              at ($(qdrant.south)!0.5!(duck.south)+(0,-0.90)$) (etl)
+              {Ingestão --- Diários Oficiais (\textit{chunking}/índice) e CSVs SICOM/CGU (\textit{views} DuckDB)};
 
-        % Setas de alimentação do Pipeline de Ingestão/ETL para Qdrant (RAG) e DuckDB (SQL)
-        \draw[flow] ($(etl.north)+(-2.2, 0)$) -- (qdrant.south);
-        \draw[flow] ($(etl.north)+( 2.2, 0)$) -- (duck.south);
+        % Comunicação bidirecional com as bases
+        \draw[biflow] (rag) -- node[elabel, right=2pt] {\scriptsize busca/trechos} (qdrant);
+        \draw[biflow] (sql) -- node[elabel, right=2pt] {\scriptsize SQL/JSON} (duck);
+
+        % Alimentação vertical ortogonal das bases
+        \draw[flow] (etl.north -| qdrant.south) -- (qdrant.south);
+        \draw[flow] (etl.north -| duck.south) -- (duck.south);
 
         % ===== Zonas de fundo =====
         \begin{scope}[on background layer]
-            \node[zone, fit=(user)(waha)(n8n)(orch)(top)(topL)] (zA) {};
-            \node[zone, fit=(rag)(sql)(topRag)(topSql)]         (zB) {};
-            \node[zone, fit=(qdrant)(duck)(etl)]                (zC) {};
+            \node[zone, fit=(user)(waha)(n8n)(orch)(topR)(topL)] (zA) {};
+            \coordinate (zBleft) at (etl.west |- rag.south);
+            \node[zone, fit=(zBleft)(rag)(sql)(topRag)(topSql)]  (zB) {};
+            \node[zone, fit=(qdrant)(duck)(etl)]                 (zC) {};
         \end{scope}
-        \node[zonelbl, anchor=south west] at (zA.north west) {Canal conversacional (produção)};
+        \node[zonelbl, anchor=south west] at (zA.north west) {Canal conversacional};
         \node[zonelbl, anchor=south west] at (zB.north west) {Recuperação e consulta};
-        \node[zonelbl, anchor=south west] at (zC.north west) {Camada de dados};
+        \node[zonelbl, anchor=south west] at (zC.north west) {Camada de dados e ingestão};
     \end{tikzpicture}%
     }
-    \caption{Arquitetura e fluxo operacional do SIM na instância piloto de Caeté.}
+    \caption{Arquitetura operacional do SIM na instância piloto de Caeté, evidenciando os fluxos bidirecionais entre orquestrador, subsistemas especializados e camada de dados.}
     \label{fig:arquitetura}
 \end{figure}

@@ -1,0 +1,29 @@
+{
+  "id_teste": "125",
+  "sql": "WITH empenho_agg AS (\n  SELECT ano_referencia, SUM(CAST(vlr_empenhado AS DECIMAL)) AS total_empenhado\n  FROM empenho_empenho\n  WHERE ano_referencia BETWEEN 2022 AND 2025\n  GROUP BY ano_referencia\n),\nliquidacao_agg AS (\n  SELECT ano_referencia, SUM(CAST(vlr_liquidacao AS DECIMAL)) AS total_liquidado\n  FROM despesa_liquidacao\n  WHERE ano_referencia BETWEEN 2022 AND 2025\n  GROUP BY ano_referencia\n)\nSELECT\n  COALESCE(e.ano_referencia, l.ano_referencia) AS ano_referencia,\n  COALESCE(e.total_empenhado, 0) AS total_empenhado,\n  COALESCE(l.total_liquidado, 0) AS total_liquidado\nFROM empenho_agg e\nFULL JOIN liquidacao_agg l ON e.ano_referencia = l.ano_referencia\nORDER BY ano_referencia;",
+  "ok": true,
+  "error": null,
+  "row_count": 4,
+  "rows": [
+    {
+      "ano_referencia": 2022,
+      "total_empenhado": 153172220.04,
+      "total_liquidado": 149123288.33
+    },
+    {
+      "ano_referencia": 2023,
+      "total_empenhado": 204773146.77,
+      "total_liquidado": 179208549.47
+    },
+    {
+      "ano_referencia": 2024,
+      "total_empenhado": 222872519.8,
+      "total_liquidado": 219705346.58
+    },
+    {
+      "ano_referencia": 2025,
+      "total_empenhado": 139176434.71,
+      "total_liquidado": 117681760.17
+    }
+  ]
+}

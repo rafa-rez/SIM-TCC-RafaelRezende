@@ -1,0 +1,61 @@
+{
+  "id_teste": "124",
+  "source": "golden_holdout_v1.0",
+  "sql": "WITH agg AS (  SELECT ano_referencia, dsc_funcao, SUM(CAST(vlr_liquidado AS DECIMAL)) AS total_liquidado   FROM despesa_despesa   WHERE ano_referencia BETWEEN 2023 AND 2025   GROUP BY ano_referencia, dsc_funcao), ranked AS (  SELECT ano_referencia, dsc_funcao, total_liquidado,     ROW_NUMBER() OVER (PARTITION BY ano_referencia ORDER BY total_liquidado DESC) AS rn   FROM agg) SELECT ano_referencia, dsc_funcao, total_liquidado FROM ranked WHERE rn <= 3 ORDER BY ano_referencia, total_liquidado DESC;",
+  "columns": [
+    "ano_referencia",
+    "dsc_funcao",
+    "total_liquidado"
+  ],
+  "rows": [
+    {
+      "ano_referencia": 2023,
+      "dsc_funcao": "12 - EDUCAÇÃO",
+      "total_liquidado": 47258515.59
+    },
+    {
+      "ano_referencia": 2023,
+      "dsc_funcao": "10 - SAÚDE",
+      "total_liquidado": 46989232.83
+    },
+    {
+      "ano_referencia": 2023,
+      "dsc_funcao": "04 - ADMINISTRAÇÃO",
+      "total_liquidado": 21729702.35
+    },
+    {
+      "ano_referencia": 2024,
+      "dsc_funcao": "10 - SAÚDE",
+      "total_liquidado": 52312374.79
+    },
+    {
+      "ano_referencia": 2024,
+      "dsc_funcao": "12 - EDUCAÇÃO",
+      "total_liquidado": 50165331.22
+    },
+    {
+      "ano_referencia": 2024,
+      "dsc_funcao": "15 - URBANISMO",
+      "total_liquidado": 33787647.19
+    },
+    {
+      "ano_referencia": 2025,
+      "dsc_funcao": "12 - EDUCAÇÃO",
+      "total_liquidado": 31269723.39
+    },
+    {
+      "ano_referencia": 2025,
+      "dsc_funcao": "10 - SAÚDE",
+      "total_liquidado": 27628360.47
+    },
+    {
+      "ano_referencia": 2025,
+      "dsc_funcao": "15 - URBANISMO",
+      "total_liquidado": 15525221.29
+    }
+  ],
+  "row_count": 9,
+  "col_count": 3,
+  "elapsed_ms": 159.84,
+  "error": null
+}

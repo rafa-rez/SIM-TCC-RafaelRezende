@@ -1,0 +1,12 @@
+{
+  "id_teste": "107",
+  "sql": "SELECT SUM(CAST(\"VALOR PARCELA\" AS DECIMAL)) AS total_pago_bpc FROM cgu_bpc WHERE ano_referencia = 2025;",
+  "ok": true,
+  "error": null,
+  "row_count": 1,
+  "rows": [
+    {
+      "total_pago_bpc": 20188286.32
+    }
+  ]
+}

@@ -4,21 +4,49 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{graphicx}
-\usepackage{url}
+\usepackage[hyphens]{url}
+\usepackage{array}
 \usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{colortbl}
+\usepackage{upquote}
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta, positioning, calc, fit, backgrounds}
+\usetikzlibrary{arrows.meta, positioning, calc, fit, backgrounds, babel}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
 \usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[scaled=0.88]{couriers}
+\usepackage{flafter}
+\usepackage{placeins}
 \usepackage[alf,abnt-etal-list=0]{abntex2cite}
-\hyphenation{WhatsApp}
+\hyphenation{WhatsApp DuckDB Qdrant SICOM}
 
+% Paleta editorial sóbria (legível em tela e impressão P&B)
+\definecolor{simPrimary}{RGB}{38,70,116}
+\definecolor{simAccent}{RGB}{196,104,44}
+\definecolor{simTeal}{RGB}{24,112,102}
+\definecolor{simRedTxt}{RGB}{155,34,34}
+
+% Controle tipográfico rigoroso (sem viúvas/órfãs nem hifenização entre páginas)
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\brokenpenalty=10000
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.82}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
 
 \title{SIM --- Sistema de Informações Municipais:\\
 Acesso Conversacional a Dados Abertos Governamentais}
 
-\author{Rafael A. S. Rezende\inst{1}, Denilson A. Pereira\inst{1}}
+\author{Rafael A. S. Rezende, Denilson A. Pereira}
 
 \address{Departamento de Ciência da Computação -- Universidade Federal de Lavras (UFLA)\\
   Caixa Postal 3037 -- 37200-900 -- Lavras -- MG -- Brasil\\
@@ -26,398 +54,625 @@ Acesso Conversacional a Dados Abertos Governamentais}
 }
 
 \begin{document}
+\shorthandoff{"}
 
 \maketitle
 
 \begin{otherlanguage}{english}
 \begin{abstract}
-Municipal open data is essential for social accountability, yet effective public access remains constrained by complex transparency portals and relational database schemas. We present SIM (Sistema de Informações Municipais), a multi-instance conversational platform that integrates document retrieval over official municipal gazettes and analytical query generation via Text-to-SQL over state accounting (SICOM/TCE-MG) and federal (CGU) databases. We evaluate the pilot instance of Caeté, Minas Gerais, deployed over WhatsApp with LLM-based orchestration. Empirical validation was conducted across three experimental batches: Text-to-SQL on 80 executable cases derived from ten analytical intents (Baseline E1: 97.5\% VSR and 62.5\% EF; domain-adapted Prompt B: 100\% VSR and 72.5\% EF, 95\% CI for EF: 61.9--81.1\%) and document retrieval over 40 stratified queries (100\% Recall@5 and 97.5\% MRR under hybrid search versus 22.5\% under dense search alone, demonstrating the necessity of hybrid retrieval for numbered legal acts). All experimental artifacts are publicly available for offline replication.
+Municipal open data is vital for social accountability, yet remains restricted to specialists. We present SIM (\textit{Sistema de Informações Municipais}), a conversational platform built for multi-city replication and evaluated in the municipality of Caeté (MG) via \mbox{WhatsApp}, combining document retrieval (RAG) over official gazettes with Text-to-SQL over state (SICOM/TCE-MG) and federal (CGU) accounting bases. Across 80 analytical queries under exact functional equivalence, a compact large language model (LLM) guided by a retrospectively adapted prompt executed 100\% without error and reached 71.25\% equivalence (vs.\ 62.50\% baseline; McNemar $p = 0.1435$). On a 30-query external holdout, adapted and baseline prompts tied at 83.33\% (100\% vs.\ 90\% on hard queries; 70\% vs.\ 80\% on easy ones). Across 40 decrees, hybrid retrieval (semantic search with exact numeric act-identifier lexical matching) achieved 100\% automated top-5 recall (97.50\% manual) versus 22.50\% purely semantic. LLM-judge audits confirmed 86.7\% SQL ($n=30$) and 95.0\% RAG ($n=20$) final answers faithful to retrieved outputs. Repository with code, datasets, and benchmarks available at the end of the article.
 \end{abstract}
 \end{otherlanguage}
 
 \begin{resumo}
-Dados abertos municipais são instrumentos essenciais de fiscalização social, mas o acesso efetivo permanece restrito a usuários com domínio técnico de portais de transparência e linguagens de consulta estruturada. Este artigo apresenta o SIM (Sistema de Informações Municipais), plataforma conversacional multi-instância que integra recuperação documental sobre o Diário Oficial e consulta analítica via Text-to-SQL sobre bases contábeis estaduais do SICOM e federais da Controladoria-Geral da União. Avalia-se a instância piloto do município de Caeté, em Minas Gerais, integrada ao WhatsApp com orquestração por modelos de linguagem. A validação empírica organizou-se em três lotes experimentais: Text-to-SQL com 80 casos executáveis derivados de dez intenções analíticas centrais (linha de base E1 com VSR de 97,5\% e EF de 62,5\%; Prompt B sob adaptação de domínio, com VSR de 100\% e EF de 72,5\%, IC 95\% da EF: 61,9--81,1\%) e recuperação documental com 40 perguntas estratificadas (Recall@5 de 100\% e MRR de 97,5\% na configuração híbrida, ante 22,5\% na busca densa isolada, comprovando a necessidade de recuperação híbrida para atos normativos numerados). Os artefatos experimentais estão disponíveis publicamente para replicação offline.
+Dados abertos municipais são essenciais à fiscalização social, mas seguem restritos a especialistas. Apresenta-se o SIM (Sistema de Informações Municipais), plataforma conversacional projetada para replicação multicidade e avaliada no município de Caeté (MG) via WhatsApp, integrando recuperação documental (RAG) sobre o Diário Oficial e Text-to-SQL sobre bases contábeis estaduais (SICOM/TCE-MG) e federais (CGU). Em 80 consultas analíticas sob equivalência funcional exata, um modelo de linguagem (LLM) compacto guiado por um \textit{prompt} (instrução de contexto) adaptado retrospectivamente executou 100\% sem erro e atingiu 71,25\% de equivalência (contra 62,50\% na linha de base; McNemar $p = 0{,}1435$). No \textit{holdout} externo (30 consultas), os \textit{prompts} adaptado e base empataram em 83,33\% (100\% \textit{vs.} 90\% nos difíceis; 70\% \textit{vs.} 80\% nos fáceis). Em 40 decretos, a busca híbrida (busca semântica combinada a casamento léxico por identificador numérico exato do ato) alcançou 100\% no top-5 automatizado (97,50\% manual), contra 22,50\% puramente semântica. Auditorias por LLM avaliador registraram 86,7\% (SQL, $n=30$) e 95,0\% (RAG, $n=20$) de respostas finais fiéis aos dados recuperados. Repositório com código, bases e testes disponível ao final do artigo.
 \end{resumo}
 
+% ============================================================================
 \section{Introdução}
+\label{sec:intro}
+% ============================================================================
 
-A Lei de Acesso à Informação (Lei nº 12.527/2011) consolidou o direito de consulta a dados governamentais no Brasil. Em nível municipal, repositórios como o Sistema Informatizado de Contas dos Municípios (SICOM)\footnote{SICOM/TCE-MG: \url{https://dadosabertos.tce.mg.gov.br/}}, mantido pelo Tribunal de Contas do Estado de Minas Gerais (TCE-MG), e portais federais complementares, a exemplo da Controladoria-Geral da União (CGU)\footnote{Portal da Transparência: \url{https://portaldatransparencia.gov.br/}} e da Secretaria do Tesouro Nacional por meio do Siconfi\footnote{Siconfi: \url{https://www.tesourotransparente.gov.br/consultas/consultas-siconfi/}}, reúnem registros contábeis de despesas, receitas, contratos e folhas de pagamento. Contudo, a consulta efetiva permanece restrita a especialistas capazes de navegar em esquemas relacionais complexos e vocabulários fiscais controlados.
+A Lei de Acesso à Informação (Lei nº 12.527/2011) consolidou no Brasil o acesso a dados governamentais abertos. Em âmbito municipal, repositórios como o Sistema Informatizado de Contas dos Municípios (SICOM)\footnote{Portal oficial do TCE-MG (acesso ao SICOM): \url{https://www.tce.mg.gov.br/}}, esquema contábil padronizado adotado pelos 853 municípios mineiros sob o Tribunal de Contas do Estado de Minas Gerais (TCE-MG), e bases federais da Controladoria-Geral da União (CGU)\footnote{Portal da Transparência: \url{https://portaldatransparencia.gov.br/}} e do Sistema de Informações Contábeis e Fiscais do Setor Público Brasileiro (Siconfi), mantido pela Secretaria do Tesouro Nacional (STN)\footnote{Siconfi/STN: \url{https://siconfi.tesouro.gov.br/}}, reúnem registros detalhados de receitas, despesas, contratos, licitações e pessoal. Na prática, porém, a exploração desses dados segue restrita a especialistas capazes de manipular esquemas relacionais extensos, códigos contábeis e dezenas de arquivos tabulares heterogêneos.
 
-Nesse cenário, os modelos de linguagem de grande escala (LLMs --- \textit{Large Language Models}) viabilizam novas formas de interação entre cidadãos e bases governamentais. Por um lado, as técnicas de tradução de linguagem natural para SQL (Text-to-SQL) convertem perguntas livres diretamente em consultas estruturadas executáveis sobre bancos de dados relacionais \cite{Yu2018Spider,Li2024BIRD,Qu2025CodeS}. Por outro lado, a recuperação aumentada por geração (RAG) permite consultar acervos documentais não estruturados, recuperando trechos textuais relevantes para fundamentar a resposta gerada pelo modelo \cite{Lewis2020RAG,Gao2024RAGSurvey,Sharma2025RAGSurvey}. A integração dessas duas abordagens no contexto da tecnologia cívica (GovTech) oferece uma oportunidade concreta para reduzir barreiras técnicas e democratizar o acesso à transparência pública \cite{Janssen2020GovTech,Lei2024SICOM}.
+Na literatura recente, modelos de linguagem de grande escala (LLMs --- \textit{Large Language Models}) vêm sendo explorados como interfaces conversacionais entre usuários não técnicos e bases de dados \cite{Hong2025Survey,Gao2024RAGSurvey}. Técnicas de tradução de linguagem natural para SQL (Text-to-SQL) convertem perguntas livres em consultas relacionais executáveis \cite{Yu2018Spider,Li2024BIRD,Hong2025Survey}, enquanto a geração aumentada por recuperação (\textit{Retrieval-Augmented Generation}, RAG) localiza trechos em acervos documentais para fundamentar respostas textuais \cite{Lewis2020RAG,Gao2024RAGSurvey}. No setor público (\textit{GovTech}), combinar ambas as frentes com governança de dados aproxima o cidadão tanto de números financeiros quanto de atos normativos oficiais \cite{Janssen2020GovTech,Lei2024SICOM}.
 
-Apesar desse potencial, a aplicação prática dessas tecnologias a dados municipais brasileiros impõe desafios relevantes. Destacam-se a heterogeneidade e a extensão dos esquemas contábeis, a presença frequente de dados incompletos ou ruidosos, a coexistência de dados financeiros tabulares e atos normativos publicados no Diário Oficial, além da exigência de respostas com baixa latência em canais de comunicação acessíveis, como o WhatsApp.
+Aplicar essas técnicas a dados municipais brasileiros envolve desafios concretos: esquemas contábeis extensos e ruidosos, omissões reais de publicação, a necessidade de consultar simultaneamente dados financeiros tabulares e atos normativos publicados no Diário Oficial, além da demanda por baixa latência e baixo custo em canais populares de mensageria como o WhatsApp. Nesses sistemas, a geração de consultas SQL e respostas em linguagem natural é orientada por um \textit{prompt}, isto é, um texto de instrução que fornece ao modelo o esquema do banco de dados e convenções de negócio. Para orientar a investigação, formulam-se duas questões de pesquisa e respectivas hipóteses:
 
-Diante desse panorama, este trabalho investiga a seguinte questão de pesquisa: \emph{É viável integrar recuperação documental e Text-to-SQL em canal conversacional para consulta a dados públicos municipais, e qual a eficácia de regras de domínio no \textit{prompt} --- o texto de instrução em linguagem natural fornecido ao modelo antes de cada consulta, contendo o esquema do banco de dados e as regras de negócio aplicáveis --- frente ao uso de modelos de linguagem de maior porte na fidelidade das respostas tabulares?}
+\begin{itemize}
+    \item \textbf{QP1 (Viabilidade de integração):} \emph{É funcionalmente viável integrar recuperação documental (RAG) sobre Diários Oficiais e consultas analíticas via Text-to-SQL sobre bases contábeis abertas em uma arquitetura conversacional interativa em tempo real no WhatsApp?}\\[2pt]
+    \textbf{H1:} A orquestração de ambos os subsistemas viabiliza o atendimento conversacional a demandas cívicas com latência e custo compatíveis com uso público, mesmo diante de lacunas e inconsistências reais nos dados públicos municipais.
+    \item \textbf{QP2 (Regras de domínio \textit{versus} porte do modelo):} \emph{Na geração de SQL sobre o esquema contábil municipal, incorporar regras de domínio no \textit{prompt} de um LLM compacto produz maior equivalência funcional do que substituí-lo por um modelo de maior porte sem regras adicionais, mantendo baixa latência e baixo custo por consulta?}\\[2pt]
+    \textbf{H2:} A adaptação declarativa do \textit{prompt} entrega melhor equilíbrio entre equivalência funcional, latência e custo do que o aumento isolado do porte do modelo.
+\end{itemize}
 
-Assumem-se as seguintes hipóteses de trabalho: (i)~a orquestração entre RAG e Text-to-SQL é funcionalmente viável para atender demandas cidadãs sobre dados municipais abertos, e (ii)~a inclusão de regras específicas do domínio contábil no contexto do modelo proporciona maior fidelidade funcional do que a simples substituição do modelo por uma versão de maior escala, mantendo a latência e os custos operacionais em níveis compatíveis com canais síncronos de mensageria.
+Para investigar QP1 e QP2, desenvolveu-se o SIM (Sistema de Informações Municipais), uma plataforma modular projetada para replicação multicidade entre municípios mineiros sob o padrão SICOM e validada na instância piloto de Caeté (código IBGE 3110004). A escolha do piloto decorreu da proximidade com agentes políticos e técnicos locais para o levantamento de demandas reais de controle social. Além disso, o acervo público de Caeté expõe uma falha concreta de transparência municipal: embora os dados contábeis cubram integralmente seis exercícios (2020--2025), a prefeitura deixou de publicar a folha nominal de remuneração de servidores entre 2020 e 2022 (disponibilizando-a apenas a partir de 2023). Essa lacuna real permitiu avaliar a robustez operacional da plataforma sob condições autênticas de transparência incompleta.
 
-Para investigar essas hipóteses, desenvolveu-se o SIM (Sistema de Informações Municipais), uma plataforma conversacional concebida como uma arquitetura genérica e replicável para municípios brasileiros. A escolha do município de Caeté (MG, código IBGE 3110004) para a instância piloto decorreu da proximidade a gestores e atores públicos locais para levantamento de demandas reais de transparência cívica, combinada ao interesse mútuo de viabilizar a fiscalização cidadã. Ademais, a base contábil de Caeté reúne uma série histórica orçamentária contínua de 2020 a 2025, coexistindo com lacunas reais decorrentes da omissão de publicação da folha nominal de servidores nos exercícios de 2020 a 2022 (disponibilizada apenas a partir de 2023), o que permitiu avaliar empiricamente a resiliência do sistema sob condições autênticas de transparência municipal.
-
-As contribuições principais deste trabalho são:
+As principais contribuições deste trabalho são:
 \begin{enumerate}
-    \item Arquitetura do SIM, integrando orquestração cognitiva por modelo de linguagem, recuperação documental e tradução Text-to-SQL em canal conversacional no WhatsApp;
-    \item Pipeline reprodutível de extração, transformação e carga (ETL) para normalização e exposição analítica de dados contábeis e normativos municipais;
-    \item Conjunto de referência estruturado com 80 casos de consulta SQL e 40 consultas documentais para avaliação experimental;
-    \item Protocolo de avaliação quantitativo baseado em taxa de SQL válida, equivalência funcional com tolerância fiscal, métricas de recuperação documental (Recall@$k$ --- presença do trecho correto entre os $k$ primeiros resultados --- e MRR, do inglês \textit{Mean Reciprocal Rank}) e análise de significância estatística --- todas formalmente definidas na Seção 4.2;
-    \item Avaliação empírica comparativa evidenciando o impacto de regras de domínio na geração de SQL e a necessidade de recuperação híbrida para atos normativos numerados.
+    \item A arquitetura conversacional do SIM, projetada para replicação multicidade e validada em Caeté, integrando orquestração por LLM, RAG híbrido (busca semântica e casamento léxico por identificador do ato) e Text-to-SQL via WhatsApp sobre motor analítico em memória (\texttt{DuckDB}) e banco vetorial (\texttt{Qdrant}) (Seção~\ref{sec:sim});
+    \item Conjuntos de referência públicos compostos por 80 consultas SQL principais, 30 consultas SQL de validação externa (\textit{holdout}) e 40 perguntas sobre decretos municipais, divididas entre pedidos por número de ato e perguntas temáticas (Seção~\ref{sec:golden});
+    \item Um protocolo quantitativo e qualitativo baseado em taxa de SQL executável (\textit{Valid SQL Rate}, VSR), equivalência funcional exata (EF), métricas de recuperação no topo do ranking (Recall@5 e MRR@5) e avaliação automatizada das respostas finais por modelo avaliador (\textit{LLM-as-a-Judge}) (Seções~\ref{sec:fund_metricas} e \ref{sec:metodologia});
+    \item Uma análise empírica que quantifica o efeito de regras de domínio e tamanho de contexto no Text-to-SQL, o ganho da recuperação híbrida em decretos numerados e os limites da etapa gerativa mesmo sob alta recuperação (Seção~\ref{sec:resultados}).
 \end{enumerate}
 
+% ============================================================================
+\section{Fundamentação Teórica}
+\label{sec:fundamentacao}
+% ============================================================================
+
+\subsection{Modelos de Linguagem e Tradução Text-to-SQL}
+\label{sec:fund_text2sql}
+
+A tarefa de Text-to-SQL consiste em traduzir uma pergunta em linguagem natural $q$, dado um esquema relacional $S$ --- usualmente descrito em DDL (\textit{Data Definition Language}, declarações \texttt{CREATE TABLE} com tabelas, colunas e tipos) ---, em uma consulta SQL executável \cite{Hong2025Survey}. Os avanços da área foram impulsionados por benchmarks públicos: o \textit{Spider} \cite{Yu2018Spider} consolidou a acurácia de execução (\textit{Execution Accuracy}, EX) em bancos sintéticos em inglês, enquanto o \textit{BIRD} \cite{Li2024BIRD} introduziu bases extensas, valores ruidosos e dependência de conhecimento externo de domínio, evidenciando quedas severas de desempenho em cenários reais.
+
+Para lidar com esquemas grandes e ambiguidades semânticas, métodos recentes combinam vinculação de esquema (\textit{schema linking}, isto é, mapear termos da pergunta às tabelas e colunas pertinentes), exemplos de consulta inseridos no \textit{prompt} (\textit{few-shot}) e decomposição em múltiplos passos --- como RAT-SQL \cite{Wang2020RATSQL}, DIN-SQL \cite{Pourreza2024DIN}, DAIL-SQL \cite{Gao2024DAILSQL}, CHESS \cite{Talaei2024CHESS}, CodeS \cite{Qu2025CodeS}, LinkAlign \cite{Wang2025LinkAlign} e filtragem por otimização de mochila \cite{Yuan2025Knapsack}. Estudos de adaptação de domínio ressaltam que bases corporativas e governamentais exigem explicitar convenções e conhecimento específico do negócio \cite{Li2024BIRD,Tian2025DomainAdapt}, ao passo que contextos excessivamente longos --- medidos em \textit{tokens}, subunidades textuais processadas pelo LLM --- degradam a atenção do modelo a trechos intermediários (\textit{lost in the middle}) \cite{Liu2023LostMiddle}. No SIM, essas evidências motivam combinar esquema compactado, amostragem estática de valores reais (\textit{Smart Sampling}) e exemplos \textit{few-shot} em requisição única, preservando baixa latência e baixo custo condizentes com mensageria instantânea.
+
+\subsection{Recuperação Aumentada por Geração (RAG)}
+\label{sec:fund_rag}
+
+A arquitetura RAG combina um recuperador (\textit{retriever}) e um gerador (\textit{generator}) \cite{Lewis2020RAG,Gao2024RAGSurvey}. Documentos extensos são segmentados em blocos (\textit{chunks}) convertidos em vetores densos (\textit{embeddings}) armazenados em um banco vetorial. Para cada pergunta, o recuperador seleciona os $k$ trechos semanticamente mais similares e os injeta no \textit{prompt} do LLM para fundamentar a resposta em evidências locais \cite{Asai2024SelfRAG,Sharma2025RAGSurvey}.
+
+Entretanto, recuperadores puramente densos, como o DPR (\textit{Dense Passage Retrieval}) \cite{Karpukhin2020DPR}, codificam proximidade semântica global e frequentemente falham em correspondências literais de códigos e identificadores numéricos (por exemplo, distinguir ``Decreto nº 142/2024'' de ``Decreto nº 143/2024''). A literatura contorna essa limitação combinando busca vetorial com casamento léxico esparso ou exato --- como o ranqueamento estatístico por termos BM25 (\textit{Best Matching 25}) \cite{Robertson2009BM25} e arquiteturas híbridas \cite{Luan2021Hybrid,Lin2021Pyserini} ---, abordagem decisiva para Diários Oficiais em que usuários referenciam atos pelos seus identificadores numéricos exatos.
+
+\subsection{Dados Abertos Municipais e o Padrão SICOM}
+\label{sec:fund_sicom}
+
+O SICOM é o sistema oficial de prestação de contas dos 853 municípios mineiros perante o TCE-MG. Os arquivos abertos são publicados anualmente em CSV delimitado por \texttt{"|"} em módulos temáticos de receitas, contratos, licitações, frota, folha de pessoal e ciclo da despesa pública --- composto no Brasil por \textbf{empenho} (reserva orçamentária prévia), \textbf{liquidação} (verificação do serviço prestado), \textbf{pagamento} (desembolso efetivo) e \textbf{restos a pagar} (despesas empenhadas em exercício anterior cujo pagamento ocorre no ano seguinte). O esquema emprega dezenas de tabelas ligadas por chaves técnicas sequenciais (\texttt{seq\_empenho}, \texttt{seq\_contrato}, \texttt{seq\_licitacao}, \texttt{seq\_dim\_pessoa}), códigos de órgão (\texttt{cod\_orgao}, distinguindo Câmara, Prefeitura e autarquias) e datas armazenadas como inteiros no formato \texttt{YYYYMMDD}.
+
+Os arquivos brutos carregam ainda ruídos típicos de sistemas legados municipais: registros preenchidos com marcadores genéricos (\texttt{-1}, \texttt{NÃO\ INFORMADO}, \texttt{DIVERSOS}), desvios ortográficos (como \texttt{INEXIBILIDADE} em vez de \texttt{INEXIGIBILIDADE}) e lacunas de publicação. Complementarmente, o SIM integra bases federais da CGU (transferências voluntárias, despesas por favorecido e programas sociais como Bolsa Família e Benefício de Prestação Continuada --- BPC), nas quais o CPF de pessoas físicas é parcialmente mascarado conforme a Lei Geral de Proteção de Dados (LGPD).
+
+\subsection{Métricas de Avaliação e Exemplos Ilustrativos}
+\label{sec:fund_metricas}
+
+Para cada consulta $i \in \{1,\dots,N_{\text{SQL}}\}$ de um conjunto de referência Text-to-SQL, sejam \mbox{$Q_i^{(r)}$} a consulta de referência (gabarito), \mbox{$Q_i^{(g)}$} a consulta gerada pelo modelo e \mbox{$R_i$}, \mbox{$G_i$} seus respectivos resultados tabulares. Antes da comparação, aplica-se a cada célula tabular uma rotina determinística de normalização: nulos são unificados; textos perdem espaços laterais e passam a maiúsculas; vírgulas decimais viram ponto; e valores numéricos são arredondados em quatro casas decimais (\texttt{Decimal("0.0001")}).
+
+\paragraph{Taxa de SQL Válida (VSR).}
+A VSR (\textit{Valid SQL Rate}) mede a proporção de consultas que executam sem erro no Sistema Gerenciador de Banco de Dados (SGBD) alvo, abrangendo ausência de erros sintáticos, de esquema, de vinculação de tipos ou colunas inexistentes (\textit{Binder Error}) e de tempo de execução:
+\begin{equation}
+\text{VSR} = \frac{1}{N_{\text{SQL}}} \sum_{i=1}^{N_{\text{SQL}}} \mathbb{I}\!\left[Q_i^{(g)} \text{ executa sem erro no SGBD alvo}\right]
+\end{equation}
+onde $\mathbb{I}[\cdot]$ vale 1 quando a condição é verdadeira e 0 caso contrário.
+
+\paragraph{Equivalência Funcional (EF).}
+Em benchmarks tradicionais como \textit{Spider} e \textit{BIRD} \cite{Yu2018Spider,Li2024BIRD}, a acurácia de execução (\textbf{EX}) ignora nomes de colunas (\textit{aliases}), mas exige igualdade estrita no número de colunas retornadas; já uma versão ainda mais rígida (\textbf{EX estrita}) exige coincidência simultânea de aridade e \textit{aliases}. Em arquiteturas conversacionais como o SIM, porém, o cidadão nunca vê a tabela SQL bruta nem os nomes das colunas, pois o JSON resultante é interpretado por um agente conversacional central (o orquestrador, detalhado na Seção~\ref{sec:arquitetura}) para redigir a resposta em linguagem natural. Assim, penalizar um \textit{alias} distinto (\texttt{total\_gasto} em vez de \texttt{vlr\_total}) ou uma coluna contextual adicional (como o código do órgão ao lado de seu nome) distorce a medição da utilidade real.
+
+Define-se então a \textbf{Equivalência Funcional (EF)} sobre o conjunto $C_i$ de colunas essenciais da resposta (ou todas as colunas de $R_i$, quando não especificado um subconjunto mínimo). Para $\text{VSR}_i = 1$, tem-se $\text{EF}_i = 1$ se e somente se:
+\begin{enumerate}
+    \item \textbf{Cardinalidade e projeção compatíveis:} $|G_i| = |R_i|$ e \mbox{$|\mathrm{cols}(G_i)| \ge |\mathrm{cols}(R_i)|$} (permitem-se colunas contextuais extras, mas não omissão de linhas ou colunas essenciais);
+    \item \textbf{Ordenação determinística de linhas:} todas as \emph{linhas inteiras} normalizadas de $R_i$ e $G_i$ são ordenadas lexicograficamente antes da extração dos vetores de coluna, preservando o vínculo posicional entre cada entidade e seu respectivo valor;
+    \item \textbf{Igualdade exata após normalização:} para cada coluna $c \in C_i$, existe coluna em $G_i$ cujo vetor normalizado é \emph{exatamente igual} ao de $R_i$, sem margem de tolerância relativa (evitando equiparar indevidamente valores discretos próximos, como anos consecutivos ou contagens inteiras distintas).
+\end{enumerate}
+
+A EF agregada é dada pela Equação~\eqref{eq:ef}, e a Tabela~\ref{tab:ex_ef} ilustra o contraste entre EX estrita e EF (limitações dessa heurística são discutidas na Seção~\ref{sec:ameacas}):
+\begin{equation}
+\label{eq:ef}
+\text{EF} = \frac{1}{N_{\text{SQL}}} \sum_{i=1}^{N_{\text{SQL}}} \mathbb{I}\!\left[\text{EF}_i = 1\right]
+\end{equation}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{threeparttable}
+\caption{Exemplo ilustrativo de EX estrita \textit{versus} EF para \emph{``Total liquidado por secretaria em 2024''} ($C_i = \{\texttt{orgao}, \texttt{total}\}$)}
+\label{tab:ex_ef}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lr@{\hspace{1.1cm}}rlr}
+\toprule
+\multicolumn{2}{c@{\hspace{1.1cm}}}{\textbf{Gabarito ($R_i$)}} & \multicolumn{3}{c}{\textbf{Saída gerada ($G_i$)}} \\
+\cmidrule(l{0pt}r{1.1cm}){1-2} \cmidrule(lr){3-5}
+\texttt{orgao} & \texttt{total} & {\color{black!50}\texttt{cod} \textit{(extra)}} & \texttt{secretaria} & \texttt{soma\_liq} \\
+\midrule
+SAÚDE & 52312374.79 & {\color{black!50}1} & Educação & 50165331.22 \\
+EDUCAÇÃO & 50165331.22 & {\color{black!50}2} & Saúde & 52312374.79 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textbf{EX estrita ({\color{simRedTxt}$\times$} = 0):} reprova pelos \textit{aliases} distintos (\texttt{secretaria}, \texttt{soma\_liq}), pela coluna extra \texttt{cod} e pela ordem das linhas (a EX padrão do Spider/BIRD também reprovaria pela coluna extra).
+\item \textbf{EF ({\color{simTeal}$\checkmark$} = 1):} após normalização e ordenação de \emph{linhas inteiras}, as tuplas \texttt{(EDUCAÇÃO, 50165331.22)} e \texttt{(SAÚDE, 52312374.79)} casam exatamente com $C_i$. Caso os valores estivessem trocados entre secretarias, o pareamento por linha falharia ($\text{EF} = 0$).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\FloatBarrier
+\paragraph{Métricas de Recuperação Documental (Recall@$k$ e MRR@$k$).}
+Para o subsistema RAG ($N_{\text{RAG}}$ consultas, $k = 5$), avaliam-se o \textbf{Recall@5} (equivalente a Hit@5, por haver um ato alvo por consulta) e o \textbf{MRR@5} (\textit{Mean Reciprocal Rank} truncado em $k = 5$) \cite{BaezaYates2011}:
+\begin{equation}
+\text{Recall@}k = \frac{1}{N_{\text{RAG}}} \sum_{i=1}^{N_{\text{RAG}}} \mathbb{I}\!\left[d_i^{*} \in \text{top-}k_i\right], \qquad
+\text{MRR@}k = \frac{1}{N_{\text{RAG}}} \sum_{i=1}^{N_{\text{RAG}}} \frac{\mathbb{I}[\text{rank}_i \leq k]}{\text{rank}_i}
+\end{equation}
+onde $d_i^{*}$ é o ato esperado e $\text{rank}_i \in \{1,\dots,k\}$ é a posição do primeiro \textit{chunk} cujo conteúdo textual corresponde a $d_i^{*}$ (contribuindo com $0$ se ausente do top-$k$). O casamento verifica o conteúdo textual --- e não apenas o nome do PDF --- pois uma mesma edição do Diário Oficial reúne dezenas de atos. A Tabela~\ref{tab:ex_rag} ilustra o cálculo em três cenários.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{threeparttable}
+\caption{Exemplo ilustrativo do cálculo de Recall@5 e MRR@5 ($k = 5$)}
+\label{tab:ex_rag}
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.25cm}>{\raggedright\arraybackslash}p{6.45cm}ccc}
+\toprule
+\textbf{Consulta (Alvo $d_i^*$)} & \textbf{Top-5 recuperado (posições 1 $\rightarrow$ 5)} & \textbf{Rank} & \textbf{Hit@5} & \textbf{RR@5 ($1/\text{rank}$)} \\
+\midrule
+\textbf{Q1:} Decreto 142/2024 & \colorbox{simTeal!15}{\textbf{\color{simTeal}$\star$ 142/24}} $\cdot$ 143/24 $\cdot$ 098/24 $\cdot$ 012/23 $\cdot$ 201/24 & 1º & 1 & $1/1 = 1{,}00$ \\
+\textbf{Q2:} Estiagem (2024) & 233/24 $\cdot$ \colorbox{simTeal!15}{\textbf{\color{simTeal}$\star$ 247/24}} $\cdot$ 210/24 $\cdot$ 015/24 $\cdot$ 199/24 & 2º & 1 & $1/2 = 0{,}50$ \\
+\textbf{Q3:} Decreto 081/2023 & 080/23 $\cdot$ 082/23 $\cdot$ 085/23 $\cdot$ 011/23 $\cdot$ 104/23 \textit{(alvo em 6º)} & $>5$ & 0 & $0{,}00$ \\
+\midrule
+\textbf{Agregado (Q1--Q3)} & \textit{2 de 3 atos localizados no top-5 (média das colunas)} & --- & \textbf{66,7\%} & \textbf{50,0\%} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item O destaque {\color{simTeal}$\star$} indica o ato alvo no ranking. Caindo da 1ª para a 2ª posição (Q2), o Recall@5 não muda, mas o MRR@5 cai pela metade; fora do top-5 (Q3), ambas as métricas zeram.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\paragraph{Avaliação Automatizada da Síntese, Incerteza e Testes Estatísticos.}
+Para auditar a resposta final em linguagem natural produzida pelo agente conversacional (orquestrador), adota-se a abordagem \textit{LLM-as-a-Judge} \cite{Zheng2023LLMJudge}, em que um modelo avaliador atribui notas Likert (1--5) em quatro dimensões (adequação semântica, fidelidade aos dados/trechos, completude e clareza para o cidadão) e um veredito categórico (\texttt{correto}, \texttt{parcialmente\_\allowbreak correto} ou \texttt{incorreto}), acrescido no eixo RAG de um marcador binário de alucinação (invenção de fatos ou números ausentes na fonte) ou omissão. Com base nesse paradigma, define-se neste trabalho o \textbf{JAR} (\textit{Judge Agreement Rate}, proporção do total de respostas avaliadas que receberam veredito \texttt{correto} ou \texttt{parcialmente\_\allowbreak correto}, pontuando \texttt{incorreto} como falha) em conjunto com a \textbf{taxa estrita} (proporção do total classificada apenas como \texttt{correto}, penalizando também \texttt{parcialmente\_\allowbreak correto}), enfatizando que o avaliador mede a fidelidade da verbalização à evidência recebida pelo agente, e não a correção da consulta SQL frente ao gabarito contábil. Todas as proporções trazem intervalos de confiança (IC) de Wilson a 95\% \cite{Wilson1927,Agresti1998}, e comparações pareadas utilizam o teste exato bicaudal de McNemar \cite{McNemar1947} ($\alpha = 0{,}05$).
+
+% ============================================================================
 \section{Trabalhos Relacionados}
+\label{sec:relacionados}
+% ============================================================================
 
-Esta seção analisa os principais trabalhos relacionados na literatura, organizados em três eixos: interfaces Text-to-SQL e seus benchmarks (Seção 2.1), recuperação documental em textos governamentais (Seção 2.2) e aplicações de GovTech para transparência pública (Seção 2.3).
+A aplicação de ciência de dados e interfaces inteligentes ao setor público avança em frentes ainda desconectadas do cidadão leigo. \citeonline{Janssen2012OpenData} mostram que publicar arquivos abertos não assegura transparência efetiva quando barreiras técnicas impedem sua interpretação por não especialistas. Em Minas Gerais, \citeonline{Lei2024SICOM} aplicam ciência de dados ao SICOM/TCE-MG para auditoria e detecção de anomalias, mas voltados a analistas e órgãos de controle, sem canal conversacional público.
 
-\subsection{Interfaces em Linguagem Natural e Benchmarks Text-to-SQL}
+Em outra vertente, \citeonline{KatsogiannisMeimarakis2023} revisam arquiteturas neurais de tradução Text-to-SQL sobre bases relacionais, enquanto frameworks baseados em LLMs como DIN-SQL \cite{Pourreza2024DIN}, DAIL-SQL \cite{Gao2024DAILSQL}, CHESS \cite{Talaei2024CHESS} e CodeS \cite{Qu2025CodeS} elevam a acurácia em Spider e BIRD via múltiplos turnos de raciocínio ou treinamento dedicado, porém com maior latência e consumo de tokens. O SIM posiciona-se na interseção dessas frentes (Tabela~\ref{tab:relacionados}), combinando Text-to-SQL em chamada única sobre dados contábeis reais (SICOM + CGU) e RAG híbrido sobre Diários Oficiais diretamente no WhatsApp.
 
-O avanço de interfaces em linguagem natural para bancos de dados foi impulsionado por conjuntos de referência públicos. O Spider \cite{Yu2018Spider} estabeleceu a acurácia de execução (Execution Accuracy, EX) como métrica padrão em esquemas sintéticos em inglês. O BIRD \cite{Li2024BIRD} ampliou o desafio para bancos de dados volumosos com valores ruidosos e conhecimento externo, demonstrando que modelos comerciais de linguagem frequentemente obtêm EX inferior a 60\% em condições realistas \cite{Li2024BIRD,Pourreza2024DIN,Zheng2026GovLLM}.
+\begin{table}[!htbp]
+\centering
+\caption{Posicionamento comparativo do SIM frente a abordagens correlatas}
+\label{tab:relacionados}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.4cm}}
+\toprule
+\textbf{Abordagem / Estudo} & \textbf{Público-alvo} & \textbf{Dados Estruturados} & \textbf{Atos / Texto (RAG)} & \textbf{Canal / Latência} \\
+\midrule
+Ciência de dados SICOM \cite{Lei2024SICOM} & Auditores / especialistas & Sim (SICOM) & Não & Painéis / offline \\
+\addlinespace[3pt]
+Text-to-SQL neural clássico \cite{KatsogiannisMeimarakis2023} & Benchmarks acadêmicos & Sim (relacional) & Não & Interfaces / APIs \\
+\addlinespace[3pt]
+Text-to-SQL multi-turno \cite{Pourreza2024DIN,Talaei2024CHESS} & Benchmarks (Spider/BIRD) & Sim (relacional) & Não & Múltiplas chamadas LLM \\
+\addlinespace[3pt]
+\textbf{SIM (este trabalho)} & \textbf{Cidadão leigo} & \textbf{Sim (SICOM + CGU)} & \textbf{Sim (Diário Oficial híbrido)} & \textbf{WhatsApp (1 chamada SQL)} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-Métodos recentes exploram decomposição de consultas, seleção de exemplos e vinculação de esquema (\textit{schema linking}). O DIN-SQL \cite{Pourreza2024DIN} decompõe a geração em etapas sequenciais com autocorreção; o DAIL-SQL \cite{Gao2024DAILSQL} otimiza a seleção de exemplos em contexto; o RAT-SQL \cite{Wang2020RATSQL} codifica relações estruturais do esquema, e frameworks como CHESS \cite{Talaei2024CHESS} e CodeS \cite{Qu2025CodeS} estruturam a síntese modular de SQL. Diferentemente desses métodos que operam com múltiplos turnos de modelo e elevado consumo de tokens, o SIM prioriza baixa latência em requisição única, adaptando o contexto com regras de domínio compiladas.
-
-\subsection{Recuperação Documental em Textos Governamentais}
-
-A técnica RAG (\textit{Retrieval-Augmented Generation}) \cite{Lewis2020RAG,Gao2024RAGSurvey,Asai2024SelfRAG,Sharma2025RAGSurvey,Chen2026RAGGovTech} combina recuperação e geração textual. Modelos densos como DPR \cite{Karpukhin2020DPR} capturam similaridade semântica, mas exibem falhas sistemáticas em consultas contendo identificadores exatos (números e anos de leis). Métodos híbridos que combinam representações densas e esparsas (como BM25 \cite{Robertson2009BM25,Lin2021Hybrid,Lin2021Pyserini}) atenuam essa fragilidade. O SIM contribui ao avaliar empiricamente essa dinâmica sobre acervos reais de Diários Oficiais municipais.
-
-\subsection{GovTech e Posicionamento do SIM}
-
-Iniciativas recentes de ciência de dados aplicada ao SICOM \cite{Lei2024SICOM} exploram auditoria e detecção de anomalias por especialistas. Sistemas como GovChat abordam grafos de conhecimento governamentais \cite{KatsogiannisMeimaris2023GovChat}. O SIM diferencia-se ao oferecer uma plataforma conversacional ponta a ponta voltada ao cidadão leigo, combinando dados estruturados contábeis e atos normativos não estruturados em uma arquitetura de orquestração leve.
-
+\FloatBarrier
+% ============================================================================
 \section{O SIM e a Instância Piloto de Caeté}
+\label{sec:sim}
+% ============================================================================
 
-O SIM é projetado como uma plataforma modular e multi-instância para tecnologia cívica. A arquitetura foi concebida de forma genérica para operar sobre qualquer município brasileiro que disponibilize dados no padrão do SICOM ou esquemas contábeis correlatos. A cidade de Caeté (MG) foi selecionada como estudo de caso piloto por reunir acesso direto aos atores locais, acervo digitalizado de Diários Oficiais e condições autênticas dos desafios de governança de dados municipais. O repositório relacional consolidado da instância unifica duas frentes de dados contábeis abertos no padrão SICOM: (i)~a série histórica orçamentária e contábil, cobrindo continuamente seis exercícios financeiros completos (2020 a 2025) com registros exaustivos de receitas, despesas, empenhos, liquidações, contratos e licitações; e (ii)~o módulo de recursos humanos, contemplando tabelas de servidores e remuneração individualizada (\texttt{pessoa} e \texttt{remuneracao}), disponibilizadas no portal de transparência municipal apenas a partir do exercício de 2023 (2023 a 2025). Nos exercícios de 2020 a 2022, a administração municipal omitiu a publicação dos arquivos de folha de pagamento, configurando uma lacuna histórica real de transparência. Essa convivência entre uma frente contábil contínua e uma folha temporalmente incompleta permitiu validar a resiliência do sistema em condições autênticas do setor público, assegurando que o motor analítico informe a ausência legítima de registros sem induzir alucinações. As subseções a seguir descrevem a arquitetura operacional (Seção 3.1), as fontes de dados e o pipeline de ingestão (Seção 3.2) e as técnicas de engenharia de contexto empregadas (Seção 3.3).
+O SIM adota arquitetura modular projetada para replicação \textbf{multicidade}: o núcleo de software (automação, motor \texttt{DuckDB}, banco vetorial \texttt{Qdrant} e orquestração) é reutilizável, enquanto cada município pode operar sua instância isolada configurando o código IBGE, ingerindo os arquivos locais do SICOM/CGU e do Diário Oficial e declarando eventuais lacunas de publicação. Na instância piloto validada em Caeté (MG, IBGE 3110004), consolidaram-se a série contábil de 2020 a 2025 (receitas, despesas, empenhos, liquidações, pagamentos, contratos, licitações e frota) e o módulo de recursos humanos (\texttt{pessoa\_municipio} e \texttt{remuneracao\_municipio}), publicado pelo município apenas de 2023 a 2025.
 
 \subsection{Arquitetura e Fluxo Operacional}
+\label{sec:arquitetura}
 
-A arquitetura do SIM é organizada em três camadas funcionais, conforme ilustrado na Figura~\ref{fig:arquitetura}:
+A arquitetura do sistema organiza-se em três camadas integradas (Figura~\ref{fig:arquitetura}):
+\begin{itemize}
+    \item \textbf{Canal conversacional:} o cidadão envia mensagens pelo WhatsApp. O gateway \texttt{WAHA} (\textit{WhatsApp HTTP API}) \cite{WAHA2024} encaminha eventos via \textit{webhook} à plataforma de automação de fluxos \texttt{n8n} \cite{n8n2024}, que aciona o orquestrador baseado em \texttt{GPT-4o} \cite{OpenAI2024GPT4o}. Diferentemente do subsistema SQL --- no qual \texttt{GPT-4o} apresentou latência elevada ao processar o DDL compactado das 86 \textit{views} (Seção~\ref{sec:res_lote1}) ---, no orquestrador esse modelo recebe apenas a pergunta curta e o retorno enxuto do subsistema, operando em cerca de 2--3~s para redigir a resposta em linguagem acessível, listar os arquivos consultados e incluir o aviso de conteúdo gerado por Inteligência Artificial (IA).
+    \item \textbf{Recuperação e consulta:} o orquestrador classifica a intenção e aciona o subsistema especializado. Perguntas normativas seguem ao RAG híbrido (que devolve trechos e PDFs); perguntas quantitativas seguem ao Text-to-SQL (\texttt{GPT-4.1-mini}), que gera a consulta, executa-a no \texttt{DuckDB} e devolve a tabela JSON com a lista de CSVs consultados. Em perguntas mistas que demandam ambos os repositórios (Text-to-SQL + RAG, por exemplo, valor financeiro e justificativa legal), o orquestrador atende à intenção principal no primeiro turno e sugere o aprofundamento complementar no turno seguinte.
+    \item \textbf{Camada de dados e fronteira experimental:} o RAG consulta o \texttt{Qdrant} \cite{Qdrant2024} e o Text-to-SQL consulta o \texttt{DuckDB} em memória \cite{DuckDB2024}. Os experimentos controlados (Seção~\ref{sec:metodologia}) executam fora do canal WhatsApp via \textit{scripts} Python diretamente contra os subsistemas e o orquestrador (Figura~\ref{fig:desenho_experimental}), favorecendo a reprodutibilidade.
+\end{itemize}
 
 \input{figuras/arquitetura_sim}
 
-As responsabilidades são divididas da seguinte forma:
+\FloatBarrier
+\subsection{Fontes de Dados e Pipeline de Ingestão}
+\label{sec:ingestao}
 
-\subsubsection*{Canal Conversacional (Produção)}
-O cidadão envia mensagens via WhatsApp. Um gateway de mensageria baseado em \texttt{WAHA} (\textit{WhatsApp HTTP API}) \cite{WAHA2024} repassa os eventos à plataforma de automação \texttt{n8n} \cite{n8n2024}, que aciona o agente orquestrador cognitivo implementado com \texttt{GPT-4o} \cite{OpenAI2024}.
+O \textit{pipeline} de ingestão (extração, transformação e carga --- ETL) prepara dois fluxos para Caeté (2020--2025). No \textbf{fluxo tabular}, os CSVs brutos do SICOM e da CGU (transferências, despesas por favorecido, Bolsa Família, Auxílio Brasil, Auxílio Emergencial e BPC) são carregados na inicialização da API analítica (\texttt{FastAPI} + \texttt{DuckDB :memory:}) como 86 \textit{views} unificadas via \texttt{read\_\allowbreak csv\_\allowbreak auto} (\texttt{union\_\allowbreak by\_\allowbreak name=true} para harmonizar eventuais variações de colunas entre exercícios e \texttt{ignore\_\allowbreak errors=true} para tolerar linhas malformadas dos CSVs oficiais sem abortar a carga), injetando a coluna virtual \texttt{ano\_\allowbreak referencia} a partir do nome do arquivo. Os CSVs originais permanecem intactos e somente leitura, e o endpoint \texttt{/query} retorna em \texttt{fontes\_csv} os arquivos exatos tocados pela consulta. No \textbf{fluxo documental}, os PDFs do Diário Oficial passam por extração textual, segmentação em 9.346 \textit{chunks} com metadados (\texttt{source} e \texttt{tipo\_ato}) e geração de \textit{embeddings} com \texttt{text-embedding-3-small} (1.536 dimensões), indexados na coleção \texttt{jornais\_caete} do \texttt{Qdrant}.
 
-\subsubsection*{Recuperação e Consulta}
-O orquestrador classifica a intenção do usuário em comunicação bidirecional com os subsistemas especializados. Perguntas normativas são roteadas ao subsistema RAG; consultas analíticas e quantitativas são encaminhadas ao subsistema Text-to-SQL baseado em \texttt{GPT-4.1-mini} \cite{OpenAI2024}.
+Em vez de modificar silenciosamente os dados oficiais, o SIM trata três inconsistências recorrentes da base nas camadas de consulta e orquestração: (i)~a ausência de publicação da folha nominal entre 2020 e 2022 é declarada no \textit{prompt} do orquestrador, que informa a lacuna oficial sem disparar consultas enganosas; (ii)~como o CPF federal vem mascarado pela LGPD, cruzamentos de pessoas físicas utilizam nome completo normalizado (\texttt{TRIM(UPPER(...))}), enquanto empresas usam CNPJ sem máscara; e (iii)~datas inteiras \texttt{YYYYMMDD} são manipuladas via \texttt{CAST} e comparações numéricas no \texttt{DuckDB}.
 
-\subsubsection*{Camada de Dados e Ingestão}
-O RAG opera sobre o índice vetorial \texttt{Qdrant} \cite{Qdrant2024}, alimentado pelo pipeline de indexação de Diários Oficiais. O subsistema Text-to-SQL executa consultas sobre o banco de dados analítico em memória \texttt{DuckDB} \cite{DuckDB2024}, abastecido pelo pipeline ETL.
+\subsection{Engenharia de Contexto}
+\label{sec:engenharia_contexto}
 
-\subsection{Fontes de Dados e Pipeline ETL}
+Para gerar SQL válida sobre 86 \textit{views} em chamada única, aplicaram-se quatro técnicas complementares, ilustradas a seguir com seus respectivos artefatos:
 
-A instância Caeté cobre o período de 2020 a 2025, integrando os seguintes dados: (i)~dados contábeis do SICOM referentes a receitas, despesas, empenhos, folha de pagamento, frota, licitações e contratos; (ii)~dados federais da CGU sobre transferências voluntárias e programas sociais; e (iii)~atos normativos do Diário Oficial.
-
-O pipeline ETL foi projetado em três fases rigorosas para mitigar inconsistências históricas e viabilizar a análise determinística. Na Extração, arquivos CSV do SICOM e dados abertos da CGU são ingeridos com inferência tolerante a falhas usando \texttt{Pandas}, lidando com quebras de linha irregulares e codificações divergentes típicas de sistemas legados. Na Transformação, ocorre a reconciliação semântica e a estruturação relacional: as lacunas decorrentes da omissão de publicação da folha de pagamento municipal (período de 2020 a 2022) são isoladas por \textit{joins} defensivos com o cadastro de empenho, garantindo que consultas temporais não retornem subnotificações enganosas; paralelamente, aplica-se higienização de chaves primárias (remoção de caracteres não numéricos em \texttt{cpf\_formatado} e \texttt{cnpj}) e conversão de strings de data no formato \texttt{YYYYMMDD} para tipos \texttt{DATE} estritos. Finalmente, na Carga, o texto puro de Diários Oficiais é vetorizado para o \texttt{Qdrant}, enquanto os dados tabulares transformados são carregados na camada relacional em memória gerida pelo \texttt{DuckDB}.
-
-A Tabela~\ref{tab:registro_bruto} ilustra um registro bruto típico das tabelas SICOM. A transição desse formato verboso para a estrutura final evidencia a necessidade da etapa lógica de compactação do esquema, na qual metadados operacionais (a exemplo de \texttt{cod\_municipio} e \texttt{num\_lote}) são descartados na representação do esquema por meio de instruções DDL (\textit{Data Definition Language}) expostas ao modelo de linguagem, conforme detalhado na Seção 3.3.
+\paragraph{1. Compactação do esquema DDL.}
+Omissão, apenas no DDL enviado ao LLM, de atributos redundantes de identificação municipal (exemplificados na Tabela~\ref{tab:registro_bruto}) e controle de remessa (\texttt{num\_versao\_arq}, \texttt{num\_lote}), reduzindo em cerca de 50\% os tokens de esquema.
 
 \input{figuras/exemplo_registro_bruto}
 
-\subsection{Engenharia de Contexto}
+\paragraph{2. Amostragem inteligente (\textit{Smart Sampling}).}
+Inserção de três a cinco exemplos reais de valores categóricos como comentários diretamente no DDL --- por exemplo, em \texttt{dsc\_cargo} (\texttt{/*Ex: VICE PRESIDENTE, PROF.ED.INF.*/}) ou \texttt{dsc\_\allowbreak sit\_\allowbreak serv\_\allowbreak pens} (\texttt{/*Ex: Ativo, 02, Inativo*/}). Sem essa amostra, o modelo supõe grafias padronizadas (como filtrar \texttt{dsc\_\allowbreak cargo = \textquotesingle Professor\textquotesingle}) que falham diante de abreviações ou desvios literais da base (\texttt{PROF.ED.INF.}, \texttt{02} ou \texttt{2 - INEXIBILIDADE}).
 
-Para garantir a geração precisa de SQL sem exceder o orçamento de tokens ou comprometer a latência síncrona do canal conversacional, foram avaliadas técnicas de engenharia de contexto, organizadas em quatro frentes principais:
+\paragraph{3. Prompt A (Linha de Base Compacta).}
+Combina o DDL compactado com \textit{Smart Sampling}, dois exemplos \textit{few-shot} de saída SQL em JSON e convenções base do domínio SICOM/CGU (fórmulas fiscais, regras de junção sob LGPD, divisão com \texttt{NULLIF}, aspas duplas em colunas federais acentuadas, \texttt{CAST(... AS DECIMAL)} e junção por \texttt{ano\_\allowbreak referencia}), somando \textbf{15.880 tokens} médios de entrada.
 
-\subsubsection*{Compactação do Esquema Analítico}
-Para minimizar o custo computacional, o esquema original sofre supressão de atributos de controle interno de lote. Metadados de extração, a exemplo de \texttt{cod\_municipio} e \texttt{num\_lote}, não oferecem valor analítico para uma instância que atende um município isolado. O esquema retém chaves primárias e tipos de dados essenciais, o que resulta em redução de consumo da ordem de 50\% dos tokens necessários para representar o esquema por meio de instruções DDL.
+\paragraph{4. Prompt B (Adaptação de Domínio).}
+Preserva o DDL do Prompt A e acrescenta regras de domínio descritas declarativamente no \textit{prompt} (resumidas na Tabela~\ref{tab:regras_prompt_b}), derivadas da análise das falhas iniciais do Prompt A (detalhada na Seção~\ref{sec:res_lote1}), elevando a entrada média para \textbf{18.228 tokens} (+14,8\%).
 
-\subsubsection*{Amostragem Inteligente (\textit{Smart Sampling})}
-Com o objetivo de evitar alucinações sintáticas em cláusulas restritivas, os cabeçalhos de definição de tabela recebem uma pequena amostra estática. São inseridos de três a cinco exemplos nominais da distribuição real de valores categóricos por coluna de interesse.
-
-\subsubsection*{Prompt A (Linha de Base Compacta)}
-Esta configuração combina o esquema compactado com a amostragem inteligente e um corpo fundamental de diretrizes do padrão SICOM. As diretrizes preveem conversão de datas contábeis com instrução explícita de formatação e estipulam chaves de relacionamento intersetorial, perfazendo um volume de contexto fixado em 16.500 tokens.
-
-\subsubsection*{Prompt B (Adaptação de Domínio)}
-Mantendo a mesma volumetria de tokens da linha de base, esta variação instrui o modelo a obedecer a restrições adicionais de alta granularidade. Entre elas estão a aplicação de filtros de higienização de dados sob condição de agregação, a limitação de escopo temporal em tabelas de Restos a Pagar e a exigência de formatação de \texttt{cpf\_formatado} em junções de dados estaduais e federais. Esse refinamento corrobora achados recentes de adaptação de domínio para síntese de SQL \cite{Tian2025DomainAdapt,Hong2025Survey}, em que a injeção declarativa de regras prescinde da adoção de modelos de maior escala paramétrica.
-
-\section{Metodologia de Validação Experimental}
-
-Esta seção detalha o conjunto de referência (Seção 4.1), as métricas formais de avaliação (Seção 4.2) e a organização dos três lotes experimentais (Seção 4.3).
-
-\subsection{Conjunto de Referência (\textit{Golden Dataset})}
-
-O conjunto de referência Text-to-SQL reúne $N_{\text{SQL}} = 80$ casos executáveis estruturados a partir de 10 intenções analíticas centrais de relevância fiscal e administrativa (Tabela~\ref{tab:intencoes}), expandidas parametricamente com variações de anos, limites e filtros. A Tabela~\ref{tab:exemplos} apresenta exemplos representativos de consultas para cada nível de dificuldade e estrato.
-
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
-\caption{Intenções analíticas centrais do conjunto Text-to-SQL ($N_{\text{SQL}} = 80$)}
-\label{tab:intencoes}
-\small
-\begin{tabular}{clp{9cm}}
+\caption{Principais blocos declarativos de regras de domínio adicionados no Prompt B}
+\label{tab:regras_prompt_b}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{6.1cm}}
 \toprule
-\textbf{ID} & \textbf{Domínio Temático} & \textbf{Descrição da Consulta-Base} \\
+\textbf{Regra de Domínio} & \textbf{Armadilha no SICOM/CGU (Evitar)} & \textbf{Diretriz declarativa no Prompt B} \\
 \midrule
-1 & Saúde Financeira & Cálculo do Índice de Saúde Financeira Municipal (ISF-M) \\
-2 & Auditoria Social & Cruzamento de servidores públicos municipais com o Bolsa Família \\
-3 & Compras Públicas & Cruzamento de fornecedores com maiores contratos SICOM e CGU \\
-4 & Gestão de Frota & Agregação de gastos de manutenção e abastecimento por marca \\
-5 & Educação & Cálculo do Índice de Eficiência em Educação (IEQ-C) \\
-6 & Restos a Pagar & Consulta de restos a pagar cancelados e liquidados por exercício \\
-7 & Licitações & Identificação das maiores licitações homologadas e vencedores \\
-8 & Contratos & Identificação de contratos ativos com aditivos de acréscimo de valor \\
-9 & Legislativo & Proporção de gastos da Câmara Municipal em relação à receita corrente \\
-10 & Folha de Pagamento & Evolução temporal dos gastos consolidados com pessoal por secretaria \\
+\textbf{Higiene condicional} & Remover registros com marcador \texttt{NAO INFORMADO} em \texttt{COUNT} ou séries anuais & Aplicar \texttt{NOT ILIKE} apenas ao listar ou agrupar credores, pessoas ou veículos \\
+\addlinespace[3pt]
+\textbf{Datas inteiras} & Comparar \texttt{dat\_*} com literal \texttt{DATE \textquotesingle...\textquotesingle} (\textit{Binder Error}) & Comparar como inteiro \texttt{YYYYMMDD} (ex.: \texttt{>= 20250101}) ou \texttt{num\_ano\_contrato} \\
+\addlinespace[3pt]
+\textbf{Chave única (LGPD)} & Agrupar pessoas por \texttt{seq\_dim\_pessoa} (chave repetida por vínculo/exercício) & Pessoas: \texttt{TRIM(UPPER(nom\_pessoa))}; Empresas: \texttt{num\_doc\_credor} \\
+\addlinespace[3pt]
+\textbf{Escopo de folha} & Filtrar \texttt{\%Ativo\%} em totais gerais de pessoal & Usar \texttt{dsc\_sit\_serv\_pens ILIKE \textquotesingle\%Ativo\%\textquotesingle} somente quando pedido \\
+\addlinespace[3pt]
+\textbf{Âncora licitações} & Ler só \texttt{homologLicitacao} (contém homologações sem processo correspondente) & Realizar \texttt{JOIN} com \texttt{licitacao\_licitacao} por \texttt{seq\_licitacao} e ano \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{table}[htbp]
+\FloatBarrier
+% ============================================================================
+\section{Metodologia de Validação Experimental}
+\label{sec:metodologia}
+% ============================================================================
+
+\subsection{Conjuntos de Referência (\textit{Golden Datasets})}
+\label{sec:golden}
+
+\paragraph{Conjunto Text-to-SQL principal ($N_{\text{SQL}} = 80$).}
+As 80 consultas executáveis sobre Caeté (\texttt{golden\_\allowbreak dataset\_\allowbreak v1.0.csv}) originaram-se de dez famílias analíticas centrais de controle social (Tabela~\ref{tab:intencoes}) expandidas em 70 derivações paramétricas (exercício, órgão, limite ou recorte categórico). As intenções iniciais e sua aderência contábil foram validadas com apoio de um especialista de domínio externo em gestão pública municipal. Os autores classificaram cada caso \textit{a priori} em três níveis estruturais: \textbf{Fácil} ($n = 22$, tabela única, sem \texttt{JOIN} nem \textit{Common Table Expression} --- CTE), \textbf{Médio} ($n = 44$, um \texttt{JOIN}, ranking ou indicador fiscal simples) e \textbf{Difícil} ($n = 14$, dois ou mais \texttt{JOIN}s, múltiplas CTEs ou cruzamento inter-bases SICOM $\times$ CGU).
+
+\begin{table}[!htbp]
 \centering
-\caption{Exemplos representativos de consultas do conjunto de referência}
-\label{tab:exemplos}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{llp{7.5cm}l}
+\caption{Famílias analíticas centrais que originaram o conjunto Text-to-SQL ($N_{\text{SQL}} = 80$)}
+\label{tab:intencoes}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{cl>{\raggedright\arraybackslash}p{9.7cm}}
 \toprule
-\textbf{Subsistema} & \textbf{Estrato / Nível} & \textbf{Pergunta em Linguagem Natural} & \textbf{Alvo de Validação} \\
+\textbf{ID} & \textbf{Domínio Temático} & \textbf{Descrição da Intenção-Base} \\
 \midrule
-Text-to-SQL & Fácil ($n=22$) & ``Qual foi a receita corrente total arrecadada em 2024?'' & Agregação simples em tabela única \\
-Text-to-SQL & Médio ($n=44$) & ``Quais os 5 maiores credores da prefeitura em 2023?'' & \textit{Join} despesas $\times$ credores com \texttt{ORDER BY} \\
-Text-to-SQL & Difícil ($n=14$) & ``Liste servidores ativos que receberam benefício social em 2023.'' & \textit{Join} complexo \mbox{SICOM} $\times$ CGU por CPF \\
-\midrule
-RAG & \texttt{com\_numero} ($n=32$) & ``Qual o teor do Decreto Municipal nº 142 de 2024?'' & Recuperação exata por número e ano \\
-RAG & \texttt{tematico} ($n=8$) & ``Qual decreto de 2024 declarou situação de emergência por estiagem em Caeté?'' & Similaridade semântica sobre normas \\
+\textsf{F1} & Saúde Financeira & Índice de Saúde Financeira Municipal (ISF-M) \\
+\textsf{F2} & Auditoria Social & Cruzamento de servidores municipais com programas sociais (CGU) \\
+\textsf{F3} & Compras Públicas & Fornecedores com maiores pagamentos SICOM e repasses CGU \\
+\textsf{F4} & Gestão de Frota & Gastos de combustível/manutenção e quilometragem por veículo/marca \\
+\textsf{F5} & Educação e Saúde & Mínimos constitucionais: Ensino (IEQ-C, 25\%) e Saúde (IES-C, 15\%) \\
+\textsf{F6} & Restos a Pagar & Restos a pagar cancelados por exercício e órgão \\
+\textsf{F7} & Licitações & Maiores licitações homologadas e vencedores \\
+\textsf{F8} & Contratos & Contratos ativos e aditivos com acréscimo de valor \\
+\textsf{F9} & Legislativo & Proporção de gastos da Câmara Municipal sobre a receita corrente \\
+\textsf{F10} & Folha de Pagamento & Evolução mensal, médias salariais e totais de pessoal \\
 \bottomrule
-\end{tabular}%
-}
+\end{tabular}
 \end{table}
 
-Para avaliar o subsistema RAG, construiu-se um conjunto ampliado com $N_{\text{RAG}} = 40$ perguntas. As perguntas foram formuladas sobre os 9.346 trechos (\textit{chunks}) do Diário Oficial indexados no banco vetorial \texttt{Qdrant}. O conjunto foi estratificado em duas categorias:
+\paragraph{Conjunto de Validação Externa (\textit{Holdout} SQL, $N_{\text{hold}} = 30$).}
+Para aferir a generalização fora da amostra do Prompt B (Seção~\ref{sec:engenharia_contexto}) em consultas não observadas durante sua concepção, construiu-se de forma reprodutível (\texttt{build\_\allowbreak golden\_\allowbreak holdout\_\allowbreak v1.py}) o conjunto \texttt{golden\_\allowbreak holdout\_\allowbreak v1.0.csv} com 30 consultas externas balanceadas pelos mesmos critérios estruturais (10 fáceis, 10 médias e 10 difíceis). As consultas cobrem novas tabelas, recortes orçamentários e programas sociais não avaliados no conjunto principal, além de derivações inéditas em domínios correlatos. Todas foram validadas no \texttt{DuckDB} e congeladas sem alterações antes de qualquer execução dos modelos.
+
+\paragraph{Conjunto de Referência RAG ($N_{\text{RAG}} = 40$).}
+Sobre os 9.346 \textit{chunks} do Diário Oficial no \texttt{Qdrant}, construiu-se \texttt{golden\_\allowbreak rag\_\allowbreak v1.3.csv} com 40 perguntas cujos decretos-alvo foram confirmados no índice, divididas em dois grupos: (1)~\texttt{com\_numero} ($n = 32$), decretos sorteados uniformemente (\texttt{seed = 42}) do inventário indexado com menção explícita ao número/ano; e (2)~\texttt{tematico} ($n = 8$), composto por 3 perguntas puramente temáticas (sem número de ato), 2 combinando tema e número, e 3 pedidos diretos por número de decreto. A Tabela~\ref{tab:exemplos} ilustra consultas representativas de ambos os subsistemas.
+
+\begin{table}[!htbp]
+\centering
+\caption{Exemplos representativos de consultas dos conjuntos de referência SQL e RAG}
+\label{tab:exemplos}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{ll>{\raggedright\arraybackslash}p{5.1cm}>{\raggedright\arraybackslash}p{3.7cm}}
+\toprule
+\textbf{Subsistema} & \textbf{Classificação} & \textbf{Pergunta em Linguagem Natural} & \textbf{Família / Alvo} \\
+\midrule
+SQL & Fácil ($n=22$) & ``Qual a receita corrente realizada em 2025?'' & \textsf{F1}; agregação em tabela única \\
+SQL & Médio ($n=44$) & ``Quais os 5 maiores contratos da prefeitura em 2025?'' & \textsf{F8}; 1 \texttt{JOIN} + \texttt{ORDER BY} \\
+SQL & Difícil ($n=14$) & ``Liste servidores ativos em 2024 que recebem Novo Bolsa Família.'' & \textsf{F2}; 2 CTEs SICOM $\times$ CGU por nome (LGPD) \\
+\midrule
+RAG & \texttt{com\_numero} ($n=32$) & ``O que dispõe o Decreto Municipal nº 142/2024 de Caeté?'' & Busca exata por número/ano \\
+RAG & \texttt{tematico} ($n=8$) & ``Qual decreto de 2024 declarou situação de emergência por estiagem?'' & Busca semântica (3 puras) ou mista (5 com nº) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\subsection{Protocolo e Organização dos Experimentos}
+\label{sec:lotes}
+
+A validação experimental offline divide-se em \textbf{três lotes quantitativos} (dois no eixo Text-to-SQL e um no eixo RAG) e \textbf{uma etapa qualitativa} de auditoria da síntese textual (em ambos os eixos), conforme ilustrado na Figura~\ref{fig:desenho_experimental}. O ambiente experimental empregou \texttt{Python 3.11}, \texttt{DuckDB 1.4.4} em memória, \texttt{Qdrant} (similaridade de cosseno --- medida angular entre vetores de 1.536 dimensões), semente determinística (\texttt{seed = 42}) e os \textit{aliases} oficiais da API OpenAI (\texttt{gpt-4.1-mini}, \texttt{gpt-4o-mini}, \texttt{gpt-4o} e \texttt{text-embedding-3-small}). Todos os experimentos SQL executaram em rodada única (\textit{single run}, parâmetro de aleatoriedade \texttt{temperature = 0.0}, $T = 0{,}0$, saída em JSON estruturado, até duas retentativas de rede e limite de 60~s por consulta). Operacionalmente, avalia-se a compatibilidade com uso público interativo em tempo real (QP1/QP2) buscando tempos de geração na casa de poucos segundos e custo na ordem de frações de centavo de dólar por consulta.
+
+\begin{itemize}
+    \item \textbf{Lote I --- Modelo e Contexto em Text-to-SQL (E1--E4, $N_{\text{SQL}} = 80$):} compara quatro configurações controladas. A partir do esquema estendido inicial contendo o dicionário completo de metadados (\textbf{E2}, \texttt{GPT-4.1-mini}, $\approx 34{,}7$k tokens), testa-se o impacto da compactação no Prompt A (\textbf{E1}, \texttt{GPT-4.1-mini}, $\approx 15{,}9$k tokens) e, mantendo o Prompt A fixo, varia-se o porte do modelo entre \textbf{E3} (\texttt{GPT-4o-mini}) e \textbf{E4} (\texttt{GPT-4o}).
+    \item \textbf{Lote II --- Adaptação de Domínio em Text-to-SQL (Prompt A \textit{vs.} Prompt B):} mantém fixo o modelo \texttt{GPT-4.1-mini} e avalia o Prompt B ($\approx 18{,}2$k tokens) em duas frentes: (i)~sobre os mesmos 80 casos do Lote I, configurando uma \emph{análise retrospectiva de limite superior} (\textit{upper-bound analysis}), pois as regras derivaram das falhas de E1; e (ii)~sobre o \textit{holdout} externo ($N_{\text{hold}} = 30$) para aferir generalização fora da amostra.
+    \item \textbf{Lote III --- Recuperação Documental no RAG ($N_{\text{RAG}} = 40$, $k = 5$):} avalia quatro estratégias cumulativas sobre \texttt{Qdrant} + \texttt{text-embedding-3-small}: (1)~busca densa isolada; (2)~deduplicação de \textit{chunks} com conteúdo textual idêntico (recuperando $4k$ candidatos antes do corte em $k = 5$); (3)~filtro booleano em \texttt{tipo\_ato} inferido da pergunta; e (4)~busca híbrida, que extrai tipo, número e ano via expressões regulares e antepõe \textit{chunks} cujo cabeçalho (primeiros 200 caracteres) cita exatamente esse ato.
+    \item \textbf{Etapa Qualitativa --- Auditoria da Síntese Natural (SQL e RAG):} o orquestrador (\texttt{GPT-4o}, $T = 0{,}3$) redigiu respostas finais auditadas pelo modelo avaliador (\texttt{GPT-4.1-mini}, $T = 0{,}0$) em $n = 30$ casos de E1 (10 por dificuldade) e $n = 20$ casos do RAG híbrido (todos os 8 \texttt{tematico} + 12 de \texttt{com\_numero} sorteados com \texttt{seed = 42}).
+\end{itemize}
+
+\input{figuras/desenho_experimental}
+
+\FloatBarrier
+% ============================================================================
+\section{Resultados Experimentais e Análise}
+\label{sec:resultados}
+% ============================================================================
+
+\subsection{Lotes I e II --- Modelo, Contexto e Adaptação de Domínio em Text-to-SQL}
+\label{sec:res_lote1}
+
+Para facilitar o contraste direto entre variação de modelo/contexto e adaptação declarativa de regras, a Tabela~\ref{tab:lotes_sql} e a Figura~\ref{fig:grafico_sql} reúnem os resultados dos \textbf{Lotes I (E1--E4)} e \textbf{II (Prompt B retrospectivo)} sobre o conjunto principal de 80 consultas SQL.
+
+No \textbf{Lote I} (variação de modelo e contexto), a linha de base compactada \textbf{E1} apresentou o melhor compromisso global (US\$~0,0070 por consulta, latência média de geração de 6,22~s e mediana de 5,44~s, somadas a 1,08~s médios de execução local no \texttt{DuckDB}). A decomposição dos critérios de comparação evidencia o peso de cada relaxamento em E1: sob \textbf{EX estrita} (\textit{aliases} e aridade idênticos), a taxa é de apenas 10,00\% (8/80); sob \textbf{EX padrão} de benchmarks (ignorando apenas \textit{aliases}, como no Spider/BIRD), sobe para 58,75\% (47/80, $+39$ casos); admitindo colunas contextuais extras, alcança 61,25\% (49/80, $+2$ casos); e aplicando a projeção sobre colunas essenciais ($C_i$), atinge a \textbf{EF} de 62,50\% (50/80, $+1$ caso). Comparado ao esquema estendido inicial (\textbf{E2}, 34,7k tokens), a compactação em E1 elevou a EF em $+3{,}75$ pontos percentuais (p.p.), reduziu a latência em 24,1\% e cortou o custo pela metade --- comportamento consistente com o efeito \textit{lost in the middle} \cite{Liu2023LostMiddle}. Na variação de modelo, o \textbf{E3} (\texttt{GPT-4o-mini}) sacrificou 16,25 p.p. de EF pela economia, enquanto o \textbf{E4} (\texttt{GPT-4o}) ficou abaixo do E1 neste protocolo, custando \textbf{6,2 vezes mais} (US\$~0,0431 por consulta) e registrando latência consistentemente elevada ao longo de todas as 80 consultas (média de 29,52~s, mediana de 30,05~s e percentil 95 de 35,75~s) --- inviável para mensageria em tempo real e evidência inicial alinhada a H2 quanto ao equilíbrio entre equivalência, latência e custo.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{threeparttable}
+\caption{Lotes I e II Text-to-SQL --- Comparativo de modelos, contexto e adaptação de domínio ($N_{\text{SQL}} = 80$)}
+\label{tab:lotes_sql}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{Configuração} & \textbf{VSR (\%)} & \textbf{EF (\%)} & \textbf{IC 95\% EF} & \textbf{Tok.\ In} & \textbf{Lat.\ (s)} & \textbf{Custo (80 q.)} \\
+\midrule
+\multicolumn{7}{l}{\textit{Lote I --- Variação de modelo e tamanho de contexto}} \\
+E1 (\texttt{4.1-mini}, Prompt A) & 97,50 (78) & \textbf{62,50} (50) & 51,5--72,3 & 15,9k & 6,22 & \$0,56 \\
+E2 (\texttt{4.1-mini}, Estendido) & 96,25 (77) & 58,75 (47) & 47,8--68,9 & 34,7k & 8,19 & \$1,16 \\
+E3 (\texttt{4o-mini}, Prompt A) & 90,00 (72) & 46,25 (37) & 35,7--57,1 & 15,9k & \textbf{3,98} & \$0,21 \\
+E4 (\texttt{GPT-4o}, Prompt A) & 97,50 (78) & 58,75 (47) & 47,8--68,9 & 15,9k & 29,52 & \$3,45 \\
+\midrule
+\multicolumn{7}{l}{\textit{Lote II --- Adaptação retrospectiva de regras de domínio (fixo: \texttt{GPT-4.1-mini})}} \\
+Prompt B (domínio)\tnote{*} & \textbf{100,00} (80) & \textbf{71,25} (57) & 60,5--80,0 & 18,2k & 5,59 & \$0,64 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Contagens absolutas ($/80$) entre parênteses. Latência média de geração SQL na API OpenAI; custo total acumulado em US\$ para as 80 consultas.
+\item[*] Comparação pareada E1 \textit{vs.} Prompt B (McNemar exato bicaudal): $+7$ casos ($+8{,}75$ p.p.; 12 correções \textit{vs.} 5 regressões; $p = 0{,}1435$).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\input{figuras/grafico_sql_lotes}
+
+No \textbf{Lote II} (adaptação retrospectiva de domínio com \texttt{GPT-4.1-mini} fixo), o \textbf{Prompt B} atingiu 100\% de consultas executáveis (IC 95\%: 95,4--100,0\%), elevou a EF pontual em $+8{,}75$ p.p. e reduziu a latência média para 5,59~s (mediana 5,11~s) com acréscimo de apenas US\$~0,0010 por consulta. Como o teste pareado de McNemar não atingiu significância estatística ($p = 0{,}1435 > 0{,}05$) devido às cinco regressões coexistentes com as doze correções, o ganho pontual exige leitura cautelosa. A desagregação por dificuldade (Tabela~\ref{tab:diff}) revela que o avanço concentrou-se nos estratos \textbf{Médio} (+13,63 p.p.) e \textbf{Difícil} (+7,15 p.p., embora ainda persistam 8 falhas em 14 casos complexos), enquanto o estrato \textbf{Fácil} manteve-se estável em 77,27\%. A Tabela~\ref{tab:erros} detalha quatro falhas de EF do E1 sanadas pelo Prompt B e todas as cinco regressões introduzidas.
+
+\begin{table}[!htbp]
+\centering
+\caption{Desempenho de E1 (Prompt A) e Prompt B por dificuldade ($N_{\text{SQL}} = 80$)}
+\label{tab:diff}
+\footnotesize
+\setlength{\tabcolsep}{5.5pt}
+\begin{tabular}{lrcccccc}
+\toprule
+ & & \multicolumn{3}{c}{\textbf{E1 --- Prompt A}} & \multicolumn{3}{c}{\textbf{Prompt B (Retrospectivo)}} \\
+\cmidrule(lr){3-5} \cmidrule(lr){6-8}
+\textbf{Dificuldade} & $\boldsymbol{n}$ & \textbf{VSR (\%)} & \textbf{EF (\%)} & \textbf{IC 95\% EF} & \textbf{VSR (\%)} & \textbf{EF (\%)} & \textbf{IC 95\% EF} \\
+\midrule
+Fácil & 22 & 100,00 & 77,27 (17) & 56,6--89,9 & 100,00 & 77,27 (17) & 56,6--89,9 \\
+Médio & 44 & 97,73 & 63,64 (28) & 48,9--76,2 & 100,00 & 77,27 (34) & 63,0--87,2 \\
+Difícil & 14 & 92,86 & 35,71 (5) & 16,3--61,2 & 100,00 & 42,86 (6) & 21,4--67,4 \\
+\midrule
+\textbf{Total} & \textbf{80} & \textbf{97,50} & \textbf{62,50} (50) & \textbf{51,5--72,3} & \textbf{100,00} & \textbf{71,25} (57) & \textbf{60,5--80,0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{threeparttable}
+\caption{Correções e regressões de EF do Prompt B frente ao E1 ($N_{\text{SQL}} = 80$)}
+\label{tab:erros}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.90cm}>{\raggedright\arraybackslash}p{3.00cm}>{\raggedright\arraybackslash}p{4.50cm}>{\raggedright\arraybackslash}p{4.35cm}}
+\toprule
+\textbf{Caso} & \textbf{Consulta} & \textbf{Diagnóstico da Divergência} & \textbf{Regra / Efeito (Prompt B)} \\
+\midrule
+\multicolumn{4}{l}{\textit{Parte 1 --- Falhas de EF do E1 sanadas pelo Prompt B (exemplos dentre 12 correções)}\tnote{*}} \\
+Caso 07 & 10 maiores licitações (2025) & Homologações órfãs sem \texttt{JOIN} com \texttt{licitacao\_licitacao} & Âncora de \texttt{JOIN} por \texttt{seq\_licitacao} + ano \\
+\addlinespace[3pt]
+Caso 10 & Evolução mensal folha 2024 & Filtro extra \texttt{ILIKE \textquotesingle\%Ativo\%\textquotesingle} omitiu inativos & Regra de escopo condicional do filtro \\
+\addlinespace[3pt]
+Caso 42 & Total pago 2024 \textit{vs.} 2025 & Remoção indevida de \texttt{NAO INFORMADO} e credores \texttt{-1}/\texttt{0} em série anual & Regra de higiene condicional (sem filtro em totais) \\
+\addlinespace[3pt]
+Caso 72 & Bolsa Família $>$ R\$~6 mil (2025) & Filtro extra de \texttt{NAO INFORMADO} e \texttt{LIMIT 50} divergente do gabarito & Higiene condicional e corte \texttt{LIMIT 20} (única correção em Difícil) \\
+\midrule
+\multicolumn{4}{l}{\textit{Parte 2 --- Regressões de EF introduzidas pelo Prompt B (todas as 5 regressões)}} \\
+Caso 05 & IEQ-C Educação (2023) & Filtro indevido \texttt{dsc\_nat\_despesa ILIKE \textquotesingle3.1\%\textquotesingle} (pessoal) & Sobreposição de regra de pessoal sobre Manutenção e Desenv.\ do Ensino (MDE) \\
+\addlinespace[3pt]
+Casos 11, 24 & Total pago / ISF-M (2024) & Inclusão de \texttt{cod\_orgao IN (2,4,5)} (órgãos da Prefeitura) ausente no gabarito & Disparo excessivo do filtro de Prefeitura \\
+\addlinespace[3pt]
+Caso 18 & Beneficiários BPC (2024) & Troca do Número de Identificação Social (\texttt{NIS}) por \texttt{CPF} mascarado & Contagem distinta por colisão em CPF mascarado \\
+\addlinespace[3pt]
+Caso 67 & Marcas da frota (2025) & \texttt{JOIN} forçado com \texttt{frota\_gastoFrota} & Viés da regra de junção da frota \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item[*] Além das 12 correções de EF, o Prompt B eliminou os dois \textit{Binder Errors} do E1 --- Casos 08 (comparação \texttt{BIGINT}/\texttt{DATE}) e 34 (coluna inexistente) --- elevando a VSR a 100\%; no Caso 08, porém, o gabarito possui zero linhas e a EF permaneceu inalterada.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\paragraph{Validação externa (\textit{Holdout} do Lote II, $N_{\text{hold}} = 30$).}
+Para verificar quais regras generalizam além dos 80 casos de concepção, repetiu-se a comparação isolada (Prompt A \textit{vs.} Prompt B sob \texttt{GPT-4.1-mini}) nas 30 consultas externas congeladas (Tabela~\ref{tab:holdout}).
+
+Os resultados fora da amostra explicitam o \textit{trade-off} das regras declarativas. No agregado, Prompt A e Prompt B empataram em 83,33\% ($p = 1{,}00$), indicando que o ganho retrospectivo de $+8{,}75$ p.p. não se transfere de modo uniforme a consultas simples em tabelas novas. Contudo, o Prompt B alcançou \textbf{100,0\% de EF no estrato Difícil} (10/10, ante 9/10 do Prompt A) e menor latência (5,52~s): regras estruturais generalizaram com êxito para evitar erro de tipo de data em \texttt{contrato\_resContrato} (Caso 119) e duplicidade de chave no cruzamento de servidores com BPC (Caso 128). Por outro lado, duas das três regressões (Casos 109 e 118) ocorreram em \texttt{despesa\_movPagamento}, onde o excesso de instruções sobre \texttt{despesa\_pagamento} induziu \emph{viés de ancoragem de tabela} (gerando \textit{Binder Error} na coluna \texttt{dsc\_inst\_financeira}). Assim, convenções gerais de esquema generalizam bem para consultas complexas, mas regras muito específicas sobre tabelas frequentes podem prejudicar tabelas correlatas pouco citadas.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{threeparttable}
+\caption{Validação externa (\textit{Holdout}) do Lote II --- Prompt A \textit{vs.} Prompt B ($N_{\text{hold}} = 30$)}
+\label{tab:holdout}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Prompt} & \textbf{VSR (\%)} & \textbf{EF (\%)} & \textbf{IC 95\% EF} & \textbf{Fácil} & \textbf{Médio} & \textbf{Difícil} & \textbf{Lat.\ (s)} \\
+\midrule
+Prompt A & 96,67 (29) & 83,33 (25) & 66,4--92,7 & 80,0\% (8) & 80,0\% (8) & 90,0\% (9) & 6,09 \\
+Prompt B & 93,33 (28) & 83,33 (25) & 66,4--92,7 & 70,0\% (7) & 80,0\% (8) & \textbf{100,0\%} (10) & \textbf{5,52} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item 10 casos/nível sob \texttt{GPT-4.1-mini}. Custo total: US\$~0,21 (A) e US\$~0,24 (B). McNemar exato: 3 correções (104, 119, 128) \textit{vs.} 3 regressões (101, 109, 118); saldo $0$; $p = 1{,}00$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\FloatBarrier
+\subsection{Lote III --- Recuperação Documental sobre o Diário Oficial}
+\label{sec:res_lote3}
+
+A Tabela~\ref{tab:lote3} apresenta os resultados globais e estratificados das quatro estratégias cumulativas de recuperação sobre o conjunto de referência RAG ($N_{\text{RAG}} = 40$, $k = 5$).
+
+A desagregação evidencia comportamentos opostos entre os dois estratos. Em \texttt{com\_numero} ($n = 32$), a busca densa isolada acertou apenas 1 de 32 decretos (Recall@5 de 3,12\%), pois \textit{embeddings} recuperam atos de teor semelhante mas com numeração diferente; a priorização léxica no cabeçalho elevou Recall@5 e MRR@5 para 100,00\%. Já em \texttt{tematico} ($n = 8$), a busca densa localizava todos os alvos no top-5, mas com MRR@5 de 63,33\% devido a republicações duplicadas e atos concorrentes. Desmembrando esse estrato, nas \textbf{3 perguntas puramente temáticas} (sem número explícito) a deduplicação elevou o MRR@5 de 77,78\% para 83,33\% (mantido na etapa híbrida, pois a busca vetorial segue responsável pelo ranqueamento), enquanto nas \textbf{5 perguntas com menção numérica} o MRR@5 saltou de 54,67\% (densa) para 90,00\% na etapa híbrida. Por transparência, uma auditoria manual posterior do top-5 revelou \textbf{1 falso positivo} no casamento automatizado: no \textbf{Caso 035} (\texttt{Decreto nº 015/2024}, em \texttt{tematico}), o sistema recuperou em 2º lugar um extrato de dispensa de licitação de mesmo número/ano que citava o decreto apenas no corpo do texto; descontado esse falso positivo, o Recall@5 manual estrito é de \textbf{39/40 (97,50\%)} global e \textbf{7/8 (87,50\%)} em \texttt{tematico}, com MRR@5 manual correspondente de \textbf{96,25\%} global e \textbf{81,25\%} em \texttt{tematico}.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{threeparttable}
+\caption{Lote III --- Recuperação RAG por estrato (\%, $N_{\text{RAG}} = 40$, $k = 5$)}
+\label{tab:lote3}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Global ($N=40$)}} & \multicolumn{2}{c}{\textbf{\texttt{com\_numero} ($n=32$)}} & \multicolumn{2}{c}{\textbf{\texttt{tematico} ($n=8$)}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+\textbf{Estratégia} & \textbf{Rec@5} & \textbf{MRR@5} & \textbf{Rec@5} & \textbf{MRR@5} & \textbf{Rec@5} & \textbf{MRR@5} \\
+\midrule
+Densa isolada & 22,50 (9) & 13,17 & 3,12 (1) & 0,62 & 100,00 (8) & 63,33 \\
++ Deduplicação & 22,50 (9) & 14,79 & 3,12 (1) & 1,04 & 100,00 (8) & 69,79 \\
++ Filtro tipo de ato & 22,50 (9) & 15,42 & 3,12 (1) & 1,04 & 100,00 (8) & 72,92 \\
++ Híbrida (nº de ato)\tnote{*} & \textbf{100,00} (40) & \textbf{97,50} & \textbf{100,00} (32) & \textbf{100,00} & \textbf{100,00} (8) & \textbf{87,50} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Contagens entre parênteses. IC 95\% (Wilson) para Recall@5 automatizado global: 12,3--37,5\% nas três primeiras configurações e 91,2--100,0\% na híbrida (em \texttt{com\_numero}: 0,6--15,7\% \textit{vs.} 89,3--100,0\%). Casamento verificado sobre o texto do \textit{chunk}.
+\item[*] Em auditoria manual estrita (descontando 1 falso positivo em 2º lugar no Caso 035 em \texttt{tematico}), o Recall@5 real é de 39/40 (97,50\% global; 7/8 = 87,50\% em \texttt{tematico}) e o MRR@5 real é de 96,25\% global (81,25\% em \texttt{tematico}).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\FloatBarrier
+\subsection{Validação Qualitativa da Síntese em Linguagem Natural (SQL e RAG)}
+\label{sec:res_qual}
+
+A Tabela~\ref{tab:qualitativo} sintetiza as duas avaliações automatizadas (\textit{LLM-as-a-Judge}) sobre a etapa de síntese textual produzida pelo orquestrador (\texttt{GPT-4o}).
+
+No \textbf{eixo SQL ($n = 30$)}, auditou-se a linha de base congelada em produção no início do protocolo (E1). O avaliador classificou 26 respostas como \texttt{correto} e 4 como \texttt{parcialmente\_correto} (Casos 1, 2, 4 e 69). A inspeção direta dos registros de execução revelou duas origens distintas: no \textbf{Caso 1}, houve extrapolação real do orquestrador ao classificar o ISF-M como acima do limiar saudável em anos em que o índice caiu abaixo dele; já nos \textbf{Casos 2, 4 e 69} --- todos com retorno superior a 20 linhas ---, houve omissão parcial pelo teto ou resumo de listagens longas (50 de 67 linhas no Caso 2; 30 de 31 no Caso 4; 14 de 31 no Caso 69), porém os alertas de ``invenção de marcas/empresas'' nos Casos 4 e 69 e a menção a ``20 registros'' no Caso 2 decorreram de um \emph{truncamento assimétrico} no \textit{script} de auditoria (\texttt{run\_\allowbreak judge\_\allowbreak pipeline.py}), que enviou até 50 linhas ao orquestrador e apenas as 20 primeiras linhas ao avaliador (as entidades contestadas constavam nas linhas 21--28 da tabela recebida pelo orquestrador). Como o avaliador não recebeu o gabarito contábil, 12 dos 30 casos tinham $\text{EF}_i = 0$ (18/30 tinham $\text{EF}_i = 1$). Combinando correção SQL e verbalização estrita, a \textbf{acurácia composta fim a fim} ($\text{EF}_i = 1$ e veredito \texttt{correto}) alcançou \textbf{53,3\%} (16/30; IC 95\%: 36,1--69,8\%), confirmando que a fidelidade da verbalização complementa, mas não substitui, a métrica EF.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{threeparttable}
+\caption{Auditoria da síntese textual (\texttt{GPT-4o}) via avaliador (\texttt{GPT-4.1-mini})}
+\label{tab:qualitativo}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Indicador} & \textbf{SQL (E1, $n=30$)} & \textbf{RAG (Híbrido, $n=20$)} \\
+\midrule
+JAR (\texttt{correto} ou parc.\ correto) & 100,0\% (30/30; 88,6--100,0) & 100,0\% (20/20; 83,9--100,0) \\
+Taxa estrita (\texttt{correto}, verbalização) & 86,7\% (26/30; 70,3--94,7) & 95,0\% (19/20; 76,4--99,1) \\
+Acurácia composta ($\text{EF} = 1$ e \texttt{correto}) & 53,3\% (16/30; 36,1--69,8) & --- \\
+Vereditos \texttt{parcialmente\_correto} & 13,3\% (4/30) & 5,0\% (1/20) \\
+Alucinação / omissão sinalizada (RAG) & --- & 5,0\% (1/20; Caso 034) \\
+\midrule
+Adequação semântica (Likert 1--5) & 4,87 & 4,95 \\
+Fidelidade aos dados / trechos (1--5) & 4,87 & 4,85 \\
+Completude da informação (1--5) & 4,73 & 4,85 \\
+Clareza para o cidadão (1--5) & 4,77 & 5,00 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Intervalos entre parênteses correspondem ao IC 95\% de Wilson. Latência média de síntese do orquestrador (\texttt{GPT-4o}): 3,35~s no SQL (mediana 2,37~s) e 2,17~s no RAG.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+No \textbf{eixo RAG ($n = 20$)}, 19 de 20 sínteses foram estritamente fiéis (12/12 em \texttt{com\_numero} e 7/8 em \texttt{tematico}). No único caso divergente (\textbf{Caso 034}, \texttt{tematico}: \emph{``Qual decreto de 2024 declarou situação de emergência por estiagem e falta de água potável em Caeté?''}), dois decretos correlatos apareceram no top-5 (\texttt{Decreto nº 233/2024} em 1º e \texttt{Decreto nº 247/2024} em 2º). O orquestrador ancorou apenas no primeiro resultado e omitiu o decreto mais recente, levando à marcação de omissão factual. Esse achado demonstra empiricamente que \textbf{atingir alta recuperação no top-5 é condição necessária, mas não suficiente para assegurar síntese normativa livre de omissões}. A Figura~\ref{fig:whatsapp_real} ilustra o SIM em operação real no WhatsApp nos três comportamentos centrais da plataforma: consulta analítica (Text-to-SQL), recuperação normativa (RAG) --- na qual a consulta curta sobre estiagem retornou o \texttt{Decreto nº 247/2024} sem listar o \texttt{233/2024}, espelhando o mesmo comportamento de ancoragem em ato único diagnosticado offline --- e resposta transparente à lacuna da folha nominal de 2020--2022.
+
+\begin{figure}[!htbp]
+\centering
+\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}
+{\footnotesize\textbf{(a) Text-to-SQL contábil com citação automática do CSV}}\\[3pt]
+{\color{black!25}\fbox{\includegraphics[width=0.66\linewidth]{figuras/imgs/whatsapp_receita_2024.jpg}}}\\[5pt]
+{\footnotesize\textbf{(b) RAG normativo com citação do Diário Oficial (ancoragem no Decreto nº 247/2024)}}\\[3pt]
+{\color{black!25}\fbox{\includegraphics[width=0.66\linewidth]{figuras/imgs/whatsapp_rag_estiagem_2024.jpg}}}\\[5pt]
+{\footnotesize\textbf{(c) Salvaguarda anti-alucinação na lacuna histórica da folha (2020--2022)}}\\[3pt]
+{\color{black!25}\fbox{\includegraphics[width=0.66\linewidth]{figuras/imgs/whatsapp_apagao_2021.jpg}}}
+\caption{Capturas reais da instância piloto de Caeté operando no WhatsApp: (a)~consulta financeira com citação do CSV; (b)~síntese normativa sobre estiagem com citação do Diário Oficial (ilustrando o mesmo padrão de ancoragem em ato único observado offline no Caso 034); e (c)~recusa transparente na ausência de publicação da folha de 2021 (tolerando erro de digitação).}
+\label{fig:whatsapp_real}
+\end{figure}
+
+% ============================================================================
+\section{Discussão e Ameaças à Validade}
+\label{sec:discussao}
+% ============================================================================
+
+\subsection{Implicações frente às Questões de Pesquisa e Benchmarks}
+\label{sec:disc_achados}
+
+A equivalência funcional do SIM (62,50\% em E1; 71,25\% no Prompt B) situa-se na ordem de grandeza observada em benchmarks realistas com bases ruidosas como o BIRD (50\%--55\% de EX em modelos comerciais \cite{Li2024BIRD}), ressalvando-se que EF e EX de benchmarks não são diretamente comparáveis em razão da permissão de colunas contextuais extras e projeção essencial na EF.
+
+Frente às questões formuladas na Seção~\ref{sec:intro}, os resultados sustentam três leituras condicionadas ao protocolo avaliado:
 \begin{enumerate}
-    \item \texttt{com\_numero} ($n = 32$): perguntas contendo explicitamente o número e o ano de um decreto ou portaria. Para gerar essas perguntas sem viés, selecionaram-se aleatoriamente 32 atos normativos garantindo igual probabilidade de seleção entre os períodos e categorias da base indexada.
-    \item \texttt{tematico} ($n = 8$): perguntas curadas manualmente sobre temas normativos gerais ou solicitações de atos específicos herdadas do piloto monográfico.
+    \item \textbf{Viabilidade operacional (QP1 / H1):} o subsistema SQL operou em média em 6,67~s no Prompt B (5,59~s de geração + 1,08~s no \texttt{DuckDB}; 7,30~s no E1) sob custo inferior a US\$~0,01 nessa etapa no \texttt{GPT-4.1-mini}. Somando-se a síntese no orquestrador \texttt{GPT-4o} --- média de 3,35~s e US\$~0,0093 no SQL (variando de US\$~0,0064 em respostas escalares a US\$~0,0344 em listagens de 50 linhas) ou 2,17~s no RAG ---, os turnos completos aproximam-se de 9--10~s (sem contar a chamada inicial de roteamento de intenção e o \textit{overhead} de rede \texttt{WAHA}/\texttt{n8n}, não cronometrados offline), além de tratar de forma transparente a lacuna real da folha 2020--2022;
+    \item \textbf{Regras de domínio \textit{versus} porte do modelo (QP2 / H2):} no conjunto principal ($N_{\text{SQL}} = 80$), o modelo compacto adaptado superou o \texttt{GPT-4o} em EF com latência 5,3$\times$ e custo 5,4$\times$ menores (Tabela~\ref{tab:lotes_sql}), ainda que sem significância pareada sobre E1 ($p = 0{,}1435$) e ressalvada a diferença geracional entre \texttt{GPT-4.1-mini} e \texttt{GPT-4o} (Seção~\ref{sec:ameacas}). O \textit{holdout} externo ($N_{\text{hold}} = 30$, Tabela~\ref{tab:holdout}) qualificou esse ganho: regras estruturais gerais generalizaram bem nas consultas difíceis (100\% \textit{vs.} 90\%), mas instruções muito específicas sobre tabelas frequentes induziram viés de ancoragem em tabelas correlatas pouco citadas;
+    \item \textbf{Separação entre recuperação e geração no RAG:} embora a busca híbrida tenha eliminado falhas de localização em decretos numerados (Tabela~\ref{tab:lote3}), a omissão observada no Caso 034 (espelhada na Figura~\ref{fig:whatsapp_real}b) confirma que qualidade de recuperação e qualidade de síntese exigem monitoramento independente.
 \end{enumerate}
 
-\subsection{Métricas de Avaliação}
+\subsection{Segurança, Transparência e Confiabilidade Operacional}
+\label{sec:disc_seguranca}
 
-Seja $\text{SQL}_i^{(g)}$ a consulta gerada pelo modelo e $\text{SQL}_i^{(r)}$ a consulta de referência para a pergunta $i \in \{1,\dots,N_{\text{SQL}}\}$. Definem-se:
+Mesmo sob o Prompt B, persiste uma taxa global de falha funcional de \textbf{28,75\%} (23/80), presente em todos os estratos --- 22,73\% em fáceis (5/22), 22,73\% em médias (10/44) e 57,14\% em difíceis (8/14). Em um canal cívico, qualquer divergência impõe risco de desinformação fiscal.
 
-\textbf{Taxa de SQL Válida (VSR):} Proporção de consultas geradas que executam sem erro sintático no motor analítico:
-\begin{equation}
-\text{VSR} = \frac{1}{N_{\text{SQL}}} \sum_{i=1}^{N_{\text{SQL}}} \mathbb{I}\!\left[\text{SQL}_i^{(g)} \text{ executa sem erro}\right]
-\end{equation}
-onde $\mathbb{I}[\cdot]$ denota a função indicadora, assumindo valor 1 se a condição for verdadeira e 0 caso contrário.
+Atualmente, a instância em produção opera com cinco mecanismos de mitigação: (i)~rastreabilidade obrigatória da fonte primária (listagem automática de \texttt{fontes\_csv} ou PDFs do Diário Oficial); (ii)~aviso explícito de conteúdo gerado por IA; (iii)~regra anti-alucinação proibindo preenchimento fictício em retornos vazios; (iv)~bloqueio preventivo da lacuna 2020--2022 da folha nominal no orquestrador; e (v)~execução isolada em memória (\texttt{DuckDB :memory:}), protegendo os CSVs originais contra escrita.
 
-\textbf{Equivalência Funcional (EF):} Sejam $R_i$ o resultado tabular retornado pela consulta de referência para a pergunta $i$, e $G_i$ o resultado tabular retornado pela consulta gerada. Define-se $C_i$ como o conjunto de colunas relevantes em $R_i$ que efetivamente respondem à demanda, suprimindo colunas auxiliares de ordenação. A métrica EF atesta se $G_i$ produz, para cada coluna do conjunto $C_i$, conteúdo informacional idêntico ao do gabarito.
-
-Distanciando-se do tradicional critério de execução exata que demanda titulação idêntica de colunas, a EF processa a igualdade com base nos seguintes relaxamentos:
-\begin{itemize}
-    \item \textbf{Correspondência por Conteúdo Vetorial:} O alinhamento das colunas projetadas é realizado pela comparação de seus vetores de valores como multiconjuntos, abstraindo a ordem das colunas na cláusula SELECT. A conformidade não depende do \textit{alias} textual eleito pelo LLM.
-    \item \textbf{Cardinalidade Relacional Compatível:} Garante-se a mesma contagem global de registros de saída ($|R_i| = |G_i|$), abstraindo a ordem temporal e os critérios de agrupamento.
-    \item \textbf{Tolerância Numérica em Ponto Flutuante:} Absorve pequenos desvios de arredondamento em divisões fiscais.
-\end{itemize}
-
-Para valores numéricos ($a$ predito e $b$ esperado), a equivalência funcional admite uma tolerância relativa $\tau = 0{,}005$ (ou seja, 0,5\% de desvio) para acomodar diferenças de arredondamento em cálculos fiscais:
-\begin{equation}
-\frac{|a - b|}{\max(|b|, \epsilon)} \leq \tau
-\end{equation}
-onde $\epsilon$ é uma constante infinitesimal (p.~ex., $10^{-9}$) para evitar divisão por zero.
-Estabelece-se que $\text{EF}_i = 1$ quando todas as colunas do conjunto $C_i$ cumprirem os requisitos de equivalência funcional para todas as linhas correspondentes. A métrica geral de EF para o conjunto é então definida como a proporção de consultas inteiramente equivalentes:
-\begin{equation}
-\text{EF} = \frac{1}{N_{\text{SQL}}} \sum_{i=1}^{N_{\text{SQL}}} \mathbb{I}\!\left[\text{EF}_i = 1\right]
-\end{equation}
-A apuração da EF transcorre sem avaliação manual, dependendo de script automatizado de alinhamento e comparação que desconsidera formatações arbitrárias de strings (p.~ex., espaços e capitalização).
-
-\textbf{Métricas RAG:} Para o subsistema de recuperação documental, avaliam-se o \textbf{Recall@}$k$ (presença do trecho esperado entre os $k$ primeiros resultados retornados, com $k=5$) e o \textbf{MRR} (\textit{Mean Reciprocal Rank}, inverso da posição do primeiro acerto no ranking) \cite{BaezaYates2011}.
-
-\textbf{Avaliação por Juiz Automático (JAR):} A taxa de concordância do juiz (\textit{Judge Agreement Rate}, JAR) afere a fidelidade da resposta final em linguagem natural produzida pelo orquestrador. As respostas são sintetizadas pelo agente orquestrador (\texttt{GPT-4o}) a partir dos dados tabulares gerados e submetidas à avaliação independente de um modelo juiz automático (\texttt{GPT-4.1-mini}) sobre a amostra estratificada. Para cada caso, o juiz produz duas saídas independentes: (i) notas em escala Likert de 1 a 5 em quatro dimensões --- adequação semântica, fidelidade aos dados tabulares e normativos, completude da informação e clareza da linguagem para o cidadão leigo; e (ii) um veredito categórico (\textit{correto}, \textit{parcialmente correto} ou \textit{incorreto}). O JAR é definido como a proporção de casos cujo veredito é \textit{correto} ou \textit{parcialmente correto} --- ou seja, a taxa de respostas que o juiz considera aceitáveis frente ao padrão esperado de resposta correta, e não uma medida de concordância entre dois avaliadores distintos. As notas Likert são reportadas separadamente, como indicador complementar de qualidade, e não participam do cálculo do JAR \cite{Zheng2023LLMJudge}.
-
-Todas as proporções são reportadas com intervalos de confiança (IC) de Wilson a 95\% \cite{Wilson1927,Agresti1998}. Comparações pareadas entre variantes utilizam o teste de McNemar \cite{Agresti1998}.
-
-\subsection{Organização dos Lotes Experimentais}
-
-A avaliação empírica do SIM foi estruturada em três lotes experimentais controlados (Tabela~\ref{tab:lotes}), permitindo isolar o impacto do modelo, do tamanho do contexto, das regras de domínio e das técnicas de recuperação.
-
-O \textbf{Lote I (Modelo e Contexto em Text-to-SQL)} investiga a sensibilidade do pipeline frente a diferentes arquiteturas de LLM e extensões de contexto sobre os $N_{\text{SQL}} = 80$ casos do conjunto de referência, mantendo fixos o esquema e os critérios de validação:
-\begin{itemize}
-    \item \textbf{E1 (Linha de base compacta):} Utiliza o modelo de referência \texttt{GPT-4.1-mini} com as instruções do Prompt A (cerca de 16.500 tokens), integrando as instruções DDL compactadas e amostragem inteligente de valores;
-    \item \textbf{E2 (Ablação de contexto estendido):} Mantém o modelo \texttt{GPT-4.1-mini}, porém expande o contexto para o limiar de 30.000 tokens mediante a inclusão exaustiva de dicionários de metadados e descrições semânticas de colunas;
-    \item \textbf{E3 (Ablação de modelo econômico):} Avalia uma alternativa de menor custo computacional empregando o modelo leve \texttt{GPT-4o-mini} sob o mesmo Prompt A;
-    \item \textbf{E4 (Ablação de modelo avançado):} Testa a capacidade de generalização de um modelo de fronteira de grande porte (\texttt{GPT-4o}) sob o Prompt A, sem injeção de regras de domínio adicionais.
-\end{itemize}
-
-O \textbf{Lote II (Engenharia de Contexto e Adaptação de Domínio)} afere os ganhos de fidelidade decorrentes da injeção explícita de regras de negócio contábeis. Mantendo fixo o modelo de referência \texttt{GPT-4.1-mini}, compara-se o desempenho do Prompt A (linha de base) contra o Prompt B (cerca de 16.500 tokens), o qual incorpora diretrizes procedimentais do SICOM (como critérios para filtros de anulação e chaves de junção compostas) derivadas de análise sistemática de falhas (\textit{error analysis}).
-
-O \textbf{Lote III (Estratégias de Recuperação RAG)} investiga a recuperação de atos normativos sobre o acervo de Diários Oficiais ($N_{\text{RAG}} = 40$), mantendo fixos o índice vetorial no \texttt{Qdrant} e o modelo \texttt{text-embedding-3-small} (1.536 dimensões). Avaliam-se quatro configurações incrementais de pós-processamento e filtragem:
-\begin{itemize}
-    \item \textbf{Busca densa isolada (Linha de base):} Utiliza exclusivamente o ranqueamento por similaridade de cosseno entre os vetores da consulta do usuário e dos \textit{chunks} documentais indexados;
-    \item \textbf{Deduplicação de \textit{chunks}:} Incorpora uma camada de pós-processamento que agrupa e descarta blocos de texto idênticos oriundos de atos republicados em edições sucessivas do Diário Oficial, consolidando os trechos relevantes antes de repassá-los ao contexto;
-    \item \textbf{Filtro determinístico por tipo de ato:} Aplica uma restrição booleana sobre os metadados do \texttt{Qdrant} (extraindo previamente termos como ``Decreto'' ou ``Portaria'' da consulta), restringindo a busca vetorial apenas à categoria normativa correspondente;
-    \item \textbf{Busca híbrida (Léxica + Vetorial):} Integra o ranqueamento vetorial à extração determinística de identificadores numéricos e anos de atos normativos via expressões regulares no cabeçalho dos documentos, combinando a flexibilidade da busca semântica com o casamento léxico exato de identificadores formais.
-\end{itemize}
-
-\begin{table}[htbp]
-\centering
-\caption{Organização dos lotes experimentais}
-\label{tab:lotes}
-\small
-\begin{tabular}{cllp{6.6cm}}
-\toprule
-\textbf{Lote} & \textbf{Variável Isolada} & \textbf{Domínio} & \textbf{Configurações Avaliadas} \\
-\midrule
-I & Modelo e contexto & Text-to-SQL & E1 (Baseline); E2 (Contexto estendido); E3 (Modelo leve); E4 (Modelo avançado) \\
-II & Engenharia de \textit{prompt} & Text-to-SQL & Prompt A (Baseline compacto) \textit{versus} Prompt B (regras de domínio SICOM) \\
-III & Estratégia de recuperação & RAG & Densa pura; deduplicação; filtro por tipo; busca híbrida \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\section{Resultados Experimentais e Análise}
-
-Esta seção apresenta os resultados quantitativos obtidos nos lotes experimentais de Text-to-SQL (Seções 5.1 e 5.2), recuperação documental (Seção 5.3) e validação da orquestração conversacional (Seção 5.4).
-
-\subsection{Lote I --- Comparação de Modelo e Contexto (E1--E4)}
-
-A Tabela~\ref{tab:lote1} apresenta os resultados do Lote I sobre os 80 casos do conjunto Text-to-SQL.
-
-\begin{table}[htbp]
-\centering
-\caption{Lote I --- Comparativo de modelos e contextos ($N_{\text{SQL}} = 80$)}
-\label{tab:lote1}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{lrrrrr}
-\toprule
-\textbf{Experimento / Configuração} & \textbf{VSR (\%)} & \textbf{IC 95\% VSR} & \textbf{EF (\%)} & \textbf{IC 95\% EF} & \textbf{Latência (s)} \\
-\midrule
-E1 --- Baseline & 97,50 & 91,3--99,3 & 62,50 & 51,5--72,3 & 6,2 \\
-E2 --- Contexto estendido & 96,25 & 89,5--98,7 & 58,75 & 47,8--68,9 & 11,4 \\
-E3 --- Modelo leve & 90,00 & 81,5--94,8 & 46,25 & 35,7--57,1 & 3,8 \\
-E4 --- Modelo avançado & 97,50 & 91,3--99,3 & 57,50 & 46,6--67,7 & 29,5 \\
-\bottomrule
-\end{tabular}%
-}
-\end{table}
-
-Os resultados consolidados na Tabela~\ref{tab:lote1} evidenciam o comportamento do pipeline frente às variações controladas de contexto e modelo. O modelo referencial E1 (\texttt{GPT-4.1-mini} sob o Prompt A compacto) estabeleceu a linha de base com VSR de 97,50\% e EF de 62,50\% a uma latência média de 6,2~s.
-
-A ampliação da janela de contexto em E2 (cerca de 30.000 tokens) acarretou redução no índice de equivalência funcional (58,75\% ante 62,50\%) e praticamente dobrou a latência média de resposta (11,4~s), corroborando os conhecidos dilemas de degradação de atenção em contextos extensos documentados por \citeonline{Liu2023LostMiddle}. Na comparação entre modelos sob o mesmo Prompt A, o modelo econômico leve \texttt{GPT-4o-mini} (E3) obteve desempenho sensivelmente inferior (EF de 46,25\% e VSR de 90,00\%), demonstrando fragilidade para resolver junções contábeis complexas sem suporte de regras explícitas. Por sua vez, o modelo avançado de topo \texttt{GPT-4o} (E4) não superou o baseline em equivalência funcional (57,50\% ante 62,50\%) e introduziu uma latência média de 29,5~s por consulta, inviabilizando sua adoção síncrona em canais de mensageria. Diante desses achados, fixou-se o modelo \texttt{GPT-4.1-mini} como arquitetura padrão para os experimentos subsequentes.
-
-A Tabela~\ref{tab:diff} detalha o desempenho do baseline E1 por nível de dificuldade. Observa-se uma queda abrupta de desempenho no estrato difícil (caindo para 35,71\%), indicando que consultas envolvendo cruzamentos investigativos intersetoriais e agregações temporais complexas constituem o gargalo da arquitetura de base.
-
-\begin{table}[htbp]
-\centering
-\caption{E1 --- Desempenho por nível de dificuldade ($N_{\text{SQL}} = 80$)}
-\label{tab:diff}
-\small
-\begin{tabular}{lrrrr}
-\toprule
-\textbf{Dificuldade} & \textbf{Casos ($n$)} & \textbf{VSR (\%)} & \textbf{EF (\%)} & \textbf{IC 95\% EF} \\
-\midrule
-Fácil & 22 & 100,00 & 77,27 & 56,6--89,9 \\
-Médio & 44 & 97,73 & 63,64 & 48,9--76,2 \\
-Difícil & 14 & 92,86 & 35,71 & 16,3--61,2 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{Lote II --- Engenharia de Contexto e Adaptação de Domínio}
-
-Mantendo fixos o modelo de referência \texttt{GPT-4.1-mini} e o conjunto de teste ($N_{\text{SQL}} = 80$), o Lote II avaliou o impacto das regras de domínio do Prompt B frente ao Prompt A, conforme apresentado na Tabela~\ref{tab:lote2}.
-
-\begin{table}[htbp]
-\centering
-\caption{Lote II --- Comparativo de engenharia de \textit{prompt} ($N_{\text{SQL}} = 80$)}
-\label{tab:lote2}
-\small
-\begin{tabular}{lrrrr}
-\toprule
-\textbf{Configuração de Prompt} & \textbf{VSR (\%)} & \textbf{IC 95\% VSR} & \textbf{EF (\%)} & \textbf{IC 95\% EF} \\
-\midrule
-Prompt A --- Baseline compacto & 97,50 & 91,3--99,3 & 62,50 & 51,5--72,3 \\
-Prompt B --- Regras de domínio & 100,00 & 95,4--100,0 & 72,50 & 61,9--81,1 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-O Prompt B alcançou 100\% de SQLs válidas e apresentou equivalência funcional pontual 10 pontos percentuais superior ao baseline (72,50\%), sem acréscimo de latência. Na análise pareada sobre as consultas SQL, o teste de McNemar bicaudal registrou 12 correções e 5 regressões (saldo líquido de 7 consultas estritamente resolvidas, $p = 0{,}146$). O ganho global de 10 p.p. na Equivalência Funcional (de 62,50\% para 72,50\%) reflete esse avanço no atendimento pragmático da requisição. Contudo, não há evidência estatística suficiente (com~$\alpha = 0{,}05$) para rejeitar a hipótese nula de igualdade marginal entre os classificadores na amostra corrente de 80 observações.
-
-Sob a perspectiva metodológica, o Prompt B foi concebido a partir de uma análise sistemática de falhas (\textit{error analysis}, Tabela~\ref{tab:erros}) observadas nas execuções do modelo de referência E1 sobre o conjunto Text-to-SQL. As diretrizes incorporadas ao Prompt B sintetizam convenções essenciais do SICOM (como filtros restritivos para anulações orçamentárias e tratamento determinístico de temporalidade). Dessa forma, os resultados obtidos neste lote configuram uma análise de limite superior (\textit{upper-bound analysis}), evidenciando o teto de desempenho que a arquitetura alcança quando provida de engenharia de contexto enriquecida por regras de negócio. Em contrapartida, atesta-se que tais convenções não são induzidas de forma espontânea pelos modelos a partir apenas do esquema básico. A avaliação de generalização em cenários operacionais autônomos sem suporte prévio de regras demandará validação sobre novos conjuntos de testes independentes (\textit{holdout}), propostos como trabalhos futuros.
-
-\begin{table}[htbp]
-\centering
-\caption{Taxonomia de falhas do baseline E1 sanadas pelo Prompt B}
-\label{tab:erros}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{p{1.6cm}p{4.0cm}p{4.2cm}p{4.2cm}}
-\toprule
-\textbf{Caso/ID} & \textbf{Consulta (Resumo)} & \textbf{Falha no Baseline E1} & \textbf{Regra de Domínio (Prompt B)} \\
-\midrule
-ID 8 & Contratos com aditivo de acréscimo & Comparação de \texttt{BIGINT} com \texttt{DATE} em datas \texttt{YYYYMMDD} & Conversão explícita com \texttt{CAST} de datas SICOM \\
-ID 7 & Maiores licitações homologadas & Cardinalidade divergente por homônimos em \textit{join} por nome & Diretrizes de CTE com agregação prévia (\texttt{SUM}) e agrupamento por vencedor \\
-ID 7 & Maiores licitações homologadas & Agregação incorreta sem \textit{join} com itens de licitação & Âncoras de \textit{join} em tabelas setoriais \\
-ID 10 & Evolução mensal da folha & Filtro de higiene indevido restringindo o universo & Escopo condicional de filtros ao formato de agregação \\
-\bottomrule
-\end{tabular}%
-}
-\end{table}
-
-\subsection{Lote III --- Recuperação Documental sobre o Diário Oficial}
-
-O Lote III comparou quatro estratégias de recuperação sobre o conjunto de referência RAG ampliado ($N_{\text{RAG}} = 40$), mantendo o índice vetorial e o modelo de \textit{embedding} constantes (Tabela~\ref{tab:lote3}).
-
-\begin{table}[htbp]
-\centering
-\caption{Lote III --- Comparativo de estratégias de recuperação RAG ($N_{\text{RAG}} = 40$, $k = 5$)}
-\label{tab:lote3}
-\small
-\begin{tabular}{lrrr}
-\toprule
-\textbf{Estratégia de Recuperação} & \textbf{Recall@5 (\%)} & \textbf{IC 95\% Recall} & \textbf{MRR (\%)} \\
-\midrule
-Busca densa isolada & 22,50 & 12,3--37,5 & 13,17 \\
-Deduplicação de \textit{chunks} idênticos & 22,50 & 12,3--37,5 & 14,79 \\
-Filtro determinístico por tipo de ato + dedup & 22,50 & 12,3--37,5 & 15,42 \\
-Busca híbrida por nº de ato + dedup + filtro & \textbf{100,00} & \textbf{91,2--100,0} & \textbf{97,50} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\newpage
-Os resultados apresentados na Tabela~\ref{tab:lote3} evidenciam o impacto progressivo de cada um dos mecanismos detalhados na Seção 4.3 sobre a capacidade de localização precisa dos atos normativos no acervo municipal.
-
-A desagregação por estrato explicita o fenômeno: no estrato \texttt{com\_numero} ($n = 32$), a busca densa pura obteve apenas 3,1\% de Recall@5 (1 de 32). Modelos de \textit{embedding} falham em preservar a correspondência exata de identificadores numéricos, retornando atos de teor correlato, porém com numeração incorreta. A inclusão da busca híbrida (extração determinística do identificador e priorização léxica no cabeçalho) elevou o Recall@5 global a 100\% e o MRR global a 97,5\% (alcançando 100\% de MRR no estrato \texttt{com\_numero} e 87,5\% no \texttt{tematico}). No estrato \texttt{tematico} ($n = 8$), a busca densa pura já alcançava 100\% de Recall@5, demonstrando que a semântica vetorial é suficiente quando não há identificadores rígidos envolvidos.
-
-Ressalta-se que, embora as etapas intermediárias de deduplicação e filtro determinístico não alterem a métrica agregada de Recall@5 na busca densa (estagnada em 22,50\% pela incapacidade intrínseca dos \textit{embeddings} em casar números exatos), elas cumprem um papel essencial de salvaguarda operacional: a deduplicação impede que trechos idênticos (republicados em sucessivas edições do Diário Oficial) saturem a janela de contexto do modelo orquestrador, enquanto o filtro determinístico por tipo de ato assegura que atos homônimos de naturezas distintas (como uma portaria e um decreto de mesmo número) não concorram pela atenção do modelo.
-
-\subsection{Validação Qualitativa da Orquestração e Resposta Natural}
-
-Enquanto a Seção 5.3 avaliou estritamente o subsistema de recuperação de informação (\textit{retrieval}) sobre os atos normativos, esta seção analisa a etapa de geração e síntese textual ponta a ponta (\textit{generation}). No fluxo prático do SIM, obter o resultado tabular correto via \texttt{DuckDB} ($\text{EF}_i = 1$) constitui apenas a etapa intermediária; o orquestrador conversacional (\texttt{GPT-4o}) precisa traduzir essa matriz de dados em uma resposta em linguagem natural acessível ao cidadão comum via WhatsApp, sem omitir dados essenciais nem distorcer valores fiscais. A taxa de concordância do juiz (JAR), descrita na Seção 4.2, foi estabelecida justamente para aferir a qualidade dessa síntese comunicacional.
-
-Para auditar essas respostas, conduziu-se uma avaliação por juiz automático (\texttt{GPT-4.1-mini}) sobre uma amostra balanceada e estratificada de $n = 30$ casos provenientes do experimento de referência E1 (dez casos sorteados em cada nível de dificuldade: fácil, médio e difícil, conforme estratificação apresentada na Tabela~\ref{tab:diff}). O protocolo submeteu ao juiz a tripla: pergunta do cidadão, tabela executada no \texttt{DuckDB} e texto de resposta gerado pelo orquestrador.
-
-A avaliação registrou taxa de concordância do juiz (JAR) de 100\% (30 de 30 respostas consideradas procedentes; IC 95\%: 88,6--100,0\%), acompanhada de avaliações Likert médias de 4,87/5 em adequação semântica, 4,87/5 em fidelidade aos dados tabulares, 4,73/5 em completude da informação e 4,77/5 em clareza de linguagem \cite{Zheng2023LLMJudge}. No eixo de RAG, o Recall@5 de 100\% assegurado pela busca híbrida fornece o suporte factual para o orquestrador gerar sínteses normativas isentas de alucinações.
-
-\section{Discussão}
-Esta seção contextualiza os resultados frente ao estado da arte e discute as limitações e ameaças à validade do estudo.
-
-\subsection{Contextualização em Relação a Benchmarks Acadêmicos}
-
-A equivalência funcional de 72,5\% alcançada pelo SIM situa-se na mesma ordem de grandeza dos resultados reportados em \textit{benchmarks} internacionais complexos como o BIRD, no qual modelos comerciais atingem EX entre 50\% e 55\% \cite{Li2024BIRD}, alinhando-se aos achados de estudos recentes de 2026 sobre interfaces no setor público \cite{Zheng2026GovLLM}. Ressalta-se que a EF não é diretamente comparável ao EX estrito: no baseline E1, a EX estrita foi de apenas 10,00\% (8 de 80 casos, não listada na Tabela~\ref{tab:lote1}), pois o modelo frequentemente nomeia colunas com aliases descritivos diferentes do gabarito, embora os valores retornados sejam idênticos aos demandados pelo cidadão. A EF mostrou-se a métrica apropriada para mensurar a utilidade prática em tecnologia cívica.
-
-\subsection{Achados Empíricos Centrais}
-
-Os experimentos consolidam dois achados centrais para o projeto de interfaces cívicas de dados governamentais. Primeiramente, a incorporação declarativa de regras de domínio contábil na engenharia de contexto mostrou-se substancialmente mais eficaz e eficiente do que a simples substituição por modelos de linguagem de maior porte desprovidos de contexto especializado. A expressiva redução de latência observada (6,2~s ante 29,5~s do \texttt{GPT-4o}) confirma que restrições de infraestrutura computacional no setor público podem ser atendidas sem sacrifício de qualidade analítica.
-
-Em segundo lugar, a baixa resolubilidade da recuperação puramente vetorial sobre atos normativos numerados evidencia as limitações da similaridade semântica isolada em textos jurídicos, ratificando a necessidade de arquiteturas híbridas que combinem representação densa com o casamento léxico exato de identificadores legislativos.
-
-\subsection{Confiabilidade, Riscos e Segurança}
-
-Em canais públicos como o WhatsApp, a taxa de 27,5\% de falha funcional residual (em consultas difíceis e cruzamentos complexos) impõe riscos de desinformação fiscal. Como mitigação de engenharia, recomenda-se: (i)~exibição opcional da consulta SQL gerada para auditoria cidadã; (ii)~declaração de incerteza em cruzamentos com cardinalidade ambígua; e (iii)~mecanismos de proteção contra injeção de instruções (\textit{prompt injection}) na camada do orquestrador.
+Como salvaguardas ainda não implementadas para evoluções futuras, destacam-se: validação sintática via árvore sintática abstrata (AST, por exemplo com \texttt{sqlglot}) para restringir estritamente a comandos \texttt{SELECT}; exibição opcional do SQL gerado para auditoria técnica; defesas formais contra \textit{prompt injection} (injeção de instruções maliciosas no texto enviado pelo cidadão); e um \emph{agente auditor independente pós-RAG} que verifique a síntese normativa frente aos trechos originais do PDF --- avaliando custo, latência e utilidade (uma vez que conferência equivalente em agregações SQL/CSV é substancialmente mais difícil).
 
 \subsection{Ameaças à Validade e Limitações}
+\label{sec:ameacas}
 
-Reconhecem-se como limitações: (i)~conjunto de referência derivado de 10 intenções analíticas em uma única instância municipal (Caeté); (ii)~o ganho do Prompt B foi aferido no mesmo conjunto de referência usado na taxonomia de falhas, e o tamanho amostral ($N_{\text{SQL}} = 80$) resulta em poder estatístico limitado para a comparação pareada, que não atingiu significância estatística ($p = 0{,}146$); e (iii)~a validação em produção no WhatsApp possui caráter qualitativo de engenharia, não tendo sido coletadas métricas de adoção populacional em larga escala.
+Reconhecem-se cinco ameaças principais à validade do estudo:
+\begin{enumerate}
+    \item \textbf{Validade do oráculo e da métrica EF:} a EF depende da precisão das consultas de referência e da definição do conjunto de colunas essenciais $C_i$. Uma auditoria pós-execução no conjunto congelado \texttt{golden\_\allowbreak dataset\_\allowbreak v1.0.csv} identificou duas inconsistências preservadas sem alteração por integridade histórica: no \textbf{Caso 39} (\emph{``total pago a pessoal via empenhos em 2024''}), o gabarito soma \texttt{vlr\_empenhado} em vez de valores pagos; no \textbf{Caso 40} (\emph{``5 fornecedores com mais empenhos em 2025''}), ordena pelo valor empenhado em vez da contagem. Excluindo ambos ($N = 78$), a EF passa a 64,10\% (50/78) em E1 e 70,51\% (55/78) no Prompt B (10 correções \textit{vs.} 5 regressões; McNemar $p = 0{,}3018$). Adicionalmente, cinco consultas (Casos 8, 70, 74, 75 e 79, quatro delas em Difícil) possuem gabarito com zero linhas; excluindo-as ($N = 75$), a EF sobe a 66,67\% (50/75) em E1 e 76,00\% (57/75) no Prompt B. Quanto à heurística de implementação da EF, ordenar linhas inteiras com colunas extras pode ocasionalmente permutar o pareamento quando a coluna extra inverte a ordem, em 21 consultas $C_i$ concentrou-se na coluna numérica principal, e o \textit{script} legado do repositório mantém tolerância padrão de 0,5\% (enquanto todos os valores reportados neste artigo utilizam estritamente igualdade exata);
+    \item \textbf{Dependência intra-família, retrospectividade, fatores de confusão e \textit{holdout}:} os 80 casos principais derivam de dez famílias em um único município (Caeté), violando a independência estrita assumida por testes binomiais/McNemar; o Prompt B deriva das falhas de E1 ($p = 0{,}1435$), incorpora regras específicas de Caeté e diretrizes muito pontuais derivadas do gabarito (como o critério de ordenação do Caso 40 e o \texttt{LIMIT 20} do Caso 72), além de compartilhar com o Prompt A um exemplo \textit{few-shot} quase idêntico ao Caso 43 (com SQL de referência coincidente) e uma discrepância de tipagem \texttt{DATE}/\texttt{BIGINT} em campos \texttt{dat\_*} no DDL textual. Ademais, o confronto com E4 envolve modelos de gerações distintas (\texttt{GPT-4.1-mini} de 2025 \textit{vs.} \texttt{GPT-4o} de 2024). O \textit{holdout} ($N_{\text{hold}} = 30$) mitigou parcialmente o viés retrospectivo sob congelamento cego, mas foi redigido pelos autores, inclui nomes explícitos de tabelas, colunas ou códigos em cerca de metade dos enunciados para eliminar ambiguidade de esquema e reutiliza domínios correlatos às famílias F2--F4 e F7--F8 (em especial o Caso 128, análogo ao Caso 58 da família F2);
+    \item \textbf{Viés do modelo avaliador, truncamento na auditoria SQL e roteamento não mensurado:} em ambos os eixos, o avaliador pertence à mesma família do orquestrador (\texttt{GPT-4.1-mini} sobre \texttt{GPT-4o}), sujeitando os escores a complacência (\textit{self-preference bias}) \cite{Zheng2023LLMJudge}; na auditoria SQL (\texttt{run\_\allowbreak judge\_\allowbreak pipeline.py}), o truncamento assimétrico entre orquestrador (até 50 linhas) e avaliador (20 linhas) gerou falsos alertas de invenção em tabelas longas (Casos 2, 4 e 69); não houve avaliação por múltiplos anotadores humanos, e a acurácia e o custo do roteamento de intenções (SQL \textit{vs.} RAG \textit{vs.} mistas) não foram quantificados em benchmark offline dedicado;
+    \item \textbf{APIs proprietárias, rodada única e \textit{snapshots} não fixados:} mesmo sob $T = 0{,}0$, APIs proprietárias exibem leve não-determinismo entre execuções e variações temporais de latência em nuvem; ademais, o uso de identificadores genéricos de modelo (\texttt{gpt-4.1-mini} e \texttt{gpt-4o}) sem fixação de revisão datada sujeita replicações futuras a atualizações silenciosas do provedor;
+    \item \textbf{Cobertura documental, falso positivo no RAG e ausência de estudo com cidadãos:} o conjunto RAG cobre apenas decretos (sem portarias, leis ou editais), o estrato \texttt{tematico} contém apenas 3 perguntas puramente semânticas, a auditoria manual revelou 1 falso positivo no casamento automatizado (Caso 035; Recall@5 manual de 97,50\% e MRR@5 manual de 96,25\%), e o canal WhatsApp foi validado apenas em nível funcional, sem estudo empírico de usabilidade com cidadãos.
+\end{enumerate}
 
+% ============================================================================
 \section{Conclusão}
+\label{sec:conclusao}
+% ============================================================================
 
-Este artigo apresentou o SIM (Sistema de Informações Municipais), uma plataforma conversacional multi-instância que integra recuperação documental sobre Diários Oficiais e consultas analíticas Text-to-SQL sobre dados contábeis abertos (SICOM e CGU). A solução visa reduzir a barreira técnica de acesso à informação pública para o cidadão comum, operando via WhatsApp com orquestração cognitiva por modelos de linguagem.
+Este artigo apresentou e avaliou o SIM (Sistema de Informações Municipais), uma plataforma conversacional projetada para replicação multicidade que integra recuperação documental híbrida sobre Diários Oficiais e geração Text-to-SQL sobre bases contábeis abertas (SICOM e CGU), validada na instância piloto de Caeté (MG) via WhatsApp.
 
-A validação empírica comprovou a viabilidade prática da arquitetura proposta frente aos desafios reais dos dados públicos municipais. No subsistema analítico relacional, a injeção declarativa de regras de domínio contábil (Prompt B) elevou a Equivalência Funcional para 72,50\%, superando com folga o desempenho de modelos de fronteira de grande porte paramétrico desprovidos de contexto especializado, enquanto a camada conversacional assegurou fidelidade semântica integral na entrega das respostas aos cidadãos (JAR de 100\%). No eixo de recuperação de atos normativos, a superação da busca puramente densa (Recall@5 de 22,50\% no agregado e de apenas 3,1\% no estrato de atos numerados) pela abordagem híbrida (Recall@5 de 100,00\% e MRR de 97,50\%) confirmou a necessidade de aliar similaridade vetorial ao casamento léxico exato em acervos governamentais. O SIM consolida-se, assim, como uma solução de baixo custo e alta resolubilidade para a promoção da transparência cívica e da governança participativa em municípios brasileiros.
+Os experimentos evidenciaram a viabilidade operacional da geração SQL em requisição única com baixo custo operacional (frações de centavo nessa etapa, acrescidas da síntese e do roteamento no orquestrador) e tempos compatíveis com mensageria em tempo real. No eixo Text-to-SQL, a combinação de esquema compactado, \textit{Smart Sampling} e regras de domínio elevou a execução válida a 100\% e a equivalência funcional retrospectiva a 71,25\%, com desempenho superior ao \texttt{GPT-4o} sob Prompt A a uma fração do custo e da latência; o \textit{holdout} externo sustentou a generalização das regras estruturais em consultas difíceis (100\% \textit{vs.} 90\%), mas revelou o risco de sobre-ancoragem em tabelas pouco citadas. No eixo RAG, a priorização léxica por identificador do ato superou a falha severa da busca puramente semântica (de 22,50\% para 100\% de Recall@5 automatizado e 97,50\% sob auditoria manual, com MRR@5 manual de 96,25\%), enquanto a auditoria da etapa gerativa (95,0\% estritamente fiéis) evidenciou que alta recuperação não elimina por si só omissões na síntese.
 
-Como trabalhos futuros, destacam-se: (i)~a realização de estudos de experiência do usuário e adoção populacional com cidadãos de Caeté; (ii)~a extensão do SIM para outras prefeituras mineiras sob o mesmo padrão SICOM; e (iii)~a incorporação de mecanismos automáticos de verificação formal de integridade fiscal antes do envio da resposta textual ao cidadão.
+Como trabalhos futuros, propõe-se expandir a validação externa para novos municípios mineiros sob o padrão SICOM, avaliar quantitativamente o roteador de intenções, implementar na API analítica as salvaguardas formais discutidas na Seção~\ref{sec:disc_seguranca} (validação via AST e agente auditor pós-RAG) e ampliar o acervo normativo para portarias, leis e editais com estudos de usabilidade junto a cidadãos de Caeté.
 
-\section*{Disponibilidade de Dados e Código}
+\section*{Disponibilidade de Dados, Código e Prompts}
 
-O código-fonte completo da plataforma SIM, as rotinas de ingestão ETL, os conjuntos de referência (\textit{golden datasets}) Text-to-SQL e RAG, e os scripts para replicação offline dos experimentos estão disponíveis publicamente sob licença aberta em: \url{https://github.com/rafa-rez/SIM-TCC-RafaelRezende}.
+Todo o material necessário à replicação offline está disponível sob licença aberta em \url{https://github.com/rafa-rez/SIM-TCC-RafaelRezende}:
+\begin{itemize}\raggedright\setlength{\itemsep}{1pt}
+    \item \textbf{Plataforma e ingestão:} fluxos \texttt{n8n}, API \texttt{DuckDB} e indexador \texttt{Qdrant} na raiz do repositório;
+    \item \textbf{Conjuntos de referência:} SQL principal (80 casos), \textit{holdout} externo (30 casos) e RAG (40 casos) em \texttt{avaliacao/dados/};
+    \item \textbf{Scripts e prompts:} executores dos Lotes I--III, \textit{holdout}, avaliadores automáticos (\texttt{run\_judge\_pipeline.py} e auditoria RAG) e todos os \textit{prompts} avaliados em \texttt{avaliacao/eval/} e \texttt{avaliacao/scripts/}.
+\end{itemize}
+
+\section*{Declaração de Uso de Inteligência Artificial}
+
+Ferramentas de Inteligência Artificial generativa foram empregadas de forma assistiva como suporte de programação em par (\textit{pair programming}) em \textit{scripts} auxiliares de ingestão de dados (ETL) e avaliação experimental, bem como no apoio à revisão linguística e de formatação LaTeX deste manuscrito. Toda a concepção arquitetural do SIM, a definição do protocolo experimental, a execução controlada dos experimentos sobre os dados oficiais de Caeté e a verificação crítica de todos os números, consultas e análises reportadas foram conduzidas e validadas integralmente pelos autores.
 
 \begingroup
-\footnotesize
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\oldthebibliography{#1}\linespread{0.93}\footnotesize\setlength{\itemsep}{1.2pt}\setlength{\parskip}{0pt}}
 \bibliography{../referencias/referencias_sim}
 \endgroup
 

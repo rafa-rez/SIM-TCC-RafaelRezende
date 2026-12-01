@@ -1,0 +1,41 @@
+{
+  "id_teste": "127",
+  "source": "golden_holdout_v1.0",
+  "sql": "SELECT cc.dsc_nome_credor, COUNT(DISTINCT c.seq_contrato) AS qtd_contratos,   SUM(CAST(c.vlr_contrato AS DECIMAL)) AS total_contratado FROM contrato_contratos c JOIN contrato_contContrato cc   ON c.seq_contrato = cc.seq_contrato AND c.ano_referencia = cc.ano_referencia WHERE c.ano_referencia = 2024   AND CAST(c.cod_orgao AS INTEGER) IN (2, 4, 5)   AND COALESCE(cc.dsc_nome_credor, '') NOT ILIKE '%NAO INFORMADO%'   AND COALESCE(cc.num_doc_credor, '') NOT IN ('-1', '0') GROUP BY cc.dsc_nome_credor ORDER BY total_contratado DESC LIMIT 5;",
+  "columns": [
+    "dsc_nome_credor",
+    "qtd_contratos",
+    "total_contratado"
+  ],
+  "rows": [
+    {
+      "dsc_nome_credor": "ALVES SOLUCOES INTEGRADAS LTDA",
+      "qtd_contratos": 1,
+      "total_contratado": 4432414.67
+    },
+    {
+      "dsc_nome_credor": "SEMPRA PAVIMENTACAO EIRELI",
+      "qtd_contratos": 1,
+      "total_contratado": 3749659.9
+    },
+    {
+      "dsc_nome_credor": "BEEFALLO CARNES DO BRASIL EIRELI",
+      "qtd_contratos": 1,
+      "total_contratado": 1591791.0
+    },
+    {
+      "dsc_nome_credor": "SERVITECNO ENGENHARIA E CONSTRUCOES LTDA",
+      "qtd_contratos": 1,
+      "total_contratado": 690000.0
+    },
+    {
+      "dsc_nome_credor": "CM CONSTRUTORA MINAS LTDA EPP",
+      "qtd_contratos": 1,
+      "total_contratado": 507229.0
+    }
+  ],
+  "row_count": 5,
+  "col_count": 3,
+  "elapsed_ms": 43.67,
+  "error": null
+}

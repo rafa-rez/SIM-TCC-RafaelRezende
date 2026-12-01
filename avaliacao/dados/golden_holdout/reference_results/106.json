@@ -1,0 +1,17 @@
+{
+  "id_teste": "106",
+  "source": "golden_holdout_v1.0",
+  "sql": "SELECT SUM(CAST(\"VALOR BENEFÍCIO\" AS DECIMAL)) AS total_auxilio_emergencial FROM cgu_auxilio_emergencial WHERE ano_referencia = 2020;",
+  "columns": [
+    "total_auxilio_emergencial"
+  ],
+  "rows": [
+    {
+      "total_auxilio_emergencial": 50299495.0
+    }
+  ],
+  "row_count": 1,
+  "col_count": 1,
+  "elapsed_ms": 81.47,
+  "error": null
+}

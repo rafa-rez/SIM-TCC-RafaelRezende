@@ -1,0 +1,12 @@
+{
+  "id_teste": "103",
+  "sql": "SELECT SUM(CAST(vlr_liquidado AS DECIMAL)) AS total_liquidado_cultura FROM despesa_despesa WHERE ano_referencia = 2023 AND dsc_funcao ILIKE '%Cultura%';",
+  "ok": true,
+  "error": null,
+  "row_count": 1,
+  "rows": [
+    {
+      "total_liquidado_cultura": 4524784.5
+    }
+  ]
+}

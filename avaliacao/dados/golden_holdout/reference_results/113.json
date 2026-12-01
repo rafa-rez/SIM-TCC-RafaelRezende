@@ -1,0 +1,31 @@
+{
+  "id_teste": "113",
+  "source": "golden_holdout_v1.0",
+  "sql": "SELECT dsc_subfuncao, SUM(CAST(vlr_liquidado AS DECIMAL)) AS total_liquidado FROM educacao_educacao WHERE ano_referencia = 2024 GROUP BY dsc_subfuncao ORDER BY total_liquidado DESC;",
+  "columns": [
+    "dsc_subfuncao",
+    "total_liquidado"
+  ],
+  "rows": [
+    {
+      "dsc_subfuncao": "361 - ENSINO FUNDAMENTAL",
+      "total_liquidado": 10362524.05
+    },
+    {
+      "dsc_subfuncao": "122 - ADMINISTRAÇÃO GERAL",
+      "total_liquidado": 3531802.58
+    },
+    {
+      "dsc_subfuncao": "365 - EDUCAÇÃO INFANTIL",
+      "total_liquidado": 2253286.64
+    },
+    {
+      "dsc_subfuncao": "366 - EDUCAÇÃO DE JOVENS E ADULTOS",
+      "total_liquidado": 3419.84
+    }
+  ],
+  "row_count": 4,
+  "col_count": 2,
+  "elapsed_ms": 63.07,
+  "error": null
+}

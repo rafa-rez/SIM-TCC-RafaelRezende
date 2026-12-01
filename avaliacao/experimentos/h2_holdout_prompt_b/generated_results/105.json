@@ -1,0 +1,13 @@
+{
+  "id_teste": "105",
+  "sql": "SELECT COUNT(*) AS total_rescisoes, SUM(CAST(vlr_rescisao AS DECIMAL)) AS valor_total_rescindido FROM contrato_resContrato WHERE ano_referencia = 2024;",
+  "ok": true,
+  "error": null,
+  "row_count": 1,
+  "rows": [
+    {
+      "total_rescisoes": 4,
+      "valor_total_rescindido": 814100.0
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id_teste": "109",
+  "sql": "SELECT SUM(CAST(vlr_movimentacao AS DECIMAL)) AS total_pagamentos_bb FROM despesa_movPagamento WHERE ano_referencia = 2024 AND COALESCE(dsc_inst_financeira, '') ILIKE '%BANCO DO BRASIL%';",
+  "ok": true,
+  "error": null,
+  "row_count": 1,
+  "rows": [
+    {
+      "total_pagamentos_bb": 172240034.26
+    }
+  ]
+}

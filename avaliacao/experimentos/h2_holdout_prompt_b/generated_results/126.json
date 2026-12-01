@@ -1,0 +1,34 @@
+{
+  "id_teste": "126",
+  "sql": "SELECT l.num_processo, l.dsc_objeto_licitacao, COUNT(DISTINCT h.seq_item_licitacao) AS qtd_itens_homologados FROM licitacao_homologLicitacao h JOIN licitacao_licitacao l ON h.seq_licitacao = l.seq_licitacao AND h.ano_referencia = l.ano_referencia WHERE h.ano_referencia = 2024 GROUP BY l.num_processo, l.dsc_objeto_licitacao ORDER BY qtd_itens_homologados DESC LIMIT 5;",
+  "ok": true,
+  "error": null,
+  "row_count": 5,
+  "rows": [
+    {
+      "num_processo": "000000000122",
+      "dsc_objeto_licitacao": "REGISTRO DE PRECOS PARA FUTURAS E EVENTUAIS AQUISICOES DE MATERIAIS ODONTOLOGICOS PARA ATENDER O DEPARTAMENTO DE SAUDE BUCAL DO MUNICIPIO DE CAETE PELO PERIODO DE 12 MESES",
+      "qtd_itens_homologados": 152
+    },
+    {
+      "num_processo": "000000000146",
+      "dsc_objeto_licitacao": "AAQUISICAO DE MATERIAIS DESTINADOS A ESTRUTURACAO DA SALA DE INTEGRACAO SENSORIAL E MOTORA PARA AS CRIANCAS COM TRANSTORNO DE ESPECTRO AUTISTA TEA ACOMPANHADAS PELO CAPS ATENDENDO AS DEMANDAS DA SECRETARIA MUNICIPAL DA SAUDE",
+      "qtd_itens_homologados": 107
+    },
+    {
+      "num_processo": "000000000362",
+      "dsc_objeto_licitacao": "CONTRATACAO DE EMPRESA PRESTADORA DE SERVICOS DE INFRAESTRUTURA DE CONEXAO FIBRA OPTICA E SATELITE E INSTALACAO DE PONTOS DE INTERNET PARA ATENDIMENTOS DAS DEMANDAS DAS SECRETARIAS MUNICIPAIS",
+      "qtd_itens_homologados": 92
+    },
+    {
+      "num_processo": "000000000387",
+      "dsc_objeto_licitacao": "AQUISICAO DE MATERIAIS DE ARTESANATO PARA ATENDER A DEMANDA DA SECRETARIA DE SAUDE",
+      "qtd_itens_homologados": 92
+    },
+    {
+      "num_processo": "000000000361",
+      "dsc_objeto_licitacao": "REGISTRO DE PRECOS PARA EVENTUAIS E FUTURAS AQUISICOES DE MATERIAIS DE SEGURANCA PARA ATENDIMENTO DE TODAS AS SECRETARIAS",
+      "qtd_itens_homologados": 75
+    }
+  ]
+}

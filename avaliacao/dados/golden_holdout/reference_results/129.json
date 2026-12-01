@@ -1,0 +1,36 @@
+{
+  "id_teste": "129",
+  "source": "golden_holdout_v1.0",
+  "sql": "WITH mun AS (  SELECT CAST(num_doc_credor AS VARCHAR) AS doc,     SUM(CAST(vlr_pag_fonte AS DECIMAL)) AS total_municipal   FROM despesa_pagamento   WHERE ano_referencia = 2025     AND COALESCE(nom_credor, '') NOT ILIKE '%NAO INFORMADO%'     AND COALESCE(num_doc_credor, '') NOT IN ('-1', '0')   GROUP BY CAST(num_doc_credor AS VARCHAR)), fed AS (  SELECT CAST(\"Código Favorecido\" AS VARCHAR) AS doc,     SUM(CAST(\"Valor Recebido\" AS DECIMAL)) AS total_federal   FROM cgu_despesas_favorecidos   WHERE ano_referencia = 2025   GROUP BY CAST(\"Código Favorecido\" AS VARCHAR)) SELECT m.doc, m.total_municipal, f.total_federal FROM mun m JOIN fed f ON m.doc = f.doc ORDER BY m.total_municipal DESC LIMIT 5;",
+  "columns": [
+    "doc",
+    "total_municipal",
+    "total_federal"
+  ],
+  "rows": [
+    {
+      "doc": "18979328000167",
+      "total_municipal": 9871952.6,
+      "total_federal": 255467.38
+    },
+    {
+      "doc": "18302299000102",
+      "total_municipal": 710522.27,
+      "total_federal": 4693178.08
+    },
+    {
+      "doc": "24789180000109",
+      "total_municipal": 6900.0,
+      "total_federal": 9800.0
+    },
+    {
+      "doc": "42784496000181",
+      "total_municipal": 200.0,
+      "total_federal": 1037.3
+    }
+  ],
+  "row_count": 4,
+  "col_count": 3,
+  "elapsed_ms": 346.28,
+  "error": null
+}

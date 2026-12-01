@@ -1,0 +1,35 @@
+{
+  "id_teste": "120",
+  "source": "golden_holdout_v1.0",
+  "sql": "SELECT nom_emitente, SUM(CAST(vlr_liquido AS DECIMAL)) AS total_liquido FROM despesa_notasfiscais WHERE ano_referencia = 2024 GROUP BY nom_emitente ORDER BY total_liquido DESC LIMIT 5;",
+  "columns": [
+    "nom_emitente",
+    "total_liquido"
+  ],
+  "rows": [
+    {
+      "nom_emitente": "ORGANIZACAO EMY LTDA-EPP",
+      "total_liquido": 401499.12
+    },
+    {
+      "nom_emitente": "WENDERSON SILVA PEIXOTO DE MELLO-ME",
+      "total_liquido": 377953.11
+    },
+    {
+      "nom_emitente": "CEMIG DISTRIBUICAO S.A",
+      "total_liquido": 269103.39
+    },
+    {
+      "nom_emitente": "ALVES SOLUCOES INTEGRADAS LTDA",
+      "total_liquido": 259919.55
+    },
+    {
+      "nom_emitente": "JOSE LADISLAU DE SOUZA-ME",
+      "total_liquido": 216340.42
+    }
+  ],
+  "row_count": 5,
+  "col_count": 2,
+  "elapsed_ms": 57.69,
+  "error": null
+}

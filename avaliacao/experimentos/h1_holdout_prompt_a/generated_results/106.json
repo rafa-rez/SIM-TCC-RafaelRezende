@@ -1,0 +1,12 @@
+{
+  "id_teste": "106",
+  "sql": "SELECT SUM(CAST(\"VALOR BENEFÍCIO\" AS DECIMAL)) AS total_pago_auxilio_emergencial FROM cgu_auxilio_emergencial WHERE ano_referencia = 2020;",
+  "ok": true,
+  "error": null,
+  "row_count": 1,
+  "rows": [
+    {
+      "total_pago_auxilio_emergencial": 50299495.0
+    }
+  ]
+}

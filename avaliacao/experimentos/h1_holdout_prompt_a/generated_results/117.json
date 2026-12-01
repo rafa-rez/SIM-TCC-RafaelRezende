@@ -1,0 +1,33 @@
+{
+  "id_teste": "117",
+  "sql": "SELECT ano_referencia, SUM(CAST(\"VALOR PARCELA\" AS DECIMAL)) AS total_pago FROM cgu_bpc WHERE ano_referencia BETWEEN 2020 AND 2025 GROUP BY ano_referencia ORDER BY ano_referencia;",
+  "ok": true,
+  "error": null,
+  "row_count": 6,
+  "rows": [
+    {
+      "ano_referencia": 2020,
+      "total_pago": 10159082.04
+    },
+    {
+      "ano_referencia": 2021,
+      "total_pago": 10702062.77
+    },
+    {
+      "ano_referencia": 2022,
+      "total_pago": 12280194.22
+    },
+    {
+      "ano_referencia": 2023,
+      "total_pago": 14772092.89
+    },
+    {
+      "ano_referencia": 2024,
+      "total_pago": 17507820.29
+    },
+    {
+      "ano_referencia": 2025,
+      "total_pago": 20188286.32
+    }
+  ]
+}

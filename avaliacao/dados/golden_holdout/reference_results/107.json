@@ -1,0 +1,17 @@
+{
+  "id_teste": "107",
+  "source": "golden_holdout_v1.0",
+  "sql": "SELECT SUM(CAST(\"VALOR PARCELA\" AS DECIMAL)) AS total_bpc_2025 FROM cgu_bpc WHERE ano_referencia = 2025;",
+  "columns": [
+    "total_bpc_2025"
+  ],
+  "rows": [
+    {
+      "total_bpc_2025": 20188286.32
+    }
+  ],
+  "row_count": 1,
+  "col_count": 1,
+  "elapsed_ms": 145.17,
+  "error": null
+}

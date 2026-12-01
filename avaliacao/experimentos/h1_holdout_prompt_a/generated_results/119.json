@@ -1,0 +1,8 @@
+{
+  "id_teste": "119",
+  "sql": "SELECT res.num_contrato, cc.dsc_nome_credor, CAST(res.vlr_rescisao AS DECIMAL) AS valor_rescisao FROM contrato_resContrato res JOIN contrato_contratos c ON res.seq_contrato = c.seq_contrato AND res.ano_referencia = c.ano_referencia LEFT JOIN contrato_contContrato cc ON res.seq_contrato = cc.seq_contrato AND res.ano_referencia = cc.ano_referencia WHERE res.ano_referencia = 2024 AND EXTRACT(YEAR FROM res.dat_rescicao) = 2024 ORDER BY valor_rescisao DESC;",
+  "ok": false,
+  "error": "Binder Error: No function matches the given name and argument types 'date_part(STRING_LITERAL, BIGINT)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tdate_part(VARCHAR[], DATE) -> STRUCT()\n\tdate_part(VARCHAR[], INTERVAL) -> STRUCT()\n\tdate_part(VARCHAR[], TIME) -> STRUCT()\n\tdate_part(VARCHAR[], TIMESTAMP) -> STRUCT()\n\tdate_part(VARCHAR[], TIME WITH TIME ZONE) -> STRUCT()\n\tdate_part(VARCHAR[], TIME_NS) -> STRUCT()\n\tdate_part(VARCHAR, DATE) -> BIGINT\n\tdate_part(VARCHAR, INTERVAL) -> BIGINT\n\tdate_part(VARCHAR, TIME) -> BIGINT\n\tdate_part(VARCHAR, TIMESTAMP) -> BIGINT\n\tdate_part(VARCHAR, TIME WITH TIME ZONE) -> BIGINT\n\tdate_part(VARCHAR, TIME_NS) -> BIGINT\n\tdate_part(VARCHAR[], TIMESTAMP WITH TIME ZONE) -> STRUCT()\n\tdate_part(VARCHAR, TIMESTAMP WITH TIME ZONE) -> BIGINT\n\n\nLINE 1: ... = cc.ano_referencia WHERE res.ano_referencia = 2024 AND EXTRACT(YEAR FROM res.dat_rescicao) = 2024 ORDER BY valor_r...\n                                                                    ^",
+  "row_count": 0,
+  "rows": []
+}

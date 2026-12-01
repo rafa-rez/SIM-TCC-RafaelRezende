@@ -1,0 +1,54 @@
+{
+  "id_teste": "124",
+  "sql": "WITH despesa_ano_funcao AS ( SELECT ano_referencia, dsc_funcao, SUM(CAST(vlr_liquidado AS DECIMAL)) AS valor_liquidado FROM despesa_despesa WHERE ano_referencia BETWEEN 2023 AND 2025 GROUP BY ano_referencia, dsc_funcao ), ranking AS ( SELECT ano_referencia, dsc_funcao, valor_liquidado, ROW_NUMBER() OVER (PARTITION BY ano_referencia ORDER BY valor_liquidado DESC) AS rn FROM despesa_ano_funcao ) SELECT ano_referencia, dsc_funcao, valor_liquidado FROM ranking WHERE rn <= 3 ORDER BY ano_referencia, valor_liquidado DESC;",
+  "ok": true,
+  "error": null,
+  "row_count": 9,
+  "rows": [
+    {
+      "ano_referencia": 2023,
+      "dsc_funcao": "12 - EDUCAÇÃO",
+      "valor_liquidado": 47258515.59
+    },
+    {
+      "ano_referencia": 2023,
+      "dsc_funcao": "10 - SAÚDE",
+      "valor_liquidado": 46989232.83
+    },
+    {
+      "ano_referencia": 2023,
+      "dsc_funcao": "04 - ADMINISTRAÇÃO",
+      "valor_liquidado": 21729702.35
+    },
+    {
+      "ano_referencia": 2024,
+      "dsc_funcao": "10 - SAÚDE",
+      "valor_liquidado": 52312374.79
+    },
+    {
+      "ano_referencia": 2024,
+      "dsc_funcao": "12 - EDUCAÇÃO",
+      "valor_liquidado": 50165331.22
+    },
+    {
+      "ano_referencia": 2024,
+      "dsc_funcao": "15 - URBANISMO",
+      "valor_liquidado": 33787647.19
+    },
+    {
+      "ano_referencia": 2025,
+      "dsc_funcao": "12 - EDUCAÇÃO",
+      "valor_liquidado": 31269723.39
+    },
+    {
+      "ano_referencia": 2025,
+      "dsc_funcao": "10 - SAÚDE",
+      "valor_liquidado": 27628360.47
+    },
+    {
+      "ano_referencia": 2025,
+      "dsc_funcao": "15 - URBANISMO",
+      "valor_liquidado": 15525221.29
+    }
+  ]
+}

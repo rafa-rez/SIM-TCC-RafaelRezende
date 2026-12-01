@@ -1,0 +1,17 @@
+{
+  "id_teste": "108",
+  "source": "golden_holdout_v1.0",
+  "sql": "SELECT COUNT(*) AS qtd_inexigibilidades FROM licitacao_dispensa WHERE ano_referencia = 2025 AND dsc_tipo_processo ILIKE '%INEX%';",
+  "columns": [
+    "qtd_inexigibilidades"
+  ],
+  "rows": [
+    {
+      "qtd_inexigibilidades": 44
+    }
+  ],
+  "row_count": 1,
+  "col_count": 1,
+  "elapsed_ms": 21.0,
+  "error": null
+}

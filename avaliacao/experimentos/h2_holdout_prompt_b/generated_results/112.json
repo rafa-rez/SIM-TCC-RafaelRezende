@@ -1,0 +1,25 @@
+{
+  "id_teste": "112",
+  "sql": "SELECT dsc_subfuncao, SUM(CAST(vlr_liquidado AS DECIMAL)) AS total_liquidado FROM saude_saude WHERE ano_referencia = 2024 GROUP BY dsc_subfuncao ORDER BY total_liquidado DESC;",
+  "ok": true,
+  "error": null,
+  "row_count": 4,
+  "rows": [
+    {
+      "dsc_subfuncao": "302 - ASSISTÊNCIA HOSPITALAR E AMBULATORIAL",
+      "total_liquidado": 9630569.08
+    },
+    {
+      "dsc_subfuncao": "122 - ADMINISTRAÇÃO GERAL",
+      "total_liquidado": 7488284.7
+    },
+    {
+      "dsc_subfuncao": "301 - ATENÇÃO BÁSICA",
+      "total_liquidado": 3247586.3
+    },
+    {
+      "dsc_subfuncao": "305 - VIGILÂNCIA EPIDEMIOLÓGICA",
+      "total_liquidado": 1373747.51
+    }
+  ]
+}

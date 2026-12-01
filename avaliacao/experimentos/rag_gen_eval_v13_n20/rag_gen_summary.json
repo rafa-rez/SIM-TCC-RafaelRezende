@@ -1,0 +1,96 @@
+{
+  "experiment": "rag_gen_eval_v13_n20",
+  "seed": 42,
+  "orchestrator_model": "gpt-4o",
+  "judge_model": "gpt-4.1-mini",
+  "generated_at": "2026-11-28T09:15:57.907263",
+  "overall": {
+    "n": 20,
+    "verdicts": {
+      "correto": 19,
+      "parcialmente_correto": 1
+    },
+    "jar_pct": 100.0,
+    "jar_count": 20,
+    "jar_wilson_95": [
+      83.89,
+      100.0
+    ],
+    "strict_correto_pct": 95.0,
+    "strict_correto_count": 19,
+    "strict_wilson_95": [
+      76.39,
+      99.11
+    ],
+    "alucinacao_count": 1,
+    "alucinacao_pct": 5.0,
+    "avg_scores": {
+      "fidelidade_textual": 4.85,
+      "adequacao_semantica": 4.95,
+      "completude": 4.85,
+      "clareza_cidadao": 5.0
+    },
+    "avg_orch_ms": 2173.61,
+    "median_orch_ms": 1809.66
+  },
+  "by_estrato": {
+    "com_numero": {
+      "n": 12,
+      "verdicts": {
+        "correto": 12
+      },
+      "jar_pct": 100.0,
+      "jar_count": 12,
+      "jar_wilson_95": [
+        75.75,
+        100.0
+      ],
+      "strict_correto_pct": 100.0,
+      "strict_correto_count": 12,
+      "strict_wilson_95": [
+        75.75,
+        100.0
+      ],
+      "alucinacao_count": 0,
+      "alucinacao_pct": 0.0,
+      "avg_scores": {
+        "fidelidade_textual": 5.0,
+        "adequacao_semantica": 5.0,
+        "completude": 5.0,
+        "clareza_cidadao": 5.0
+      },
+      "avg_orch_ms": 2221.36,
+      "median_orch_ms": 1775.16
+    },
+    "tematico": {
+      "n": 8,
+      "verdicts": {
+        "correto": 7,
+        "parcialmente_correto": 1
+      },
+      "jar_pct": 100.0,
+      "jar_count": 8,
+      "jar_wilson_95": [
+        67.56,
+        100.0
+      ],
+      "strict_correto_pct": 87.5,
+      "strict_correto_count": 7,
+      "strict_wilson_95": [
+        52.91,
+        97.76
+      ],
+      "alucinacao_count": 1,
+      "alucinacao_pct": 12.5,
+      "avg_scores": {
+        "fidelidade_textual": 4.62,
+        "adequacao_semantica": 4.88,
+        "completude": 4.62,
+        "clareza_cidadao": 5.0
+      },
+      "avg_orch_ms": 2102.0,
+      "median_orch_ms": 1918.03
+    }
+  },
+  "total_cost_usd": 0.313622
+}

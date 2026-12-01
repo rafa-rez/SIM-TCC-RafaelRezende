@@ -1,0 +1,17 @@
+{
+  "id_teste": "121",
+  "source": "golden_holdout_v1.0",
+  "sql": "WITH desp_mag AS (  SELECT SUM(CAST(vlr_liquidado AS DECIMAL)) AS total_desp   FROM educacao_educacao   WHERE ano_referencia = 2024 AND dsc_nat_despesa ILIKE '%3.1%'), rec_fundeb AS (  SELECT SUM(CAST(vlr_realizadoateperiodo AS DECIMAL)) AS total_rec   FROM receita_receita   WHERE ano_referencia = 2024 AND dsc_fonterecurso ILIKE '%FUNDEB%') SELECT (d.total_desp / NULLIF(r.total_rec, 0)) * 100 AS pct_fundeb_magisterio FROM desp_mag d, rec_fundeb r;",
+  "columns": [
+    "pct_fundeb_magisterio"
+  ],
+  "rows": [
+    {
+      "pct_fundeb_magisterio": 37.0562950902
+    }
+  ],
+  "row_count": 1,
+  "col_count": 1,
+  "elapsed_ms": 135.43,
+  "error": null
+}

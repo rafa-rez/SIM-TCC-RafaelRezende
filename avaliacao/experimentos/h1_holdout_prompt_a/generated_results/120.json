@@ -1,0 +1,29 @@
+{
+  "id_teste": "120",
+  "sql": "SELECT nom_emitente, SUM(CAST(vlr_liquido AS DECIMAL)) AS total_valor_liquido FROM despesa_notasfiscais WHERE ano_referencia = 2024 GROUP BY nom_emitente ORDER BY total_valor_liquido DESC LIMIT 5;",
+  "ok": true,
+  "error": null,
+  "row_count": 5,
+  "rows": [
+    {
+      "nom_emitente": "ORGANIZACAO EMY LTDA-EPP",
+      "total_valor_liquido": 401499.12
+    },
+    {
+      "nom_emitente": "WENDERSON SILVA PEIXOTO DE MELLO-ME",
+      "total_valor_liquido": 377953.11
+    },
+    {
+      "nom_emitente": "CEMIG DISTRIBUICAO S.A",
+      "total_valor_liquido": 269103.39
+    },
+    {
+      "nom_emitente": "ALVES SOLUCOES INTEGRADAS LTDA",
+      "total_valor_liquido": 259919.55
+    },
+    {
+      "nom_emitente": "JOSE LADISLAU DE SOUZA-ME",
+      "total_valor_liquido": 216340.42
+    }
+  ]
+}

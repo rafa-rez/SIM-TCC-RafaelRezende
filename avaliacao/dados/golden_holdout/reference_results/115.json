@@ -1,0 +1,27 @@
+{
+  "id_teste": "115",
+  "source": "golden_holdout_v1.0",
+  "sql": "SELECT dsc_modalidade, COUNT(*) AS qtd_licitacoes FROM licitacao_licitacao WHERE ano_referencia = 2024 GROUP BY dsc_modalidade ORDER BY qtd_licitacoes DESC;",
+  "columns": [
+    "dsc_modalidade",
+    "qtd_licitacoes"
+  ],
+  "rows": [
+    {
+      "dsc_modalidade": "6 - PREGÃO ELETRÔNICO",
+      "qtd_licitacoes": 49
+    },
+    {
+      "dsc_modalidade": "3 - CONCORRÊNCIA",
+      "qtd_licitacoes": 12
+    },
+    {
+      "dsc_modalidade": "5 - PREGÃO PRESENCIAL",
+      "qtd_licitacoes": 3
+    }
+  ],
+  "row_count": 3,
+  "col_count": 2,
+  "elapsed_ms": 30.11,
+  "error": null
+}

@@ -1,0 +1,12 @@
+{
+  "id_teste": "121",
+  "sql": "WITH despesa AS (SELECT SUM(CAST(vlr_liquidado AS DECIMAL)) AS total_despesa FROM educacao_educacao WHERE ano_referencia = 2024 AND dsc_nat_despesa ILIKE '3.1%'), receita AS (SELECT SUM(CAST(vlr_realizadoateperiodo AS DECIMAL)) AS total_receita FROM receita_receita WHERE ano_referencia = 2024 AND dsc_fonterecurso ILIKE '%FUNDEB%') SELECT (CAST(d.total_despesa AS DECIMAL) / NULLIF(CAST(r.total_receita AS DECIMAL), 0)) * 100 AS percentual_fundeb_magisterio FROM despesa d CROSS JOIN receita r;",
+  "ok": true,
+  "error": null,
+  "row_count": 1,
+  "rows": [
+    {
+      "percentual_fundeb_magisterio": 37.0562950902
+    }
+  ]
+}

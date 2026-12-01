@@ -1,0 +1,54 @@
+{
+  "id_teste": "123",
+  "sql": "WITH cte_programas AS (\n  SELECT\n    ano_referencia,\n    \"NOME PROGRAMA\",\n    SUM(CAST(\"VALOR TRANSFERIDO\" AS DECIMAL)) AS total_valor\n  FROM cgu_transferencias\n  WHERE ano_referencia BETWEEN 2023 AND 2025\n  GROUP BY ano_referencia, \"NOME PROGRAMA\"\n), cte_ranked AS (\n  SELECT\n    ano_referencia,\n    \"NOME PROGRAMA\",\n    total_valor,\n    ROW_NUMBER() OVER (PARTITION BY ano_referencia ORDER BY total_valor DESC) AS rn\n  FROM cte_programas\n)\nSELECT\n  ano_referencia,\n  \"NOME PROGRAMA\",\n  total_valor\nFROM cte_ranked\nWHERE rn <= 3\nORDER BY ano_referencia, total_valor DESC;",
+  "ok": true,
+  "error": null,
+  "row_count": 9,
+  "rows": [
+    {
+      "ano_referencia": 2023,
+      "NOME PROGRAMA": "OPERACOES ESPECIAIS: TRANSFERENCIAS CONSTITUCIONAIS E AS DECORRENTES DE LEGISLACAO ESPECIFICA",
+      "total_valor": 53750738.75
+    },
+    {
+      "ano_referencia": 2023,
+      "NOME PROGRAMA": "ATENCAO ESPECIALIZADA A SAUDE",
+      "total_valor": 6981597.38
+    },
+    {
+      "ano_referencia": 2023,
+      "NOME PROGRAMA": "ATENCAO PRIMARIA A SAUDE",
+      "total_valor": 5177946.39
+    },
+    {
+      "ano_referencia": 2024,
+      "NOME PROGRAMA": "OPERACOES ESPECIAIS: TRANSFERENCIAS CONSTITUCIONAIS E AS DECORRENTES DE LEGISLACAO ESPECIFICA",
+      "total_valor": 64792708.26
+    },
+    {
+      "ano_referencia": 2024,
+      "NOME PROGRAMA": "ATENCAO ESPECIALIZADA A SAUDE",
+      "total_valor": 7599430.1
+    },
+    {
+      "ano_referencia": 2024,
+      "NOME PROGRAMA": "ATENCAO PRIMARIA A SAUDE",
+      "total_valor": 7463154.76
+    },
+    {
+      "ano_referencia": 2025,
+      "NOME PROGRAMA": "OPERACOES ESPECIAIS: TRANSFERENCIAS CONSTITUCIONAIS E AS DECORRENTES DE LEGISLACAO ESPECIFICA",
+      "total_valor": 59093298.8
+    },
+    {
+      "ano_referencia": 2025,
+      "NOME PROGRAMA": "ATENCAO ESPECIALIZADA A SAUDE",
+      "total_valor": 10368908.48
+    },
+    {
+      "ano_referencia": 2025,
+      "NOME PROGRAMA": "ATENCAO PRIMARIA A SAUDE",
+      "total_valor": 10079499.46
+    }
+  ]
+}

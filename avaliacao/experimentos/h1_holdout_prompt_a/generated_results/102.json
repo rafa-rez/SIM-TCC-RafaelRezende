@@ -1,0 +1,12 @@
+{
+  "id_teste": "102",
+  "sql": "SELECT SUM(CAST(vlr_liquidado AS DECIMAL)) AS total_liquidado_urbanismo FROM despesa_despesa WHERE ano_referencia = 2024 AND dsc_funcao ILIKE '%Urbanismo%';",
+  "ok": true,
+  "error": null,
+  "row_count": 1,
+  "rows": [
+    {
+      "total_liquidado_urbanismo": 33787647.19
+    }
+  ]
+}

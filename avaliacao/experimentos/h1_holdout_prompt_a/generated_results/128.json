@@ -1,0 +1,39 @@
+{
+  "id_teste": "128",
+  "sql": "WITH servidores_ativos AS (\n  SELECT\n    p.seq_dim_pessoa,\n    TRIM(UPPER(p.nom_pessoa)) AS nome_servidor,\n    MAX(CAST(r.vlr_rmn_liquida AS DECIMAL)) AS maior_salario_liquido\n  FROM remuneracao_municipio r\n  JOIN pessoa_municipio p ON r.seq_dim_pessoa = p.seq_dim_pessoa\n  WHERE r.ano_referencia = 2024\n    AND r.dsc_sit_serv_pens ILIKE '%Ativo%'\n    AND COALESCE(p.nom_pessoa, '') NOT ILIKE '%NAO INFORMADO%'\n  GROUP BY p.seq_dim_pessoa, TRIM(UPPER(p.nom_pessoa))\n),\nbpc_beneficiarios AS (\n  SELECT\n    TRIM(UPPER(\"NOME BENEFICIÁRIO\")) AS nome_beneficiario,\n    SUM(CAST(\"VALOR PARCELA\" AS DECIMAL)) AS total_bpc\n  FROM cgu_bpc\n  WHERE ano_referencia = 2024\n    AND COALESCE(\"NOME BENEFICIÁRIO\", '') NOT ILIKE '%NAO INFORMADO%'\n  GROUP BY TRIM(UPPER(\"NOME BENEFICIÁRIO\"))\n)\nSELECT\n  s.nome_servidor AS nome,\n  s.maior_salario_liquido AS maior_salario_liquido,\n  b.total_bpc AS total_bpc\nFROM servidores_ativos s\nJOIN bpc_beneficiarios b ON s.nome_servidor = b.nome_beneficiario\nORDER BY b.total_bpc DESC\nLIMIT 20;",
+  "ok": true,
+  "error": null,
+  "row_count": 6,
+  "rows": [
+    {
+      "nome": "MARIA APARECIDA DOS SANTOS",
+      "maior_salario_liquido": 1614.61,
+      "total_bpc": 16944.2
+    },
+    {
+      "nome": "MARIA APARECIDA DOS SANTOS",
+      "maior_salario_liquido": 2273.15,
+      "total_bpc": 16944.2
+    },
+    {
+      "nome": "RAIMUNDO FERREIRA DA SILVA",
+      "maior_salario_liquido": 5162.1,
+      "total_bpc": 16944.0
+    },
+    {
+      "nome": "MARIA DE FATIMA DA SILVA",
+      "maior_salario_liquido": 1622.74,
+      "total_bpc": 16944.0
+    },
+    {
+      "nome": "CAROLAINE ALINE DA SILVA MARCELINO",
+      "maior_salario_liquido": 1038.0,
+      "total_bpc": 12708.0
+    },
+    {
+      "nome": "CARLOS ALBERTO DOS SANTOS",
+      "maior_salario_liquido": 6401.17,
+      "total_bpc": 4236.08
+    }
+  ]
+}

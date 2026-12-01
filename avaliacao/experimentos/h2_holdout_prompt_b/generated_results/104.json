@@ -1,0 +1,12 @@
+{
+  "id_teste": "104",
+  "sql": "SELECT SUM(CAST(vlr_aberto AS DECIMAL)) AS total_aberto FROM despesa_decretos WHERE ano_referencia = 2024 AND dsc_tipo_decreto ILIKE '%CRÉDITO SUPLEMENTAR%';",
+  "ok": true,
+  "error": null,
+  "row_count": 1,
+  "rows": [
+    {
+      "total_aberto": 70151582.95
+    }
+  ]
+}

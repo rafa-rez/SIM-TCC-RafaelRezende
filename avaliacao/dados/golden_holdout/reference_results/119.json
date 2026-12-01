@@ -1,0 +1,36 @@
+{
+  "id_teste": "119",
+  "source": "golden_holdout_v1.0",
+  "sql": "SELECT r.num_contrato, cc.dsc_nome_credor, CAST(r.vlr_rescisao AS DECIMAL) AS vlr_rescisao FROM contrato_resContrato r LEFT JOIN contrato_contContrato cc   ON r.seq_contrato = cc.seq_contrato AND r.ano_referencia = cc.ano_referencia WHERE r.ano_referencia = 2024 ORDER BY vlr_rescisao DESC;",
+  "columns": [
+    "num_contrato",
+    "dsc_nome_credor",
+    "vlr_rescisao"
+  ],
+  "rows": [
+    {
+      "num_contrato": 8,
+      "dsc_nome_credor": null,
+      "vlr_rescisao": 323500.0
+    },
+    {
+      "num_contrato": 36,
+      "dsc_nome_credor": "MC ORGANIZACAO CONTABIL LTDA",
+      "vlr_rescisao": 234000.0
+    },
+    {
+      "num_contrato": 27,
+      "dsc_nome_credor": null,
+      "vlr_rescisao": 142000.0
+    },
+    {
+      "num_contrato": 48,
+      "dsc_nome_credor": "PRIME CONSULTORIA E ASSESSORIA EMPRESARIAL LTDANI",
+      "vlr_rescisao": 114600.0
+    }
+  ],
+  "row_count": 4,
+  "col_count": 3,
+  "elapsed_ms": 23.31,
+  "error": null
+}

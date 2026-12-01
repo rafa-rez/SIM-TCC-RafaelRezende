@@ -1,0 +1,17 @@
+{
+  "id_teste": "104",
+  "source": "golden_holdout_v1.0",
+  "sql": "SELECT SUM(CAST(vlr_aberto AS DECIMAL)) AS total_credito_suplementar FROM despesa_decretos WHERE ano_referencia = 2024 AND dsc_tipo_decreto ILIKE '%SUPLEMENTAR%';",
+  "columns": [
+    "total_credito_suplementar"
+  ],
+  "rows": [
+    {
+      "total_credito_suplementar": 70151582.95
+    }
+  ],
+  "row_count": 1,
+  "col_count": 1,
+  "elapsed_ms": 9.22,
+  "error": null
+}

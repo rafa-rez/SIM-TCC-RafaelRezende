@@ -1,0 +1,29 @@
+{
+  "id_teste": "116",
+  "sql": "SELECT \"NOME PROGRAMA\", SUM(CAST(\"VALOR TRANSFERIDO\" AS DECIMAL)) AS total_transferido FROM cgu_transferencias WHERE ano_referencia = 2024 GROUP BY \"NOME PROGRAMA\" ORDER BY total_transferido DESC LIMIT 5;",
+  "ok": true,
+  "error": null,
+  "row_count": 5,
+  "rows": [
+    {
+      "NOME PROGRAMA": "OPERACOES ESPECIAIS: TRANSFERENCIAS CONSTITUCIONAIS E AS DECORRENTES DE LEGISLACAO ESPECIFICA",
+      "total_transferido": 64792708.26
+    },
+    {
+      "NOME PROGRAMA": "ATENCAO ESPECIALIZADA A SAUDE",
+      "total_transferido": 7599430.1
+    },
+    {
+      "NOME PROGRAMA": "ATENCAO PRIMARIA A SAUDE",
+      "total_transferido": 7463154.76
+    },
+    {
+      "NOME PROGRAMA": "GESTAO, TRABALHO, EDUCACAO E TRANSFORMACAO DIGITAL NA SAUDE",
+      "total_transferido": 2005938.04
+    },
+    {
+      "NOME PROGRAMA": "VIGILANCIA EM SAUDE E AMBIENTE",
+      "total_transferido": 1105022.14
+    }
+  ]
+}

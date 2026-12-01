@@ -1,0 +1,25 @@
+{
+  "id_teste": "113",
+  "sql": "SELECT dsc_subfuncao, SUM(CAST(vlr_liquidado AS DECIMAL)) AS valor_liquidado FROM educacao_educacao WHERE ano_referencia = 2024 GROUP BY dsc_subfuncao ORDER BY valor_liquidado DESC;",
+  "ok": true,
+  "error": null,
+  "row_count": 4,
+  "rows": [
+    {
+      "dsc_subfuncao": "361 - ENSINO FUNDAMENTAL",
+      "valor_liquidado": 10362524.05
+    },
+    {
+      "dsc_subfuncao": "122 - ADMINISTRAÇÃO GERAL",
+      "valor_liquidado": 3531802.58
+    },
+    {
+      "dsc_subfuncao": "365 - EDUCAÇÃO INFANTIL",
+      "valor_liquidado": 2253286.64
+    },
+    {
+      "dsc_subfuncao": "366 - EDUCAÇÃO DE JOVENS E ADULTOS",
+      "valor_liquidado": 3419.84
+    }
+  ]
+}

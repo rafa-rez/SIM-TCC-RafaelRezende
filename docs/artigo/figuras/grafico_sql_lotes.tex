@@ -1,0 +1,75 @@
+% Gráfico de barras — Lotes I e II Text-to-SQL (VSR e EF exata com IC 95% Wilson)
+\begin{figure}[!htbp]
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[
+        width=0.95\textwidth, height=5.8cm,
+        ybar=4pt, bar width=0.46cm,
+        axis x line*=bottom,
+        axis y line*=left,
+        ymin=0, ymax=120,
+        ytick={0,20,40,60,80,100},
+        ylabel={Proporção (\%)},
+        ylabel style={font=\small},
+        xtick={1,2,3,4,5},
+        xticklabels={{E1\\(Base)}, {E2\\(34,7k)}, {E3\\(\texttt{4o-mini})}, {E4\\(\texttt{GPT-4o})}, {Prompt B\\(domínio)}},
+        xticklabel style={align=center, font=\footnotesize},
+        enlarge x limits=0.14,
+        ymajorgrids=true, grid style={dashed, black!15},
+        area legend,
+        legend style={at={(0.5,-0.31)}, anchor=north, legend columns=2,
+                      draw=black!25, font=\footnotesize,
+                      /tikz/every even column/.append style={column sep=0.5cm}},
+        clip=false,
+    ]
+        % --- Barras VSR com IC 95% Wilson ---
+        \addplot+[draw=simPrimary, fill=simPrimary!82,
+            error bars/.cd, y dir=both, y explicit,
+            error bar style={black!85, line width=0.55pt}]
+          table[x=x, y=y, y error plus=ep, y error minus=em] {
+            x   y       ep     em
+            1   97.50   1.81   6.16
+            2   96.25   2.47   6.70
+            3   90.00   4.85   8.51
+            4   97.50   1.81   6.16
+            5   100.00  0.00   4.58
+          };
+        \addlegendentry{VSR (SQL executável)}
+
+        % --- Barras EF (igualdade exata) com IC 95% Wilson ---
+        \addplot+[draw=simAccent, fill=simAccent!85,
+            error bars/.cd, y dir=both, y explicit,
+            error bar style={black!85, line width=0.55pt}]
+          table[x=x, y=y, y error plus=ep, y error minus=em] {
+            x   y       ep      em
+            1   62.50   9.81    10.95
+            2   58.75   10.14   10.95
+            3   46.25   10.85   10.50
+            4   58.75   10.14   10.95
+            5   71.25   8.76    10.71
+          };
+        \addlegendentry{EF (Equivalência Funcional)}
+
+        % Rótulos horizontais centrados exatamente sobre cada barra de erro (offset = (0.46cm + 4pt)/2 = 0.30cm)
+        \node[font=\fontsize{6.5}{7.5}\selectfont, color=simPrimary, anchor=south, xshift=-0.30cm] at (axis cs:1,100.2) {97,50};
+        \node[font=\fontsize{6.5}{7.5}\selectfont, color=simPrimary, anchor=south, xshift=-0.30cm] at (axis cs:2,99.6)  {96,25};
+        \node[font=\fontsize{6.5}{7.5}\selectfont, color=simPrimary, anchor=south, xshift=-0.30cm] at (axis cs:3,95.7)  {90,00};
+        \node[font=\fontsize{6.5}{7.5}\selectfont, color=simPrimary, anchor=south, xshift=-0.30cm] at (axis cs:4,100.2) {97,50};
+        \node[font=\fontsize{6.5}{7.5}\selectfont, color=simPrimary, anchor=south, xshift=-0.30cm] at (axis cs:5,101.2) {100,00};
+
+        \node[font=\fontsize{6.5}{7.5}\selectfont\bfseries, color=simAccent!90!black, anchor=south, xshift=0.30cm] at (axis cs:1,73.2) {62,50};
+        \node[font=\fontsize{6.5}{7.5}\selectfont\bfseries, color=simAccent!90!black, anchor=south, xshift=0.30cm] at (axis cs:2,69.8) {58,75};
+        \node[font=\fontsize{6.5}{7.5}\selectfont\bfseries, color=simAccent!90!black, anchor=south, xshift=0.30cm] at (axis cs:3,58.0) {46,25};
+        \node[font=\fontsize{6.5}{7.5}\selectfont\bfseries, color=simAccent!90!black, anchor=south, xshift=0.30cm] at (axis cs:4,69.8) {58,75};
+        \node[font=\fontsize{6.5}{7.5}\selectfont\bfseries, color=simAccent!90!black, anchor=south, xshift=0.30cm] at (axis cs:5,80.9) {71,25};
+
+        % Linha de referência 100% e separador Lote I / Lote II
+        \draw[black!30, dashed] (axis cs:0.45,100) -- (axis cs:5.55,100);
+        \draw[black!50, densely dotted, thick] (axis cs:4.5,0) -- (axis cs:4.5,115);
+        \node[font=\scriptsize\itshape, color=black!65] at (axis cs:2.5,116.5) {Lote I (Modelo e Contexto)};
+        \node[font=\scriptsize\itshape, color=black!65] at (axis cs:5.0,116.5) {Lote II*};
+    \end{axis}
+    \end{tikzpicture}
+    \caption{Lotes I e II Text-to-SQL ($N_{\text{SQL}} = 80$): VSR e Equivalência Funcional com intervalos de confiança de Wilson a 95\%. *Prompt B avaliado retrospectivamente sobre o mesmo conjunto (McNemar E1 \textit{vs.} Prompt B: $p = 0{,}1435$).}
+    \label{fig:grafico_sql}
+\end{figure}

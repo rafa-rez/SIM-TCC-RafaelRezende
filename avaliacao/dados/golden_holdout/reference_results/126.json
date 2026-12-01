@@ -1,0 +1,41 @@
+{
+  "id_teste": "126",
+  "source": "golden_holdout_v1.0",
+  "sql": "SELECT l.num_processo, l.dsc_objeto_licitacao,   COUNT(DISTINCT h.seq_item_licitacao) AS qtd_itens_homologados FROM licitacao_licitacao l JOIN licitacao_homologLicitacao h   ON l.seq_licitacao = h.seq_licitacao AND l.ano_referencia = h.ano_referencia WHERE l.ano_referencia = 2024 GROUP BY l.seq_licitacao, l.num_processo, l.dsc_objeto_licitacao ORDER BY qtd_itens_homologados DESC LIMIT 5;",
+  "columns": [
+    "num_processo",
+    "dsc_objeto_licitacao",
+    "qtd_itens_homologados"
+  ],
+  "rows": [
+    {
+      "num_processo": "000000000122",
+      "dsc_objeto_licitacao": "REGISTRO DE PRECOS PARA FUTURAS E EVENTUAIS AQUISICOES DE MATERIAIS ODONTOLOGICOS PARA ATENDER O DEPARTAMENTO DE SAUDE BUCAL DO MUNICIPIO DE CAETE PELO PERIODO DE 12 MESES",
+      "qtd_itens_homologados": 152
+    },
+    {
+      "num_processo": "000000000146",
+      "dsc_objeto_licitacao": "AAQUISICAO DE MATERIAIS DESTINADOS A ESTRUTURACAO DA SALA DE INTEGRACAO SENSORIAL E MOTORA PARA AS CRIANCAS COM TRANSTORNO DE ESPECTRO AUTISTA TEA ACOMPANHADAS PELO CAPS ATENDENDO AS DEMANDAS DA SECRETARIA MUNICIPAL DA SAUDE",
+      "qtd_itens_homologados": 107
+    },
+    {
+      "num_processo": "000000000362",
+      "dsc_objeto_licitacao": "CONTRATACAO DE EMPRESA PRESTADORA DE SERVICOS DE INFRAESTRUTURA DE CONEXAO FIBRA OPTICA E SATELITE E INSTALACAO DE PONTOS DE INTERNET PARA ATENDIMENTOS DAS DEMANDAS DAS SECRETARIAS MUNICIPAIS",
+      "qtd_itens_homologados": 92
+    },
+    {
+      "num_processo": "000000000387",
+      "dsc_objeto_licitacao": "AQUISICAO DE MATERIAIS DE ARTESANATO PARA ATENDER A DEMANDA DA SECRETARIA DE SAUDE",
+      "qtd_itens_homologados": 92
+    },
+    {
+      "num_processo": "000000000361",
+      "dsc_objeto_licitacao": "REGISTRO DE PRECOS PARA EVENTUAIS E FUTURAS AQUISICOES DE MATERIAIS DE SEGURANCA PARA ATENDIMENTO DE TODAS AS SECRETARIAS",
+      "qtd_itens_homologados": 75
+    }
+  ],
+  "row_count": 5,
+  "col_count": 3,
+  "elapsed_ms": 89.64,
+  "error": null
+}

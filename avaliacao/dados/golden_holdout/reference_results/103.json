@@ -1,0 +1,17 @@
+{
+  "id_teste": "103",
+  "source": "golden_holdout_v1.0",
+  "sql": "SELECT SUM(CAST(vlr_liquidado AS DECIMAL)) AS total_cultura FROM despesa_despesa WHERE ano_referencia = 2023 AND dsc_funcao ILIKE '%CULTURA%';",
+  "columns": [
+    "total_cultura"
+  ],
+  "rows": [
+    {
+      "total_cultura": 4524784.5
+    }
+  ],
+  "row_count": 1,
+  "col_count": 1,
+  "elapsed_ms": 149.44,
+  "error": null
+}

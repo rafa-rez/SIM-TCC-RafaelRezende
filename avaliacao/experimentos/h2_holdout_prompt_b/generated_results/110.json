@@ -1,0 +1,12 @@
+{
+  "id_teste": "110",
+  "sql": "SELECT SUM(CAST(vlr_anu_liquidacao AS DECIMAL)) AS total_anulacoes_liquidacao FROM despesa_liquidacao WHERE ano_referencia = 2024;",
+  "ok": true,
+  "error": null,
+  "row_count": 1,
+  "rows": [
+    {
+      "total_anulacoes_liquidacao": 581612.67
+    }
+  ]
+}

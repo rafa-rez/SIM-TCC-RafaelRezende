@@ -1,0 +1,496 @@
+{
+  "dataset": "dados\\golden_holdout\\golden_holdout_v1.0.csv",
+  "version": "1.0",
+  "created_at": "2026-11-28T10:05:58.085061",
+  "n_total": 30,
+  "by_dificuldade": {
+    "facil": 10,
+    "medio": 10,
+    "dificil": 10
+  },
+  "sha256_csv": "d6167d081aae5e0993d2cdeee7dde78e794238e1cb6326b4801aac7913f96a76",
+  "items": [
+    {
+      "id_teste": "101",
+      "dificuldade": "facil",
+      "categoria": "Receitas",
+      "ok": true,
+      "row_count": 1,
+      "columns": [
+        "total_transferencias_correntes"
+      ],
+      "colunas_resposta": "total_transferencias_correntes",
+      "preview_row0": {
+        "total_transferencias_correntes": 146610168.52
+      }
+    },
+    {
+      "id_teste": "102",
+      "dificuldade": "facil",
+      "categoria": "Despesas por Funcao",
+      "ok": true,
+      "row_count": 1,
+      "columns": [
+        "total_urbanismo"
+      ],
+      "colunas_resposta": "total_urbanismo",
+      "preview_row0": {
+        "total_urbanismo": 33787647.19
+      }
+    },
+    {
+      "id_teste": "103",
+      "dificuldade": "facil",
+      "categoria": "Despesas por Funcao",
+      "ok": true,
+      "row_count": 1,
+      "columns": [
+        "total_cultura"
+      ],
+      "colunas_resposta": "total_cultura",
+      "preview_row0": {
+        "total_cultura": 4524784.5
+      }
+    },
+    {
+      "id_teste": "104",
+      "dificuldade": "facil",
+      "categoria": "Alteracoes Orcamentarias",
+      "ok": true,
+      "row_count": 1,
+      "columns": [
+        "total_credito_suplementar"
+      ],
+      "colunas_resposta": "total_credito_suplementar",
+      "preview_row0": {
+        "total_credito_suplementar": 70151582.95
+      }
+    },
+    {
+      "id_teste": "105",
+      "dificuldade": "facil",
+      "categoria": "Contratos Rescisoes",
+      "ok": true,
+      "row_count": 1,
+      "columns": [
+        "qtd_rescisoes",
+        "total_rescisao"
+      ],
+      "colunas_resposta": "qtd_rescisoes,total_rescisao",
+      "preview_row0": {
+        "qtd_rescisoes": 4,
+        "total_rescisao": 814100.0
+      }
+    },
+    {
+      "id_teste": "106",
+      "dificuldade": "facil",
+      "categoria": "CGU Programas Sociais",
+      "ok": true,
+      "row_count": 1,
+      "columns": [
+        "total_auxilio_emergencial"
+      ],
+      "colunas_resposta": "total_auxilio_emergencial",
+      "preview_row0": {
+        "total_auxilio_emergencial": 50299495.0
+      }
+    },
+    {
+      "id_teste": "107",
+      "dificuldade": "facil",
+      "categoria": "CGU Programas Sociais",
+      "ok": true,
+      "row_count": 1,
+      "columns": [
+        "total_bpc_2025"
+      ],
+      "colunas_resposta": "total_bpc_2025",
+      "preview_row0": {
+        "total_bpc_2025": 20188286.32
+      }
+    },
+    {
+      "id_teste": "108",
+      "dificuldade": "facil",
+      "categoria": "Licitacoes Dispensas",
+      "ok": true,
+      "row_count": 1,
+      "columns": [
+        "qtd_inexigibilidades"
+      ],
+      "colunas_resposta": "qtd_inexigibilidades",
+      "preview_row0": {
+        "qtd_inexigibilidades": 44
+      }
+    },
+    {
+      "id_teste": "109",
+      "dificuldade": "facil",
+      "categoria": "Movimentacao Bancaria",
+      "ok": true,
+      "row_count": 1,
+      "columns": [
+        "total_banco_brasil"
+      ],
+      "colunas_resposta": "total_banco_brasil",
+      "preview_row0": {
+        "total_banco_brasil": 172240034.26
+      }
+    },
+    {
+      "id_teste": "110",
+      "dificuldade": "facil",
+      "categoria": "Despesas Liquidacao",
+      "ok": true,
+      "row_count": 1,
+      "columns": [
+        "total_anu_liquidacao"
+      ],
+      "colunas_resposta": "total_anu_liquidacao",
+      "preview_row0": {
+        "total_anu_liquidacao": 581612.67
+      }
+    },
+    {
+      "id_teste": "111",
+      "dificuldade": "medio",
+      "categoria": "Receitas",
+      "ok": true,
+      "row_count": 8,
+      "columns": [
+        "dsc_origem",
+        "total_realizado"
+      ],
+      "colunas_resposta": "dsc_origem,total_realizado",
+      "preview_row0": {
+        "dsc_origem": "1.7.0.0.00.0.0 - TRANSFERÊNCIAS CORRENTES",
+        "total_realizado": 146610168.52
+      }
+    },
+    {
+      "id_teste": "112",
+      "dificuldade": "medio",
+      "categoria": "Saude Setorial",
+      "ok": true,
+      "row_count": 4,
+      "columns": [
+        "dsc_subfuncao",
+        "total_liquidado"
+      ],
+      "colunas_resposta": "dsc_subfuncao,total_liquidado",
+      "preview_row0": {
+        "dsc_subfuncao": "302 - ASSISTÊNCIA HOSPITALAR E AMBULATORIAL",
+        "total_liquidado": 9630569.08
+      }
+    },
+    {
+      "id_teste": "113",
+      "dificuldade": "medio",
+      "categoria": "Educacao Setorial",
+      "ok": true,
+      "row_count": 4,
+      "columns": [
+        "dsc_subfuncao",
+        "total_liquidado"
+      ],
+      "colunas_resposta": "dsc_subfuncao,total_liquidado",
+      "preview_row0": {
+        "dsc_subfuncao": "361 - ENSINO FUNDAMENTAL",
+        "total_liquidado": 10362524.05
+      }
+    },
+    {
+      "id_teste": "114",
+      "dificuldade": "medio",
+      "categoria": "Frota",
+      "ok": true,
+      "row_count": 7,
+      "columns": [
+        "dsc_tipo_gasto",
+        "total_gasto"
+      ],
+      "colunas_resposta": "dsc_tipo_gasto,total_gasto",
+      "preview_row0": {
+        "dsc_tipo_gasto": "4 - DIESEL (LITRO)",
+        "total_gasto": 712540.09
+      }
+    },
+    {
+      "id_teste": "115",
+      "dificuldade": "medio",
+      "categoria": "Licitacoes",
+      "ok": true,
+      "row_count": 3,
+      "columns": [
+        "dsc_modalidade",
+        "qtd_licitacoes"
+      ],
+      "colunas_resposta": "dsc_modalidade,qtd_licitacoes",
+      "preview_row0": {
+        "dsc_modalidade": "6 - PREGÃO ELETRÔNICO",
+        "qtd_licitacoes": 49
+      }
+    },
+    {
+      "id_teste": "116",
+      "dificuldade": "medio",
+      "categoria": "CGU Transferencias",
+      "ok": true,
+      "row_count": 5,
+      "columns": [
+        "programa",
+        "total_transferido"
+      ],
+      "colunas_resposta": "programa,total_transferido",
+      "preview_row0": {
+        "programa": "OPERACOES ESPECIAIS: TRANSFERENCIAS CONSTITUCIONAIS E AS DECORRENTES DE LEGISLACAO ESPECIFICA",
+        "total_transferido": 64792708.26
+      }
+    },
+    {
+      "id_teste": "117",
+      "dificuldade": "medio",
+      "categoria": "CGU Programas Sociais",
+      "ok": true,
+      "row_count": 6,
+      "columns": [
+        "ano_referencia",
+        "total_bpc"
+      ],
+      "colunas_resposta": "ano_referencia,total_bpc",
+      "preview_row0": {
+        "ano_referencia": 2020,
+        "total_bpc": 10159082.04
+      }
+    },
+    {
+      "id_teste": "118",
+      "dificuldade": "medio",
+      "categoria": "Movimentacao Bancaria",
+      "ok": true,
+      "row_count": 6,
+      "columns": [
+        "dsc_inst_financeira",
+        "total_movimentado"
+      ],
+      "colunas_resposta": "dsc_inst_financeira,total_movimentado",
+      "preview_row0": {
+        "dsc_inst_financeira": "1 - BANCO DO BRASIL S.A.",
+        "total_movimentado": 172240034.26
+      }
+    },
+    {
+      "id_teste": "119",
+      "dificuldade": "medio",
+      "categoria": "Contratos Rescisoes",
+      "ok": true,
+      "row_count": 4,
+      "columns": [
+        "num_contrato",
+        "dsc_nome_credor",
+        "vlr_rescisao"
+      ],
+      "colunas_resposta": "num_contrato,dsc_nome_credor,vlr_rescisao",
+      "preview_row0": {
+        "num_contrato": 8,
+        "dsc_nome_credor": null,
+        "vlr_rescisao": 323500.0
+      }
+    },
+    {
+      "id_teste": "120",
+      "dificuldade": "medio",
+      "categoria": "Notas Fiscais",
+      "ok": true,
+      "row_count": 5,
+      "columns": [
+        "nom_emitente",
+        "total_liquido"
+      ],
+      "colunas_resposta": "nom_emitente,total_liquido",
+      "preview_row0": {
+        "nom_emitente": "ORGANIZACAO EMY LTDA-EPP",
+        "total_liquido": 401499.12
+      }
+    },
+    {
+      "id_teste": "121",
+      "dificuldade": "dificil",
+      "categoria": "Calculo Fiscal",
+      "ok": true,
+      "row_count": 1,
+      "columns": [
+        "pct_fundeb_magisterio"
+      ],
+      "colunas_resposta": "pct_fundeb_magisterio",
+      "preview_row0": {
+        "pct_fundeb_magisterio": 37.0562950902
+      }
+    },
+    {
+      "id_teste": "122",
+      "dificuldade": "dificil",
+      "categoria": "Execucao Orcamentaria",
+      "ok": true,
+      "row_count": 5,
+      "columns": [
+        "dsc_funcao",
+        "total_previsto",
+        "total_liquidado",
+        "taxa_execucao_pct"
+      ],
+      "colunas_resposta": "dsc_funcao,total_previsto,total_liquidado,taxa_execucao_pct",
+      "preview_row0": {
+        "dsc_funcao": "10 - SAÚDE",
+        "total_previsto": 55594768.36,
+        "total_liquidado": 52312374.79,
+        "taxa_execucao_pct": 94.0958588967
+      }
+    },
+    {
+      "id_teste": "123",
+      "dificuldade": "dificil",
+      "categoria": "CGU Transferencias",
+      "ok": true,
+      "row_count": 9,
+      "columns": [
+        "ano_referencia",
+        "programa",
+        "total_transferido"
+      ],
+      "colunas_resposta": "ano_referencia,programa,total_transferido",
+      "preview_row0": {
+        "ano_referencia": 2023,
+        "programa": "OPERACOES ESPECIAIS: TRANSFERENCIAS CONSTITUCIONAIS E AS DECORRENTES DE LEGISLACAO ESPECIFICA",
+        "total_transferido": 53750738.75
+      }
+    },
+    {
+      "id_teste": "124",
+      "dificuldade": "dificil",
+      "categoria": "Despesas por Funcao",
+      "ok": true,
+      "row_count": 9,
+      "columns": [
+        "ano_referencia",
+        "dsc_funcao",
+        "total_liquidado"
+      ],
+      "colunas_resposta": "ano_referencia,dsc_funcao,total_liquidado",
+      "preview_row0": {
+        "ano_referencia": 2023,
+        "dsc_funcao": "12 - EDUCAÇÃO",
+        "total_liquidado": 47258515.59
+      }
+    },
+    {
+      "id_teste": "125",
+      "dificuldade": "dificil",
+      "categoria": "Execucao Orcamentaria",
+      "ok": true,
+      "row_count": 4,
+      "columns": [
+        "ano_referencia",
+        "total_empenhado",
+        "total_liquidado"
+      ],
+      "colunas_resposta": "ano_referencia,total_empenhado,total_liquidado",
+      "preview_row0": {
+        "ano_referencia": 2022,
+        "total_empenhado": 153172220.04,
+        "total_liquidado": 149123288.33
+      }
+    },
+    {
+      "id_teste": "126",
+      "dificuldade": "dificil",
+      "categoria": "Licitacoes",
+      "ok": true,
+      "row_count": 5,
+      "columns": [
+        "num_processo",
+        "dsc_objeto_licitacao",
+        "qtd_itens_homologados"
+      ],
+      "colunas_resposta": "num_processo,dsc_objeto_licitacao,qtd_itens_homologados",
+      "preview_row0": {
+        "num_processo": "000000000122",
+        "dsc_objeto_licitacao": "REGISTRO DE PRECOS PARA FUTURAS E EVENTUAIS AQUISICOES DE MATERIAIS ODONTOLOGICOS PARA ATENDER O DEPARTAMENTO DE SAUDE BUCAL DO MUNICIPIO DE CAETE PELO PERIODO DE 12 MESES",
+        "qtd_itens_homologados": 152
+      }
+    },
+    {
+      "id_teste": "127",
+      "dificuldade": "dificil",
+      "categoria": "Contratos",
+      "ok": true,
+      "row_count": 5,
+      "columns": [
+        "dsc_nome_credor",
+        "qtd_contratos",
+        "total_contratado"
+      ],
+      "colunas_resposta": "dsc_nome_credor,qtd_contratos,total_contratado",
+      "preview_row0": {
+        "dsc_nome_credor": "ALVES SOLUCOES INTEGRADAS LTDA",
+        "qtd_contratos": 1,
+        "total_contratado": 4432414.67
+      }
+    },
+    {
+      "id_teste": "128",
+      "dificuldade": "dificil",
+      "categoria": "Cruzamento Investigativo",
+      "ok": true,
+      "row_count": 5,
+      "columns": [
+        "nome",
+        "max_salario_2024",
+        "total_bpc_2024"
+      ],
+      "colunas_resposta": "nome,max_salario_2024,total_bpc_2024",
+      "preview_row0": {
+        "nome": "MARIA APARECIDA DOS SANTOS",
+        "max_salario_2024": 2273.15,
+        "total_bpc_2024": 16944.2
+      }
+    },
+    {
+      "id_teste": "129",
+      "dificuldade": "dificil",
+      "categoria": "Cruzamento Investigativo",
+      "ok": true,
+      "row_count": 4,
+      "columns": [
+        "doc",
+        "total_municipal",
+        "total_federal"
+      ],
+      "colunas_resposta": "doc,total_municipal,total_federal",
+      "preview_row0": {
+        "doc": "18979328000167",
+        "total_municipal": 9871952.6,
+        "total_federal": 255467.38
+      }
+    },
+    {
+      "id_teste": "130",
+      "dificuldade": "dificil",
+      "categoria": "Frota",
+      "ok": true,
+      "row_count": 2,
+      "columns": [
+        "dsc_situacaoveiculo",
+        "total_gasto",
+        "km_rodado"
+      ],
+      "colunas_resposta": "dsc_situacaoveiculo,total_gasto,km_rodado",
+      "preview_row0": {
+        "dsc_situacaoveiculo": "1 - COMPÕE O PATRIMÔNIO DO MUNICÍPIO (VEÍCULO PRÓPRIO OU EQUIPAMENTO PRÓPRIO)",
+        "total_gasto": 2091341.48,
+        "km_rodado": 4290397.0
+      }
+    }
+  ]
+}

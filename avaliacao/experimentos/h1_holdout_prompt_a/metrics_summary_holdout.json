@@ -1,0 +1,69 @@
+{
+  "experiment": "h1_holdout_prompt_a",
+  "model": "gpt-4.1-mini",
+  "prompt_variant": "poscagada_16k",
+  "n": 30,
+  "vsr_count": 29,
+  "vsr_pct": 96.67,
+  "vsr_wilson_95": [
+    83.33,
+    99.41
+  ],
+  "ef_tau0_count": 25,
+  "ef_tau0_pct": 83.33,
+  "ef_tau0_wilson_95": [
+    66.44,
+    92.66
+  ],
+  "ef_tau005_count": 25,
+  "ef_tau005_pct": 83.33,
+  "ex_strict_count": 6,
+  "ex_strict_pct": 20.0,
+  "avg_gen_ms": 6090.09,
+  "median_gen_ms": 5266.72,
+  "avg_sql_ms": 728.66,
+  "avg_tokens_in": 15895.2,
+  "avg_tokens_out": 403.7,
+  "total_cost_usd": 0.210117,
+  "by_dificuldade": {
+    "facil": {
+      "n": 10,
+      "vsr_count": 10,
+      "vsr_pct": 100.0,
+      "ef_tau0_count": 8,
+      "ef_tau0_pct": 80.0,
+      "ef_tau0_wilson_95": [
+        49.02,
+        94.33
+      ],
+      "ef_tau005_count": 8,
+      "ef_tau005_pct": 80.0
+    },
+    "medio": {
+      "n": 10,
+      "vsr_count": 9,
+      "vsr_pct": 90.0,
+      "ef_tau0_count": 8,
+      "ef_tau0_pct": 80.0,
+      "ef_tau0_wilson_95": [
+        49.02,
+        94.33
+      ],
+      "ef_tau005_count": 8,
+      "ef_tau005_pct": 80.0
+    },
+    "dificil": {
+      "n": 10,
+      "vsr_count": 10,
+      "vsr_pct": 100.0,
+      "ef_tau0_count": 9,
+      "ef_tau0_pct": 90.0,
+      "ef_tau0_wilson_95": [
+        59.58,
+        98.21
+      ],
+      "ef_tau005_count": 9,
+      "ef_tau005_pct": 90.0
+    }
+  }
+}

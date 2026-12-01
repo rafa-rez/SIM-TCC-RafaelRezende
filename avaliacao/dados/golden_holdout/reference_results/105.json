@@ -1,0 +1,19 @@
+{
+  "id_teste": "105",
+  "source": "golden_holdout_v1.0",
+  "sql": "SELECT COUNT(*) AS qtd_rescisoes, SUM(CAST(vlr_rescisao AS DECIMAL)) AS total_rescisao FROM contrato_resContrato WHERE ano_referencia = 2024;",
+  "columns": [
+    "qtd_rescisoes",
+    "total_rescisao"
+  ],
+  "rows": [
+    {
+      "qtd_rescisoes": 4,
+      "total_rescisao": 814100.0
+    }
+  ],
+  "row_count": 1,
+  "col_count": 2,
+  "elapsed_ms": 8.7,
+  "error": null
+}

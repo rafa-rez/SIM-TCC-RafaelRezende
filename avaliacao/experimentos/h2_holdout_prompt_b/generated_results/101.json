@@ -1,0 +1,12 @@
+{
+  "id_teste": "101",
+  "sql": "SELECT SUM(CAST(vlr_realizadoateperiodo AS DECIMAL)) AS total_transferencias_correntes FROM receita_receita WHERE ano_referencia = 2024 AND dsc_origem ILIKE '%Transfer%';",
+  "ok": true,
+  "error": null,
+  "row_count": 1,
+  "rows": [
+    {
+      "total_transferencias_correntes": 159319383.97
+    }
+  ]
+}

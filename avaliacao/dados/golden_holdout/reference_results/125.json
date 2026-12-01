@@ -1,0 +1,36 @@
+{
+  "id_teste": "125",
+  "source": "golden_holdout_v1.0",
+  "sql": "WITH emp AS (  SELECT ano_referencia, SUM(CAST(vlr_empenhado AS DECIMAL)) AS total_empenhado   FROM empenho_empenho   WHERE ano_referencia BETWEEN 2022 AND 2025   GROUP BY ano_referencia), liq AS (  SELECT ano_referencia, SUM(CAST(vlr_liquidacao AS DECIMAL)) AS total_liquidado   FROM despesa_liquidacao   WHERE ano_referencia BETWEEN 2022 AND 2025   GROUP BY ano_referencia) SELECT e.ano_referencia, e.total_empenhado, l.total_liquidado FROM emp e JOIN liq l ON e.ano_referencia = l.ano_referencia ORDER BY e.ano_referencia;",
+  "columns": [
+    "ano_referencia",
+    "total_empenhado",
+    "total_liquidado"
+  ],
+  "rows": [
+    {
+      "ano_referencia": 2022,
+      "total_empenhado": 153172220.04,
+      "total_liquidado": 149123288.33
+    },
+    {
+      "ano_referencia": 2023,
+      "total_empenhado": 204773146.77,
+      "total_liquidado": 179208549.47
+    },
+    {
+      "ano_referencia": 2024,
+      "total_empenhado": 222872519.8,
+      "total_liquidado": 219705346.58
+    },
+    {
+      "ano_referencia": 2025,
+      "total_empenhado": 139176434.71,
+      "total_liquidado": 117681760.17
+    }
+  ],
+  "row_count": 4,
+  "col_count": 3,
+  "elapsed_ms": 312.74,
+  "error": null
+}

@@ -1,0 +1,29 @@
+{
+  "id_teste": "119",
+  "sql": "SELECT r.num_contrato, cc.dsc_nome_credor, CAST(r.vlr_rescisao AS DECIMAL) AS vlr_rescisao FROM contrato_resContrato r LEFT JOIN contrato_contContrato cc ON r.seq_contrato = cc.seq_contrato AND r.ano_referencia = cc.ano_referencia WHERE r.ano_referencia = 2024 AND r.dat_rescicao >= 20240101 AND r.dat_rescicao <= 20241231 ORDER BY r.vlr_rescisao DESC LIMIT 20;",
+  "ok": true,
+  "error": null,
+  "row_count": 4,
+  "rows": [
+    {
+      "num_contrato": 8,
+      "dsc_nome_credor": null,
+      "vlr_rescisao": 323500.0
+    },
+    {
+      "num_contrato": 36,
+      "dsc_nome_credor": "MC ORGANIZACAO CONTABIL LTDA",
+      "vlr_rescisao": 234000.0
+    },
+    {
+      "num_contrato": 27,
+      "dsc_nome_credor": null,
+      "vlr_rescisao": 142000.0
+    },
+    {
+      "num_contrato": 48,
+      "dsc_nome_credor": "PRIME CONSULTORIA E ASSESSORIA EMPRESARIAL LTDANI",
+      "vlr_rescisao": 114600.0
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id_teste": "108",
+  "sql": "SELECT COUNT(DISTINCT num_processo) AS total_inexigibilidade FROM licitacao_dispensa WHERE ano_referencia = 2025 AND COALESCE(dsc_tipo_processo, '') ILIKE '%INEXIGIBILIDADE%';",
+  "ok": true,
+  "error": null,
+  "row_count": 1,
+  "rows": [
+    {
+      "total_inexigibilidade": 0
+    }
+  ]
+}

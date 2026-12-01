@@ -1,0 +1,308 @@
+{
+  "total_usd": 0.237659,
+  "total_tokens_in": 547296,
+  "total_tokens_out": 11713,
+  "calls": 30,
+  "history": [
+    {
+      "ts": "2026-11-28 10:09:29",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 18233,
+      "tokens_out": 254,
+      "cost_usd": 0.0077,
+      "meta": {
+        "id_teste": "101"
+      }
+    },
+    {
+      "ts": "2026-11-28 10:09:33",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 18228,
+      "tokens_out": 250,
+      "cost_usd": 0.007691,
+      "meta": {
+        "id_teste": "102"
+      }
+    },
+    {
+      "ts": "2026-11-28 10:09:36",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 18227,
+      "tokens_out": 252,
+      "cost_usd": 0.007694,
+      "meta": {
+        "id_teste": "103"
+      }
+    },
+    {
+      "ts": "2026-11-28 10:09:40",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 18232,
+      "tokens_out": 254,
+      "cost_usd": 0.007699,
+      "meta": {
+        "id_teste": "104"
+      }
+    },
+    {
+      "ts": "2026-11-28 10:09:43",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 18235,
+      "tokens_out": 223,
+      "cost_usd": 0.007651,
+      "meta": {
+        "id_teste": "105"
+      }
+    },
+    {
+      "ts": "2026-11-28 10:09:46",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 18233,
+      "tokens_out": 206,
+      "cost_usd": 0.007623,
+      "meta": {
+        "id_teste": "106"
+      }
+    },
+    {
+      "ts": "2026-11-28 10:09:50",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 18230,
+      "tokens_out": 192,
+      "cost_usd": 0.007599,
+      "meta": {
+        "id_teste": "107"
+      }
+    },
+    {
+      "ts": "2026-11-28 10:09:53",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 18231,
+      "tokens_out": 221,
+      "cost_usd": 0.007646,
+      "meta": {
+        "id_teste": "108"
+      }
+    },
+    {
+      "ts": "2026-11-28 10:09:57",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 18232,
+      "tokens_out": 308,
+      "cost_usd": 0.007786,
+      "meta": {
+        "id_teste": "109"
+      }
+    },
+    {
+      "ts": "2026-11-28 10:10:01",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 18230,
+      "tokens_out": 214,
+      "cost_usd": 0.007634,
+      "meta": {
+        "id_teste": "110"
+      }
+    },
+    {
+      "ts": "2026-11-28 10:10:04",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 18240,
+      "tokens_out": 230,
+      "cost_usd": 0.007664,
+      "meta": {
+        "id_teste": "111"
+      }
+    },
+    {
+      "ts": "2026-11-28 10:10:09",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 18241,
+      "tokens_out": 268,
+      "cost_usd": 0.007725,
+      "meta": {
+        "id_teste": "112"
+      }
+    },
+    {
+      "ts": "2026-11-28 10:10:13",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 18241,
+      "tokens_out": 288,
+      "cost_usd": 0.007757,
+      "meta": {
+        "id_teste": "113"
+      }
+    },
+    {
+      "ts": "2026-11-28 10:10:20",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 18244,
+      "tokens_out": 495,
+      "cost_usd": 0.00809,
+      "meta": {
+        "id_teste": "114"
+      }
+    },
+    {
+      "ts": "2026-11-28 10:10:24",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 18234,
+      "tokens_out": 230,
+      "cost_usd": 0.007662,
+      "meta": {
+        "id_teste": "115"
+      }
+    },
+    {
+      "ts": "2026-11-28 10:10:28",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 18241,
+      "tokens_out": 306,
+      "cost_usd": 0.007786,
+      "meta": {
+        "id_teste": "116"
+      }
+    },
+    {
+      "ts": "2026-11-28 10:10:32",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 18238,
+      "tokens_out": 256,
+      "cost_usd": 0.007705,
+      "meta": {
+        "id_teste": "117"
+      }
+    },
+    {
+      "ts": "2026-11-28 10:10:38",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 18242,
+      "tokens_out": 404,
+      "cost_usd": 0.007943,
+      "meta": {
+        "id_teste": "118"
+      }
+    },
+    {
+      "ts": "2026-11-28 10:10:44",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 18241,
+      "tokens_out": 447,
+      "cost_usd": 0.008012,
+      "meta": {
+        "id_teste": "119"
+      }
+    },
+    {
+      "ts": "2026-11-28 10:10:49",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 18240,
+      "tokens_out": 412,
+      "cost_usd": 0.007955,
+      "meta": {
+        "id_teste": "120"
+      }
+    },
+    {
+      "ts": "2026-11-28 10:10:57",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 18260,
+      "tokens_out": 526,
+      "cost_usd": 0.008146,
+      "meta": {
+        "id_teste": "121"
+      }
+    },
+    {
+      "ts": "2026-11-28 10:11:03",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 18260,
+      "tokens_out": 479,
+      "cost_usd": 0.00807,
+      "meta": {
+        "id_teste": "122"
+      }
+    },
+    {
+      "ts": "2026-11-28 10:11:12",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 18248,
+      "tokens_out": 662,
+      "cost_usd": 0.008358,
+      "meta": {
+        "id_teste": "123"
+      }
+    },
+    {
+      "ts": "2026-11-28 10:11:19",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 18240,
+      "tokens_out": 550,
+      "cost_usd": 0.008176,
+      "meta": {
+        "id_teste": "124"
+      }
+    },
+    {
+      "ts": "2026-11-28 10:11:34",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 18258,
+      "tokens_out": 640,
+      "cost_usd": 0.008327,
+      "meta": {
+        "id_teste": "125"
+      }
+    },
+    {
+      "ts": "2026-11-28 10:11:40",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 18255,
+      "tokens_out": 475,
+      "cost_usd": 0.008062,
+      "meta": {
+        "id_teste": "126"
+      }
+    },
+    {
+      "ts": "2026-11-28 10:11:49",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 18263,
+      "tokens_out": 602,
+      "cost_usd": 0.008268,
+      "meta": {
+        "id_teste": "127"
+      }
+    },
+    {
+      "ts": "2026-11-28 10:11:58",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 18271,
+      "tokens_out": 777,
+      "cost_usd": 0.008552,
+      "meta": {
+        "id_teste": "128"
+      }
+    },
+    {
+      "ts": "2026-11-28 10:12:07",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 18265,
+      "tokens_out": 727,
+      "cost_usd": 0.008469,
+      "meta": {
+        "id_teste": "129"
+      }
+    },
+    {
+      "ts": "2026-11-28 10:12:14",
+      "model": "gpt-4.1-mini",
+      "tokens_in": 18263,
+      "tokens_out": 565,
+      "cost_usd": 0.008209,
+      "meta": {
+        "id_teste": "130"
+      }
+    }
+  ]
+}

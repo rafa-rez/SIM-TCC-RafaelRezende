@@ -1,0 +1,34 @@
+{
+  "id_teste": "128",
+  "sql": "WITH salarios AS ( SELECT TRIM(UPPER(p.nom_pessoa)) AS nome_normalizado, p.nom_pessoa, MAX(CAST(r.vlr_rmn_liquida AS DECIMAL)) AS maior_salario FROM remuneracao_municipio r JOIN pessoa_municipio p ON r.seq_dim_pessoa = p.seq_dim_pessoa WHERE r.ano_referencia = 2024 AND r.dsc_sit_serv_pens ILIKE '%Ativo%' AND COALESCE(p.nom_pessoa, '') NOT ILIKE '%NAO INFORMADO%' GROUP BY nome_normalizado, p.nom_pessoa ), bpc_total AS ( SELECT TRIM(UPPER(\"NOME BENEFICIÁRIO\")) AS nome_normalizado, SUM(CAST(\"VALOR PARCELA\" AS DECIMAL)) AS total_bpc FROM cgu_bpc WHERE ano_referencia = 2024 GROUP BY nome_normalizado ) SELECT s.nom_pessoa AS nome, s.maior_salario, b.total_bpc FROM salarios s JOIN bpc_total b ON s.nome_normalizado = b.nome_normalizado ORDER BY b.total_bpc DESC LIMIT 20;",
+  "ok": true,
+  "error": null,
+  "row_count": 5,
+  "rows": [
+    {
+      "nome": "MARIA APARECIDA DOS SANTOS",
+      "maior_salario": 2273.15,
+      "total_bpc": 16944.2
+    },
+    {
+      "nome": "MARIA DE FATIMA DA SILVA",
+      "maior_salario": 1622.74,
+      "total_bpc": 16944.0
+    },
+    {
+      "nome": "RAIMUNDO FERREIRA DA SILVA",
+      "maior_salario": 5162.1,
+      "total_bpc": 16944.0
+    },
+    {
+      "nome": "CAROLAINE ALINE DA SILVA MARCELINO",
+      "maior_salario": 1038.0,
+      "total_bpc": 12708.0
+    },
+    {
+      "nome": "CARLOS ALBERTO DOS SANTOS",
+      "maior_salario": 6401.17,
+      "total_bpc": 4236.08
+    }
+  ]
+}

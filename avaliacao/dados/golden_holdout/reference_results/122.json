@@ -1,0 +1,47 @@
+{
+  "id_teste": "122",
+  "source": "golden_holdout_v1.0",
+  "sql": "SELECT dsc_funcao,   SUM(CAST(vlr_previsto AS DECIMAL)) AS total_previsto,   SUM(CAST(vlr_liquidado AS DECIMAL)) AS total_liquidado,   (SUM(CAST(vlr_liquidado AS DECIMAL)) / NULLIF(SUM(CAST(vlr_previsto AS DECIMAL)), 0)) * 100 AS taxa_execucao_pct FROM despesa_despesa WHERE ano_referencia = 2024 GROUP BY dsc_funcao ORDER BY total_liquidado DESC LIMIT 5;",
+  "columns": [
+    "dsc_funcao",
+    "total_previsto",
+    "total_liquidado",
+    "taxa_execucao_pct"
+  ],
+  "rows": [
+    {
+      "dsc_funcao": "10 - SAÚDE",
+      "total_previsto": 55594768.36,
+      "total_liquidado": 52312374.79,
+      "taxa_execucao_pct": 94.0958588967
+    },
+    {
+      "dsc_funcao": "12 - EDUCAÇÃO",
+      "total_previsto": 58345285.08,
+      "total_liquidado": 50165331.22,
+      "taxa_execucao_pct": 85.9800944519
+    },
+    {
+      "dsc_funcao": "15 - URBANISMO",
+      "total_previsto": 35393450.22,
+      "total_liquidado": 33787647.19,
+      "taxa_execucao_pct": 95.4629938025
+    },
+    {
+      "dsc_funcao": "04 - ADMINISTRAÇÃO",
+      "total_previsto": 19426022.74,
+      "total_liquidado": 22962245.38,
+      "taxa_execucao_pct": 118.2035339263
+    },
+    {
+      "dsc_funcao": "17 - SANEAMENTO",
+      "total_previsto": 16865154.39,
+      "total_liquidado": 11724736.91,
+      "taxa_execucao_pct": 69.5204837078
+    }
+  ],
+  "row_count": 5,
+  "col_count": 4,
+  "elapsed_ms": 157.6,
+  "error": null
+}

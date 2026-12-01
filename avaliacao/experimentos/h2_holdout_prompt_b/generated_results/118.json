@@ -1,0 +1,8 @@
+{
+  "id_teste": "118",
+  "sql": "SELECT dsc_inst_financeira, SUM(CAST(vlr_pag_fonte AS DECIMAL)) AS total_movimentado FROM despesa_pagamento WHERE ano_referencia = 2024 AND COALESCE(nom_credor, '') NOT ILIKE '%NAO INFORMADO%' AND num_doc_credor NOT IN ('-1', '0') GROUP BY dsc_inst_financeira ORDER BY total_movimentado DESC LIMIT 50;",
+  "ok": false,
+  "error": "Binder Error: Referenced column \"dsc_inst_financeira\" not found in FROM clause!\nCandidate bindings: \"dsc_cod_orcamentario\", \"dsc_tipo_pagamento\", \"dsc_fonte_recurso\", \"vlr_anu_fonte\", \"num_ano_referencia\"\n\nLINE 1: ... INFORMADO%' AND num_doc_credor NOT IN ('-1', '0') GROUP BY dsc_inst_financeira ORDER BY total_movimentado DESC LIMIT...\n                                                                       ^",
+  "row_count": 0,
+  "rows": []
+}

@@ -1,0 +1,21 @@
+{
+  "id_teste": "115",
+  "sql": "SELECT dsc_modalidade, COUNT(*) AS total_licitacoes FROM licitacao_licitacao WHERE ano_referencia = 2024 GROUP BY dsc_modalidade ORDER BY total_licitacoes DESC;",
+  "ok": true,
+  "error": null,
+  "row_count": 3,
+  "rows": [
+    {
+      "dsc_modalidade": "6 - PREGÃO ELETRÔNICO",
+      "total_licitacoes": 49
+    },
+    {
+      "dsc_modalidade": "3 - CONCORRÊNCIA",
+      "total_licitacoes": 12
+    },
+    {
+      "dsc_modalidade": "5 - PREGÃO PRESENCIAL",
+      "total_licitacoes": 3
+    }
+  ]
+}

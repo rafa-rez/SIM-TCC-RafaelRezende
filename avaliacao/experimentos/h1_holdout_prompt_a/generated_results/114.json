@@ -1,0 +1,37 @@
+{
+  "id_teste": "114",
+  "sql": "SELECT g.dsc_tipo_gasto, SUM(CAST(g.vlr_gasto AS DECIMAL)) AS total_gasto FROM frota_gastoFrota g JOIN frota_frota f ON g.seq_veiculo = f.seq_veiculo WHERE g.ano_referencia = 2024 AND COALESCE(f.dsc_marca, '') NOT ILIKE '%DIVERSOS%' AND COALESCE(f.dsc_num_placa, '') NOT IN ('-1', 'NÃO INFORMADO') GROUP BY g.dsc_tipo_gasto ORDER BY total_gasto DESC;",
+  "ok": true,
+  "error": null,
+  "row_count": 7,
+  "rows": [
+    {
+      "dsc_tipo_gasto": "4 - DIESEL (LITRO)",
+      "total_gasto": 696424.14
+    },
+    {
+      "dsc_tipo_gasto": "2 - GASOLINA (LITRO)",
+      "total_gasto": 441716.74
+    },
+    {
+      "dsc_tipo_gasto": "8 - PEÇAS",
+      "total_gasto": 401967.43
+    },
+    {
+      "dsc_tipo_gasto": "9 - SERVIÇOS",
+      "total_gasto": 375789.46
+    },
+    {
+      "dsc_tipo_gasto": "99 - OUTROS",
+      "total_gasto": 192098.62
+    },
+    {
+      "dsc_tipo_gasto": "6 - ÓLEO LUBRIFICANTE (LITRO)",
+      "total_gasto": 50682.02
+    },
+    {
+      "dsc_tipo_gasto": "1 - ÁLCOOL (LITRO)",
+      "total_gasto": 5986.15
+    }
+  ]
+}

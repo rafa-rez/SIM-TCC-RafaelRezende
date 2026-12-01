@@ -1,0 +1,17 @@
+{
+  "id_teste": "110",
+  "source": "golden_holdout_v1.0",
+  "sql": "SELECT SUM(CAST(vlr_anu_liquidacao AS DECIMAL)) AS total_anu_liquidacao FROM despesa_liquidacao WHERE ano_referencia = 2024;",
+  "columns": [
+    "total_anu_liquidacao"
+  ],
+  "rows": [
+    {
+      "total_anu_liquidacao": 581612.67
+    }
+  ],
+  "row_count": 1,
+  "col_count": 1,
+  "elapsed_ms": 84.08,
+  "error": null
+}
