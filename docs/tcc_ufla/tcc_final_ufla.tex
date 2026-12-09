@@ -1,0 +1,139 @@
+%==============================================================================
+% TCC (formato UFLA) — elementos pré-textuais + artigo final anexado (SBC)
+%==============================================================================
+\documentclass{templufla}
+
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\usepackage[brazilian]{babel}
+\input{linguas/tempPor}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{pdfpages}
+
+\hypersetup{%
+pdftitle={SIM --- Sistema de Informações Municipais: Acesso Conversacional a Dados Abertos Governamentais},
+pdfauthor={Rafael Alves Silva Rezende},
+pdfsubject={Trabalho de Conclusão de Curso -- Ciência da Computação -- UFLA},
+pdfkeywords={Text-to-SQL; RAG; modelos de linguagem; dados abertos municipais; transparência pública; GovTech}
+}
+
+%==============================================================================
+% Dados do trabalho
+\author{Rafael Alves Silva Rezende}
+\title{SIM --- Sistema de Informações Municipais}
+\subtitle{Acesso Conversacional a Dados Abertos Governamentais}
+\engtitle{SIM --- Municipal Information System}
+\engsubtitle{Conversational Access to Open Government Data}
+\date{2026}
+\tipo{Trabalho de Conclusão de Curso apresentado à Universidade Federal de Lavras, como parte das exigências do Curso de Bacharelado em Ciência da Computação, para obtenção do título de Bacharel.}
+\orientador{Prof. Dr. Denilson Alves Pereira}
+\local{Lavras -- MG}
+
+% Banca
+\bancaum{Prof. Dr. Denilson Alves Pereira}{DCC-UFLA}
+\bancadois{Prof. Dr. Gustavo Andrade do Vale}{DCC-UFLA}
+\bancatres{Prof. Dr. Luiz Henrique de Campos Merschmann}{DCC-UFLA}
+\bancaquatro{}{}
+\defesa{27 de novembro de 2026}
+
+% Ficha catalográfica (gerar no site da Biblioteca da UFLA e descomentar)
+\fichaCatalograficaPDF{ficha-catalografica.pdf}
+
+% Folha de aprovação assinada (se disponível, descomentar)
+%\folhaAprovacaoAssinada{folha-aprovacao-assinada}
+
+%==============================================================================
+\begin{document}
+
+\maketitle
+
+\dedic{Ao meu pai, que me ensinou o valor do trabalho;\\
+à minha mãe, que me ensinou o amor;\\
+e ao meu irmão, que me ensinou a ter fé.}
+
+\thanks{%
+\hspace*{\parindent}Aos amigos, especialmente do grupo dos ``Estudantes Tristes'', que de tristes não tínhamos nada: que nossos caminhos sejam longos e prósperos e que, um dia, voltem a convergir.
+
+Ao Tio KK, Nelson Alves da Silva, que nunca me deixou aceitar o fácil e o simples, sempre me motivando a buscar o horizonte, e que desde a minha juventude me direcionou ao caminho da computação. Montanha!
+
+À minha família de Lagoa da Prata, Marina, Sérgio e Isaac, que me apoiou durante toda a trajetória e sempre me permite lembrar das minhas raízes em meio aos pastos que tanto trabalhamos e cultivamos.
+
+À minha família de Perdões, Samir, Gleiciane e Júlia, que me acolheu e me mostrou tantas formas boas de ser feliz e de aproveitar o meu tempo na terra.
+
+À Red, sem a qual eu jamais teria chegado aqui.
+
+À Universidade Federal de Lavras e ao Departamento de Ciência da Computação, pela formação.}
+
+% Resumo
+\palchaves{Text-to-SQL; geração aumentada por recuperação (RAG); modelos de linguagem; dados abertos municipais; transparência pública.}
+\resumo{%
+Dados abertos municipais são essenciais à fiscalização social, mas seguem restritos a especialistas. Apresenta-se o SIM (Sistema de Informações Municipais), plataforma conversacional projetada para replicação multicidade e avaliada no município de Caeté (MG) via WhatsApp, integrando recuperação documental (RAG) sobre o Diário Oficial e Text-to-SQL sobre bases contábeis estaduais (SICOM/TCE-MG) e federais (CGU). Em 80 consultas analíticas sob equivalência funcional exata, um modelo de linguagem (LLM) compacto guiado por um \textit{prompt} (instrução de contexto) adaptado retrospectivamente executou 100\% sem erro e atingiu 71,25\% de equivalência (contra 62,50\% na linha de base; McNemar $p = 0{,}1435$). No \textit{holdout} externo (30 consultas), os \textit{prompts} adaptado e base empataram em 83,33\% (100\% \textit{vs.} 90\% nos difíceis; 70\% \textit{vs.} 80\% nos fáceis). Em 40 decretos, a busca híbrida (busca semântica combinada a casamento léxico por identificador numérico exato do ato) alcançou 100\% no top-5 automatizado (97,50\% manual), contra 22,50\% puramente semântica. Auditorias por LLM avaliador registraram 86,7\% (SQL, $n=30$) e 95,0\% (RAG, $n=20$) de respostas finais fiéis aos dados recuperados. Repositório com código, bases e testes disponível ao final do artigo.}
+
+% Abstract
+\keywords{Text-to-SQL; retrieval-augmented generation (RAG); large language models; municipal open data; public transparency.}
+\abstract{%
+Municipal open data is vital for social accountability, yet remains restricted to specialists. We present SIM (\textit{Sistema de Informações Municipais}), a conversational platform built for multi-city replication and evaluated in the municipality of Caeté (MG) via WhatsApp, combining document retrieval (RAG) over official gazettes with Text-to-SQL over state (SICOM/TCE-MG) and federal (CGU) accounting bases. Across 80 analytical queries under exact functional equivalence, a compact large language model (LLM) guided by a retrospectively adapted prompt executed 100\% without error and reached 71.25\% equivalence (vs.\ 62.50\% baseline; McNemar $p = 0.1435$). On a 30-query external holdout, adapted and baseline prompts tied at 83.33\% (100\% vs.\ 90\% on hard queries; 70\% vs.\ 80\% on easy ones). Across 40 decrees, hybrid retrieval (semantic search with exact numeric act-identifier lexical matching) achieved 100\% automated top-5 recall (97.50\% manual) versus 22.50\% purely semantic. LLM-judge audits confirmed 86.7\% SQL ($n=30$) and 95.0\% RAG ($n=20$) final answers faithful to retrieved outputs. Repository with code, datasets, and benchmarks available at the end of the article.}
+
+% Indicadores de impacto
+\indicadoresdeimpacto{%
+Os impactos descritos referem-se ao \textbf{SIM}, instância piloto de consulta conversacional a dados públicos de Caeté (MG) via WhatsApp. A maior parte dos efeitos é \textbf{potencial}, pois a validação concentrou-se em ambiente controlado (80 consultas SQL principais, 30 consultas de validação externa, 40 perguntas sobre decretos e auditoria de 50 respostas finais por modelo avaliador), e não em estudo de adoção junto à população.
+
+\textbf{Impactos sociais.} O sistema reduz a barreira técnica para que cidadãos, jornalistas e organizações da sociedade civil consultem despesas, licitações, folha de pagamento, transferências federais e atos do Diário Oficial em linguagem natural, por um canal amplamente utilizado no Brasil, citando os arquivos oficiais consultados e declarando lacunas reais de publicação. O território diretamente contemplado é o município de Caeté (código IBGE 3110004); não foram coletadas métricas de adoção em larga escala.
+
+\textbf{Impactos tecnológicos.} Foram entregues: (i) arquitetura conversacional integrando orquestração por LLM, RAG híbrido sobre \texttt{Qdrant} e Text-to-SQL sobre \texttt{DuckDB}; (ii) \textit{pipeline} de ingestão reprodutível para bases SICOM/CGU e Diário Oficial; (iii) conjuntos de referência públicos com 80 + 30 consultas SQL e 40 perguntas RAG; (iv) protocolo de avaliação com VSR, equivalência funcional exata, Recall@5, MRR@5 e auditoria por modelo avaliador; e (v) repositório público para replicação por outros municípios sob o padrão SICOM.
+
+\textbf{Impactos econômicos.} A solução utiliza dados públicos já disponibilizados e componentes de código aberto, com custo de geração SQL inferior a US\$~0,01 por consulta. Não há análise formal de retorno financeiro nem contrato de prestação de serviço.
+
+\textbf{Caráter extensionista.} O trabalho aplica pesquisa em Ciência da Computação a um problema real de transparência municipal; a sociedade participa indiretamente, como público-alvo e beneficiária de dados abertos preexistentes, sem projeto extensionista formal registrado na UFLA.
+
+\textbf{Áreas temáticas da Política Nacional de Extensão.} Comunicação; Direitos humanos e justiça; Tecnologia e produção.
+
+\textbf{Alinhamento com ODS da ONU.} ODS~16 (instituições eficazes, transparência e acesso à informação); ODS~9 (inovação em serviços públicos digitais); ODS~11 (governança urbana informada).}
+
+% Impact indicators
+\impactindicators{%
+The impacts below refer to \textbf{SIM}, a pilot conversational instance for public data of Caeté (Brazil) via WhatsApp. Most effects are \textbf{potential}, since validation focused on controlled benchmarks (80 main SQL queries, 30 external holdout queries, 40 decree questions, and 50 final answers audited by an LLM judge) rather than large-scale adoption studies.
+
+\textbf{Social impacts.} The system lowers technical barriers for citizens, journalists, and civil-society organizations to inspect municipal spending, procurement, payroll, federal transfers, and official-gazette acts in natural language on a widely used channel, citing the official source files and disclosing real publication gaps. The directly addressed territory is Caeté (IBGE code 3110004); no large-scale adoption metrics were collected.
+
+\textbf{Technological impacts.} Deliverables include an LLM-orchestrated conversational architecture combining hybrid RAG (\texttt{Qdrant}) and Text-to-SQL (\texttt{DuckDB}), a reproducible ingestion pipeline for SICOM/CGU data and official gazettes, public benchmarks (80 + 30 SQL queries and 40 RAG questions), an evaluation protocol (VSR, exact functional equivalence, Recall@5, MRR@5, and LLM-judge audits), and a public repository for replication by other municipalities.
+
+\textbf{Economic impacts.} The solution relies on pre-existing open data and open-source components, with SQL generation costing under US\$~0.01 per query. No formal cost--benefit analysis or service contract is reported.
+
+\textbf{Extension character.} The work applies computing research to municipal transparency; society participates indirectly as the intended audience, without a formal UFLA extension project.
+
+\textbf{National Extension Policy areas.} Communication; Human rights and justice; Technology and production.
+
+\textbf{UN SDGs.} SDG~16, SDG~9, and SDG~11.}
+
+% Sumário
+\tableofcontents
+\clearpage
+
+%==============================================================================
+% Artigo final (padrão SBC)
+\pagestyle{ufla}
+\newcounter{artstart}\setcounter{artstart}{\value{page}}
+% Entrada no sumário: {nível}{página do artigo}{título}
+\newcommand{\artentry}[3]{\addtocontents{toc}{\protect\contentsline{#1}{#3}{#2}{}}}
+\artentry{chapter}{1}{ARTIGO: SIM --- SISTEMA DE INFORMAÇÕES MUNICIPAIS: ACESSO CONVERSACIONAL A DADOS ABERTOS GOVERNAMENTAIS}
+\artentry{section}{2}{1 Introdução}
+\artentry{section}{3}{2 Fundamentação Teórica}
+\artentry{section}{7}{3 Trabalhos Relacionados}
+\artentry{section}{8}{4 O SIM e a Instância Piloto de Caeté}
+\artentry{section}{11}{5 Metodologia de Validação Experimental}
+\artentry{section}{14}{6 Resultados Experimentais e Análise}
+\artentry{section}{20}{7 Discussão e Ameaças à Validade}
+\artentry{section}{22}{8 Conclusão}
+\artentry{section}{23}{Disponibilidade de Dados, Código e Prompts}
+\artentry{section}{23}{Declaração de Uso de Inteligência Artificial}
+\artentry{section}{23}{Referências}
+% A classe UFLA usa \hoffset/\voffset = -1in; zera-se aqui para o PDF anexado não deslocar
+\setlength{\hoffset}{0pt}\setlength{\voffset}{0pt}
+\includepdf[pages=-, offset=0pt -2.2pt, pagecommand={\thispagestyle{empty}}]{../artigo/sim_artigo_sbc_v1.pdf}
+
+\end{document}
